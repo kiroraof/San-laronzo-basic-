@@ -1,128 +1,347 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import { ArrowDown, ArrowUpRight, CalendarDays, ChevronLeft, ChevronRight, ShoppingBag } from 'lucide-react'
-import AnimatedSection from '../components/AnimatedSection'
+import { AnimatePresence, motion } from 'framer-motion'
+import { ArrowUpRight, Expand, X } from 'lucide-react'
+import MenuItemCard from '../components/MenuItemCard'
+import { useLanguage } from '../context/useLanguage'
+import { getDishImage, menuCategories, menuItems, pickLang } from '../data/menuData'
 import { restaurant } from '../data/restaurantConfig'
 
-const heroSlides = [
-  { image: '/image/Untitled%20design.png', alt: 'Italiaanse restaurantervaring bij San Lorenzo', position: 'center 58%' },
-  { image: '/image/6be98f22-bff8-41d9-b840-bd3109886b4d.jpg', alt: 'Gezellige Italiaanse restaurantatmosfeer', position: 'center 52%' },
-  { image: '/image/6fedec89-f64c-4f99-a64d-b7dcc721483d.jfif', alt: 'Authentiek Italiaans gerecht', position: 'center 48%' },
-  { image: '/image/8190ea0b-c061-404e-a082-24d672309d56.jfif', alt: 'Prachtig gepresenteerd Italiaans gerecht', position: 'center 50%' },
+const restaurantPhotoSources = [
+  {
+    id: 'evening-room',
+    src: '/image/8190ea0b-c061-404e-a082-24d672309d56.jfif',
+    featured: true,
+  },
+  {
+    id: 'daylight-room',
+    src: '/image/6fedec89-f64c-4f99-a64d-b7dcc721483d.jfif',
+  },
+  {
+    id: 'signage',
+    src: '/image/840efd2d-837b-4dc2-85d0-d66320759e0c.jfif',
+  },
+  {
+    id: 'dining-dish',
+    src: '/image/6be98f22-bff8-41d9-b840-bd3109886b4d.jpg',
+  },
 ]
 
 export default function Home() {
-  const reduceMotion = useReducedMotion()
-  const [activeSlide, setActiveSlide] = useState(0)
-  const [paused, setPaused] = useState(false)
-
-  useEffect(() => { document.title = 'San Lorenzo | Italiaans restaurant' }, [])
+  const { lang, t } = useLanguage()
+  const [selectedDish, setSelectedDish] = useState(null)
+  const [selectedPhotoId, setSelectedPhotoId] = useState(null)
 
   useEffect(() => {
-    if (reduceMotion || paused) return undefined
-    const timer = window.setInterval(() => {
-      setActiveSlide((current) => (current + 1) % heroSlides.length)
-    }, 6000)
-    return () => window.clearInterval(timer)
-  }, [paused, reduceMotion])
+    document.title = t.home.docTitle
+    document
+      .querySelector('meta[name="description"]')
+      ?.setAttribute('content', t.home.metaDescription)
+  }, [t.home.docTitle, t.home.metaDescription])
 
-  const changeSlide = (direction) => {
-    setPaused(true)
-    setActiveSlide((current) => (current + direction + heroSlides.length) % heroSlides.length)
-  }
+  useEffect(() => {
+    if (!selectedDish && !selectedPhotoId) return undefined
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setSelectedDish(null)
+        setSelectedPhotoId(null)
+      }
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [selectedDish, selectedPhotoId])
 
-  const touchStartX = useRef(0)
-  const handleTouchStart = (event) => { touchStartX.current = event.changedTouches[0].clientX }
-  const handleTouchEnd = (event) => {
-    const distance = event.changedTouches[0].clientX - touchStartX.current
-    if (Math.abs(distance) > 45) changeSlide(distance > 0 ? -1 : 1)
-  }
+  const categoryMap = useMemo(
+    () => Object.fromEntries(menuCategories.map((c) => [c.id, c])),
+    [],
+  )
+
+  const featuredDishes = useMemo(
+    () =>
+      menuItems
+        .filter((item) => item.featured)
+        .sort((a, b) => (a.featuredOrder ?? 99) - (b.featuredOrder ?? 99))
+        .slice(0, 3),
+    [],
+  )
+
+  const restaurantPhotos = useMemo(
+    () =>
+      restaurantPhotoSources.map((photo) => ({
+        ...photo,
+        ...t.home.photos[photo.id],
+      })),
+    [t.home.photos],
+  )
+
+  const selectedPhoto = selectedPhotoId
+    ? restaurantPhotos.find((p) => p.id === selectedPhotoId)
+    : null
 
   return (
-    <main>
-      <section className="home-hero" onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd}>
-        <div className="hero-slides">
-          <AnimatePresence initial={false} mode="wait">
-            <motion.div className="hero-image" key={heroSlides[activeSlide].image} initial={reduceMotion ? false : { scale: 1.08, opacity: 0 }} animate={reduceMotion ? undefined : { scale: 1, opacity: 1 }} transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1] }}>
-              <img src={heroSlides[activeSlide].image} alt={heroSlides[activeSlide].alt} loading={activeSlide === 0 ? 'eager' : 'lazy'} fetchPriority={activeSlide === 0 ? 'high' : 'auto'} style={{ objectPosition: heroSlides[activeSlide].position }} />
-            </motion.div>
-          </AnimatePresence>
+    <main className="home-page">
+      <header className="home-hero">
+        <div className="home-hero-media">
+          <img
+            src="/image/8190ea0b-c061-404e-a082-24d672309d56.jfif"
+            alt={t.home.photos['evening-room'].alt}
+          />
+          <div className="home-hero-scrim" />
         </div>
-        <div className="hero-overlay" />
-        <div className="hero-content">
-          <motion.p className="eyebrow light" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.45, duration: 0.7 }}>Italiaanse gastvrijheid · Nederland</motion.p>
-          <div className="hero-title" aria-label="Zet je zinnen, blijf aan tafel">
-            {['Zet je zinnen', 'Blijf aan tafel'].map((line, lineIndex) => (
-              <div className="title-line" key={line}>
-                {line.split(' ').map((word, index) => (
-                  <motion.span key={word} initial={reduceMotion ? false : { y: '110%', opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.55 + lineIndex * 0.18 + index * 0.07, duration: 0.85, ease: [0.22, 1, 0.36, 1] }}>{word}&nbsp;</motion.span>
-                ))}
-              </div>
-            ))}
-          </div>
-          <motion.p className="hero-intro" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.05, duration: 0.7 }}>Een fijne Italiaanse tafel, waar tijd langzamer gaat en elk moment samen smaakt.</motion.p>
-          <motion.div className="hero-actions" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.25 }}>
-            <Link className="button button-gold" to="/menu">Bekijk onze menukaart <ArrowUpRight size={17} /></Link>
-            <a className="text-link light-link" href={restaurant.reservationUrl} target="_blank" rel="noopener noreferrer">Reserveer een tafel <ArrowUpRight size={16} /></a>
+
+        <div className="container home-hero-inner">
+          <motion.div
+            className="home-hero-content"
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65 }}
+          >
+            <p className="banner-eyebrow">{t.home.heroEyebrow}</p>
+            <h1 className="home-hero-title">{t.home.heroTitle}</h1>
+            <p className="banner-lead">{t.home.heroLead}</p>
+
+            <div className="home-hero-actions">
+              <Link className="btn-gold" to="/menu">
+                {t.home.heroMenuBtn} <ArrowUpRight size={15} strokeWidth={1.75} />
+              </Link>
+              <a
+                className="btn-light-outline"
+                href={restaurant.reservationUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {t.common.reserveTable} <ArrowUpRight size={15} strokeWidth={1.75} />
+              </a>
+            </div>
           </motion.div>
         </div>
-        <motion.a className="hero-scroll" href="#voorstellen" aria-label="Scroll naar beneden" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.5 }}><ArrowDown size={18} /></motion.a>
-        <div className="slide-controls">
-          <button className="control prev" onClick={() => changeSlide(-1)} aria-label="Vorige slide">
-            <ChevronLeft size={24} />
-          </button>
-          <button className="control next" onClick={() => changeSlide(1)} aria-label="Volgende slide">
-            <ChevronRight size={24} />
-          </button>
-        </div>
-        <div className="slide-indicators" aria-label="Kies een hero-afbeelding">
-          {heroSlides.map((slide, index) => (
-            <button key={slide.image} type="button" className={index === activeSlide ? 'active' : ''} onClick={() => { setPaused(true); setActiveSlide(index) }} aria-label={`Bekijk slide ${index + 1}`} aria-current={index === activeSlide ? 'true' : undefined}><span /></button>
-          ))}
-        </div>
-      </section>
+      </header>
 
-      <section className="intro-section" id="voorstellen">
-        <AnimatedSection className="intro-label"><span>San Lorenzo</span><span>Italia</span></AnimatedSection>
-        <AnimatedSection className="intro-copy" delay={0.08}>
-          <p className="eyebrow">Ons gevoel voor koken</p>
-          <h2>Een ode aan Italiaanse eenvoud, bereid met aandacht.</h2>
-          <p>Bij San Lorenzo draait het om echte gastvrijheid: mooie ingrediënten, lang aanschuiven en smaak die uit zichzelf spreekt.</p>
-          <Link className="text-link" to="/over-ons">Lees ons verhaal <ArrowUpRight size={16} /></Link>
-        </AnimatedSection>
-      </section>
-
-      <section className="editorial-feature">
-        <AnimatedSection className="feature-image"><img src="/image/6be98f22-bff8-41d9-b840-bd3109886b4d.jpg" alt="Keuken en gerechten van San Lorenzo" loading="lazy" /></AnimatedSection>
-        <AnimatedSection className="feature-panel" delay={0.12}>
-          <p className="eyebrow">Aan tafel</p>
-          <h2>Van het eerste glas tot het laatste broodje.</h2>
-          <p>Een ontspannen Italiaanse ervaring, vormgegeven met zorg voor sfeer, detail en samenzijn.</p>
-          <Link className="button button-dark" to="/menu">Bekijk het menu <ArrowUpRight size={17} /></Link>
-        </AnimatedSection>
-      </section>
-
-      <section className="dish-section">
-        <AnimatedSection className="section-heading">
-          <div><p className="eyebrow">Uit onze keuken</p><h2>Een voorproefje</h2></div>
-          <Link className="text-link" to="/menu">Bekijk alle categorieën <ArrowUpRight size={16} /></Link>
-        </AnimatedSection>
-        <div className="dish-grid">
-          {[['/image/6fedec89-f64c-4f99-a64d-b7dcc721483d.jfif', 'Voorbeeldgerecht', 'Een plaats voor het volledige gerecht later'], ['/image/8190ea0b-c061-404e-a082-24d672309d56.jfif', 'Voorbeeldgerecht', 'Een plaats voor het volledige gerecht later']].map(([image, name, text], index) => (
-            <AnimatedSection className="dish-card" delay={index * 0.1} key={name + index}><div><img src={image} alt="Voorbeeldfoto voor het San Lorenzo-menu" loading="lazy" /></div><p>{text}</p><h3>{name}</h3></AnimatedSection>
-          ))}
+      <section className="story-band">
+        <div className="container story-band-grid">
+          <div>
+            <p className="section-eyebrow">{t.home.storyEyebrow}</p>
+            <h2 className="section-title">{t.home.storyTitle}</h2>
+          </div>
+          <div className="story-band-copy">
+            <p>{t.home.storyText}</p>
+            <Link className="inline-gold-link" to="/over-ons">
+              {t.home.storyLink} <ArrowUpRight size={14} strokeWidth={1.75} />
+            </Link>
+          </div>
         </div>
       </section>
 
-      <section className="cta-section">
-        <AnimatedSection className="cta-card cta-reserve">
-          <CalendarDays size={24} /><p className="eyebrow light">Reserveren</p><h2>Uw tafel staat klaar.</h2><a className="button button-cream" href={restaurant.reservationUrl} target="_blank" rel="noopener noreferrer">Reserveren <ArrowUpRight size={17} /></a>
-        </AnimatedSection>
-        <AnimatedSection className="cta-card cta-order" delay={0.12}>
-          <ShoppingBag size={24} /><p className="eyebrow">Online bestellen</p><h2>Italiaans thuis genieten.</h2><a className="button button-dark" href={restaurant.orderingUrl} target="_blank" rel="noopener noreferrer">Online bestellen <ArrowUpRight size={17} /></a>
-        </AnimatedSection>
+      <section className="gallery-section" aria-label={t.home.galleryTitle}>
+        <div className="container">
+          <div className="section-head-split">
+            <div>
+              <p className="section-eyebrow">{t.home.galleryEyebrow}</p>
+              <h2 className="section-title">{t.home.galleryTitle}</h2>
+            </div>
+            <Link className="inline-gold-link" to="/contact">
+              {t.home.galleryLink} <ArrowUpRight size={14} strokeWidth={1.75} />
+            </Link>
+          </div>
+
+          <div className="restaurant-gallery-grid">
+            {restaurantPhotos.map((photo, index) => (
+              <motion.article
+                key={photo.id}
+                className={`gallery-card ${photo.featured ? 'gallery-card-wide' : ''}`}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.45, delay: index * 0.06 }}
+              >
+                <button
+                  type="button"
+                  className="gallery-card-trigger"
+                  onClick={() => setSelectedPhotoId(photo.id)}
+                  aria-label={`${t.home.zoomLabel}: ${photo.title}`}
+                >
+                  <div className="gallery-card-media">
+                    <img src={photo.src} alt={photo.alt} loading="lazy" />
+                    <span className="gallery-zoom-badge" aria-hidden="true">
+                      <Expand size={14} />
+                    </span>
+                  </div>
+                  <div className="gallery-card-body">
+                    <span className="dish-card-eyebrow">{photo.eyebrow}</span>
+                    <h3>{photo.title}</h3>
+                    <p>{photo.caption}</p>
+                  </div>
+                </button>
+              </motion.article>
+            ))}
+          </div>
+        </div>
       </section>
+
+      <section className="featured-section alt-surface">
+        <div className="container">
+          <div className="section-head-split">
+            <div>
+              <p className="section-eyebrow">{t.home.featuredEyebrow}</p>
+              <h2 className="section-title">{t.home.featuredTitle}</h2>
+            </div>
+            <Link className="inline-gold-link" to="/menu">
+              {t.home.featuredLink} <ArrowUpRight size={14} strokeWidth={1.75} />
+            </Link>
+          </div>
+
+          <div className="featured-grid">
+            {featuredDishes.map((item, index) => (
+              <MenuItemCard
+                key={item.id}
+                item={item}
+                categoryEyebrow={pickLang(
+                  categoryMap[item.category]?.eyebrow || item.category,
+                  lang,
+                ).toUpperCase()}
+                index={index}
+                onSelect={setSelectedDish}
+              />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="takeaway-banner">
+        <div className="container takeaway-split">
+          <div>
+            <p className="section-eyebrow">{t.common.takeawayEyebrow}</p>
+            <h2 className="takeaway-title">{t.common.takeawayHeading}</h2>
+          </div>
+          <div className="takeaway-actions">
+            <a
+              className="btn-dark"
+              href={restaurant.orderingUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {t.common.orderTakeaway} <ArrowUpRight size={15} strokeWidth={1.75} />
+            </a>
+            <a
+              className="btn-gold-outline"
+              href={restaurant.reservationUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {t.common.reserveTable} <ArrowUpRight size={15} strokeWidth={1.75} />
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <AnimatePresence>
+        {selectedDish && (
+          <motion.div
+            className="dish-modal-backdrop"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setSelectedDish(null)}
+          >
+            <motion.div
+              className="dish-modal"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="home-dish-modal-title"
+              initial={{ opacity: 0, y: 18, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 12, scale: 0.98 }}
+              transition={{ duration: 0.22 }}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <button
+                type="button"
+                className="dish-modal-close"
+                aria-label={t.common.closeWindow}
+                onClick={() => setSelectedDish(null)}
+              >
+                <X size={18} />
+              </button>
+
+              <div className="dish-modal-media">
+                <img src={getDishImage(selectedDish)} alt={pickLang(selectedDish.name, lang)} />
+              </div>
+
+              <div className="dish-modal-body">
+                <span className="dish-card-eyebrow">
+                  {pickLang(
+                    categoryMap[selectedDish.category]?.eyebrow || selectedDish.category,
+                    lang,
+                  ).toUpperCase()}
+                </span>
+                <div className="dish-modal-header">
+                  <h3 id="home-dish-modal-title">{pickLang(selectedDish.name, lang)}</h3>
+                  <span className="dish-modal-price">{selectedDish.price}</span>
+                </div>
+                <p className="dish-modal-desc">{pickLang(selectedDish.description, lang)}</p>
+                {selectedDish.details && (
+                  <p className="dish-modal-extra">{pickLang(selectedDish.details, lang)}</p>
+                )}
+
+                <div className="dish-modal-actions">
+                  <Link className="btn-dark" to="/menu" onClick={() => setSelectedDish(null)}>
+                    {t.common.fullMenuCta} <ArrowUpRight size={15} />
+                  </Link>
+                  <a
+                    className="btn-gold-outline"
+                    href={restaurant.orderingUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {t.common.orderTakeaway} <ArrowUpRight size={15} />
+                  </a>
+                </div>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+
+        {selectedPhoto && (
+          <motion.div
+            className="dish-modal-backdrop"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setSelectedPhotoId(null)}
+          >
+            <motion.div
+              className="dish-modal photo-lightbox"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="photo-lightbox-title"
+              initial={{ opacity: 0, y: 18, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 12, scale: 0.98 }}
+              transition={{ duration: 0.22 }}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <button
+                type="button"
+                className="dish-modal-close"
+                aria-label={t.common.closePhoto}
+                onClick={() => setSelectedPhotoId(null)}
+              >
+                <X size={18} />
+              </button>
+              <div className="photo-lightbox-media">
+                <img src={selectedPhoto.src} alt={selectedPhoto.alt} />
+              </div>
+              <div className="dish-modal-body">
+                <span className="dish-card-eyebrow">{selectedPhoto.eyebrow}</span>
+                <h3 id="photo-lightbox-title" className="photo-lightbox-title">
+                  {selectedPhoto.title}
+                </h3>
+                <p className="dish-modal-desc">{selectedPhoto.caption}</p>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </main>
   )
 }

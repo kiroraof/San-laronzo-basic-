@@ -1,27 +1,106 @@
 import { useEffect } from 'react'
-import { CalendarDays, ShoppingBag, MapPin, Clock, Mail, Phone, Navigation } from 'lucide-react'
-import AnimatedSection from '../components/AnimatedSection'
+import { ArrowUpRight, Clock, Mail, MapPin, Phone } from 'lucide-react'
+import { useLanguage } from '../context/useLanguage'
 import { restaurant } from '../data/restaurantConfig'
 
 export default function Contact() {
-  useEffect(() => { document.title = 'Contact | San Lorenzo' }, [])
+  const { t } = useLanguage()
+
+  useEffect(() => {
+    document.title = t.contact.docTitle
+    document
+      .querySelector('meta[name="description"]')
+      ?.setAttribute('content', t.contact.metaDescription)
+  }, [t.contact.docTitle, t.contact.metaDescription])
 
   return (
     <main className="contact-page">
-      <header className="contact-header"><p className="eyebrow">Bezoek San Lorenzo</p><h1>Kom langs aan<br />onze tafel.</h1></header>
+      <header className="page-banner">
+        <div className="container">
+          <p className="banner-eyebrow">{t.contact.bannerEyebrow}</p>
+          <h1 className="banner-title">{t.contact.bannerTitle}</h1>
+          <p className="banner-lead">{t.contact.bannerLead}</p>
+        </div>
+      </header>
 
-      <section className="contact-layout">
-        <AnimatedSection className="contact-photo"><img src="/image/Untitled%20design.png" alt="Belevenis van San Lorenzo" /></AnimatedSection>
-        <div className="contact-details">
-          <AnimatedSection className="contact-block"><MapPin /><div><p className="eyebrow">Adres</p><h2>{restaurant.address}</h2><p>{restaurant.postalCode} {restaurant.city}, {restaurant.country}</p><a className="directions-link" href={restaurant.mapsUrl} target="_blank" rel="noopener noreferrer"><Navigation size={15} /> Route bekijken</a></div></AnimatedSection>
-          <AnimatedSection className="contact-block" delay={0.08}><Clock /><div><p className="eyebrow">Openingstijden</p>{restaurant.openingHours.map((item) => <div className="hours-row" key={item.day}><span>{item.day}</span><strong>{item.time}</strong></div>)}</div></AnimatedSection>
-          <AnimatedSection className="contact-block" delay={0.16}><div className="contact-icons"><Phone /><Mail /></div><div><p className="eyebrow">Contact</p><a href={restaurant.phoneHref}>{restaurant.phone}</a><a href={restaurant.emailHref}>{restaurant.email}</a><p className="kvk-line">KVK: {restaurant.kvk}</p></div></AnimatedSection>
+      <section className="contact-main">
+        <div className="container contact-grid">
+          <div className="contact-card">
+            <div className="contact-card-icon">
+              <MapPin size={20} strokeWidth={1.75} />
+            </div>
+            <p className="section-eyebrow">{t.contact.addressEyebrow}</p>
+            <h3>Leidsevaart 338 Zwart</h3>
+            <p className="contact-muted">2014 HK Haarlem, {t.contact.country}</p>
+            <a
+              className="inline-gold-link"
+              href={restaurant.mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {t.contact.routeLink} <ArrowUpRight size={14} strokeWidth={1.75} />
+            </a>
+          </div>
+
+          <div className="contact-card">
+            <div className="contact-card-icon">
+              <Clock size={20} strokeWidth={1.75} />
+            </div>
+            <p className="section-eyebrow">{t.contact.hoursEyebrow}</p>
+            <h3>{t.contact.hoursTitle}</h3>
+            <div className="contact-hours">
+              {restaurant.openingHours.map((item, idx) => (
+                <div className="contact-hours-row" key={item.day}>
+                  <span>{t.contact.days[idx] || item.day}</span>
+                  <strong>{idx === 0 ? t.contact.closed : item.time}</strong>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="contact-card">
+            <div className="contact-card-icon">
+              <Phone size={20} strokeWidth={1.75} />
+            </div>
+            <p className="section-eyebrow">{t.contact.reachEyebrow}</p>
+            <h3>{t.contact.reachTitle}</h3>
+            <div className="contact-links">
+              <a href={restaurant.phoneHref}>
+                <Phone size={15} /> 023 524 9255
+              </a>
+              <a href={restaurant.emailHref}>
+                <Mail size={15} /> {restaurant.email}
+              </a>
+            </div>
+            <p className="contact-kvk">KVK: {restaurant.kvk}</p>
+          </div>
         </div>
       </section>
 
-      <section className="contact-actions">
-        <AnimatedSection className="contact-action"><CalendarDays /><p className="eyebrow">Uw tafel</p><h2>Reserveer bij San Lorenzo</h2><a className="button button-dark" href={restaurant.reservationUrl} target="_blank" rel="noopener noreferrer">Reserveren <span>→</span></a></AnimatedSection>
-        <AnimatedSection className="contact-action gold" delay={0.1}><ShoppingBag /><p className="eyebrow">Thuis genieten</p><h2>Bestel bij San Lorenzo</h2><a className="button button-cream" href={restaurant.orderingUrl} target="_blank" rel="noopener noreferrer">Online bestellen <span>→</span></a></AnimatedSection>
+      <section className="takeaway-banner">
+        <div className="container takeaway-split">
+          <div>
+            <h2 className="takeaway-title">{t.common.takeawayHeading}</h2>
+          </div>
+          <div className="takeaway-actions">
+            <a
+              className="btn-dark"
+              href={restaurant.orderingUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {t.common.orderTakeaway} <ArrowUpRight size={15} strokeWidth={1.75} />
+            </a>
+            <a
+              className="btn-gold-outline"
+              href={restaurant.reservationUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {t.common.reserveTable} <ArrowUpRight size={15} strokeWidth={1.75} />
+            </a>
+          </div>
+        </div>
       </section>
     </main>
   )
