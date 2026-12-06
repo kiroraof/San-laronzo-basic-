@@ -1,0 +1,30 @@
+export const restaurant = {
+  name: 'San Lorenzo',
+  tagline: 'Italiaanse gastvrijheid in Haarlem',
+  address: 'Leidsevaart 338 zwart',
+  postalCode: '2014 HK',
+  city: 'Haarlem',
+  country: 'Nederland',
+  fullAddress: 'Leidsevaart 338 zwart, 2014 HK Haarlem, Netherlands',
+  phone: '+31 23 524 9255',
+  phoneHref: 'tel:+31235249255',
+  email: 'info@sanlorenzohaarlem.nl',
+  emailHref: 'mailto:info@sanlorenzohaarlem.nl',
+  kvk: '89096177',
+  reservationUrl: 'https://live.reserveren.nl/reserveren_test/?token=75840ddb8d&baseurl=https://live.reserveren.nl',
+  orderingUrl: 'https://sanlorenzo.ordersys.nl/',
+  instagramUrl: 'https://www.instagram.com/sanlorenzohaarlem/',
+  facebookUrl: null,
+  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Leidsevaart%20338%20zwart%2C%202014%20HK%20Haarlem%2C%20Netherlands',
+  openingHours: [
+    { day: 'Maandag', time: 'Gesloten' },
+    { day: 'Dinsdag', time: '17:00 – 21:30' },
+    { day: 'Woensdag', time: '17:00 – 21:30' },
+    { day: 'Donderdag', time: '17:00 – 21:30' },
+    { day: 'Vrijdag', time: '17:00 – 21:30' },
+    { day: 'Zaterdag', time: '17:00 – 21:30' },
+    { day: 'Zondag', time: '17:00 – 21:30' },
+  ],
+}
+
+export default restaurant
