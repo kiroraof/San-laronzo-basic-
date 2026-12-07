@@ -14,22 +14,44 @@ const CHRISTMAS_MENUS = [
     perPerson: {
       nl: 'per persoon',
       en: 'per person',
+      it: 'a persona',
+      es: 'por persona',
+      pl: 'za osobę',
       fr: 'par personne',
       de: 'pro Person',
     },
     poster: '/image/christmas/kerstmenu-1.webp',
     courses: [
       {
-        label: { nl: 'APERITIEF', en: 'APERITIF', fr: 'APÉRITIF', de: 'APERITIF' },
+        label: {
+          nl: 'APERITIEF',
+          en: 'APERITIF',
+          it: 'APERITIVO',
+          es: 'APERITIVO',
+          pl: 'APERITIF',
+          fr: 'APÉRITIF',
+          de: 'APERITIF',
+        },
         name: {
           nl: 'Glas feestelijke Prosecco',
           en: 'Glass of festive Prosecco',
+          it: 'Calice di Prosecco festivo',
+          es: 'Copa de Prosecco festivo',
+          pl: 'Kieliszek świątecznego Prosecco',
           fr: 'Verre de Prosecco festif',
           de: 'Glas festlicher Prosecco',
         },
       },
       {
-        label: { nl: 'VOORGERECHT', en: 'STARTER', fr: 'ENTRÉE', de: 'VORSPEISE' },
+        label: {
+          nl: 'VOORGERECHT',
+          en: 'STARTER',
+          it: 'ANTIPASTO',
+          es: 'ENTRANTE',
+          pl: 'PRZYSTAWKA',
+          fr: 'ENTRÉE',
+          de: 'VORSPEISE',
+        },
         name: {
           nl: 'Rundercarpaccio met truffelmayonaise',
           en: 'Beef carpaccio with truffle mayonnaise',
@@ -45,7 +67,15 @@ const CHRISTMAS_MENUS = [
         wine: 'Prosecco Superiore DOCG (Brut) / Barbera d’Asti',
       },
       {
-        label: { nl: 'HOOFDGERECHT', en: 'MAIN COURSE', fr: 'PLAT PRINCIPAL', de: 'HAUPTGANG' },
+        label: {
+          nl: 'HOOFDGERECHT',
+          en: 'MAIN COURSE',
+          it: 'PIATTO PRINCIPALE',
+          es: 'PLATO PRINCIPAL',
+          pl: 'DANIE GŁÓWNE',
+          fr: 'PLAT PRINCIPAL',
+          de: 'HAUPTGANG',
+        },
         name: {
           nl: 'Gebraden hertenrugfilet met wild-rodewijnsaus',
           en: 'Roasted venison loin with rich red wine game sauce',
@@ -61,7 +91,15 @@ const CHRISTMAS_MENUS = [
         wine: 'Valpolicella Ripasso Superiore / Barolo',
       },
       {
-        label: { nl: 'NAGERECHT', en: 'DESSERT', fr: 'DESSERT', de: 'DESSERT' },
+        label: {
+          nl: 'NAGERECHT',
+          en: 'DESSERT',
+          it: 'DOLCE',
+          es: 'POSTRE',
+          pl: 'DESER',
+          fr: 'DESSERT',
+          de: 'DESSERT',
+        },
         name: {
           nl: 'Vanille panna cotta met vers fruit en mangosaus',
           en: 'Vanilla panna cotta with fresh fruit and mango sauce',
@@ -85,22 +123,44 @@ const CHRISTMAS_MENUS = [
     perPerson: {
       nl: 'per persoon',
       en: 'per person',
+      it: 'a persona',
+      es: 'por persona',
+      pl: 'za osobę',
       fr: 'par personne',
       de: 'pro Person',
     },
     poster: '/image/christmas/kerstmenu-2.webp',
     courses: [
       {
-        label: { nl: 'APERITIEF', en: 'APERITIF', fr: 'APÉRITIF', de: 'APERITIF' },
+        label: {
+          nl: 'APERITIEF',
+          en: 'APERITIF',
+          it: 'APERITIVO',
+          es: 'APERITIVO',
+          pl: 'APERITIF',
+          fr: 'APÉRITIF',
+          de: 'APERITIF',
+        },
         name: {
           nl: 'Glas feestelijke Prosecco',
           en: 'Glass of festive Prosecco',
+          it: 'Calice di Prosecco festivo',
+          es: 'Copa de Prosecco festivo',
+          pl: 'Kieliszek świątecznego Prosecco',
           fr: 'Verre de Prosecco festif',
           de: 'Glas festlicher Prosecco',
         },
       },
       {
-        label: { nl: 'VOORGERECHT', en: 'STARTER', fr: 'ENTRÉE', de: 'VORSPEISE' },
+        label: {
+          nl: 'VOORGERECHT',
+          en: 'STARTER',
+          it: 'ANTIPASTO',
+          es: 'ENTRANTE',
+          pl: 'PRZYSTAWKA',
+          fr: 'ENTRÉE',
+          de: 'VORSPEISE',
+        },
         name: {
           nl: 'Vitello Tonnato',
           en: 'Vitello Tonnato',
@@ -116,7 +176,15 @@ const CHRISTMAS_MENUS = [
         wine: 'Pinot Grigio',
       },
       {
-        label: { nl: 'HOOFDGERECHT', en: 'MAIN COURSE', fr: 'PLAT PRINCIPAL', de: 'HAUPTGANG' },
+        label: {
+          nl: 'HOOFDGERECHT',
+          en: 'MAIN COURSE',
+          it: 'PIATTO PRINCIPALE',
+          es: 'PLATO PRINCIPAL',
+          pl: 'DANIE GŁÓWNE',
+          fr: 'PLAT PRINCIPAL',
+          de: 'HAUPTGANG',
+        },
         name: {
           nl: 'Op de huid gebakken zeebaarsfilet met saffraansaus',
           en: 'Pan-seared sea bass fillet with saffron sauce',
@@ -132,7 +200,15 @@ const CHRISTMAS_MENUS = [
         wine: 'Vermentino di Sardegna',
       },
       {
-        label: { nl: 'NAGERECHT', en: 'DESSERT', fr: 'DESSERT', de: 'DESSERT' },
+        label: {
+          nl: 'NAGERECHT',
+          en: 'DESSERT',
+          it: 'DOLCE',
+          es: 'POSTRE',
+          pl: 'DESER',
+          fr: 'DESSERT',
+          de: 'DESSERT',
+        },
         name: {
           nl: 'Klassieke huisgemaakte Tiramisu',
           en: 'Classic homemade Tiramisu',
@@ -156,22 +232,44 @@ const CHRISTMAS_MENUS = [
     perPerson: {
       nl: 'per persoon',
       en: 'per person',
+      it: 'a persona',
+      es: 'por persona',
+      pl: 'za osobę',
       fr: 'par personne',
       de: 'pro Person',
     },
     poster: '/image/christmas/kerstmenu-3.webp',
     courses: [
       {
-        label: { nl: 'APERITIEF', en: 'APERITIF', fr: 'APÉRITIF', de: 'APERITIF' },
+        label: {
+          nl: 'APERITIEF',
+          en: 'APERITIF',
+          it: 'APERITIVO',
+          es: 'APERITIVO',
+          pl: 'APERITIF',
+          fr: 'APÉRITIF',
+          de: 'APERITIF',
+        },
         name: {
           nl: 'Glas feestelijke Prosecco',
           en: 'Glass of festive Prosecco',
+          it: 'Calice di Prosecco festivo',
+          es: 'Copa de Prosecco festivo',
+          pl: 'Kieliszek świątecznego Prosecco',
           fr: 'Verre de Prosecco festif',
           de: 'Glas festlicher Prosecco',
         },
       },
       {
-        label: { nl: 'VOORGERECHT', en: 'STARTER', fr: 'ENTRÉE', de: 'VORSPEISE' },
+        label: {
+          nl: 'VOORGERECHT',
+          en: 'STARTER',
+          it: 'ANTIPASTO',
+          es: 'ENTRANTE',
+          pl: 'PRZYSTAWKA',
+          fr: 'ENTRÉE',
+          de: 'VORSPEISE',
+        },
         name: {
           nl: 'Tartaar van gerookte zalm',
           en: 'Smoked salmon tartare',
@@ -187,7 +285,15 @@ const CHRISTMAS_MENUS = [
         wine: 'Pinot Bianco (Alto Adige)',
       },
       {
-        label: { nl: 'HOOFDGERECHT', en: 'MAIN COURSE', fr: 'PLAT PRINCIPAL', de: 'HAUPTGANG' },
+        label: {
+          nl: 'HOOFDGERECHT',
+          en: 'MAIN COURSE',
+          it: 'PIATTO PRINCIPALE',
+          es: 'PLATO PRINCIPAL',
+          pl: 'DANIE GŁÓWNE',
+          fr: 'PLAT PRINCIPAL',
+          de: 'HAUPTGANG',
+        },
         name: {
           nl: 'Gebraden eendenborstfilet met Grand Marnier-sinaasappelsaus',
           en: 'Roasted duck breast with Grand Marnier orange sauce',
@@ -203,7 +309,15 @@ const CHRISTMAS_MENUS = [
         wine: 'Chianti Classico Riserva',
       },
       {
-        label: { nl: 'NAGERECHT', en: 'DESSERT', fr: 'DESSERT', de: 'DESSERT' },
+        label: {
+          nl: 'NAGERECHT',
+          en: 'DESSERT',
+          it: 'DOLCE',
+          es: 'POSTRE',
+          pl: 'DESER',
+          fr: 'DESSERT',
+          de: 'DESSERT',
+        },
         name: {
           nl: 'Chocolade lavacake met vanille-ijs',
           en: 'Chocolate lava cake with vanilla ice cream',
@@ -266,6 +380,39 @@ const PAGE_COPY = {
     backHome: 'Zurück zur Startseite',
     ctaTitle: 'Reservieren Sie Ihren Weihnachtstisch bei San Lorenzo',
     ctaBtn: 'Für Weihnachten reservieren',
+  },
+  it: {
+    docTitle: 'Menu di Natale | San Lorenzo Ristorante Haarlem',
+    eyebrow: 'NATALE & FESTIVITÀ / SAN LORENZO',
+    title: 'I nostri Menu di Natale',
+    lead: 'Buon Natale e Felice Anno Nuovo! Festeggia le festività a tavola con uno dei nostri tre menu natalizi di tre portate, incluso un calice di Prosecco.',
+    winePrefix: 'Abbinamento vino:',
+    viewCard: 'Vedi carta originale',
+    backHome: 'Torna alla home',
+    ctaTitle: 'Prenota il tuo tavolo di Natale da San Lorenzo',
+    ctaBtn: 'Prenota per Natale',
+  },
+  es: {
+    docTitle: 'Menú de Navidad | San Lorenzo Ristorante Haarlem',
+    eyebrow: 'NAVIDAD Y FIESTAS / SAN LORENZO',
+    title: 'Nuestros Menús de Navidad',
+    lead: '¡Feliz Navidad y Próspero Año Nuevo! Celebra las fiestas en nuestra mesa con uno de nuestros tres menús festivos de tres platos con copa de Prosecco.',
+    winePrefix: 'Maridaje:',
+    viewCard: 'Ver carta original',
+    backHome: 'Volver al inicio',
+    ctaTitle: 'Reserva tu mesa de Navidad en San Lorenzo',
+    ctaBtn: 'Reservar para Navidad',
+  },
+  pl: {
+    docTitle: 'Menu Świąteczne | San Lorenzo Ristorante Haarlem',
+    eyebrow: 'BOŻE NARODZENIE / SAN LORENZO',
+    title: 'Nasze Menu Świąteczne',
+    lead: 'Wesołych Świąt i Szczęśliwego Nowego Roku! Świętuj przy naszym stole z jednym z trzech świątecznych trzydaniowych menu z kieliszkiem Prosecco.',
+    winePrefix: 'Dobór wina:',
+    viewCard: 'Zobacz oryginalną kartę',
+    backHome: 'Powrót na stronę główną',
+    ctaTitle: 'Zarezerwuj świąteczny stolik w San Lorenzo',
+    ctaBtn: 'Zarezerwuj na Święta',
   },
 }
 

@@ -3,10 +3,12 @@
 // Volledige menukaart (1 t/m 69) gebaseerd op de officiële PDF-menukaart.
 // ============================================================================
 
+import { extraMenuDescriptions } from './menuTranslationsExtra'
+
 export function pickLang(value, lang = 'nl') {
   if (!value) return ''
   if (typeof value === 'string') return value
-  return value[lang] || value.nl || value.en || ''
+  return value[lang] || (lang === 'nl' ? value.nl : value.en) || value.nl || value.en || ''
 }
 
 export const menuFilterGroups = [
@@ -15,6 +17,9 @@ export const menuFilterGroups = [
     label: {
       nl: 'Voorgerechten',
       en: 'Voorgerechten',
+      it: 'Antipasti',
+      es: 'Entrantes',
+      pl: 'Przystawki',
       fr: 'Entrées',
       de: 'Vorspeisen',
     },
@@ -22,12 +27,28 @@ export const menuFilterGroups = [
   },
   {
     id: 'pasta',
-    label: { nl: 'Pasta', en: 'Pasta', fr: 'Pasta', de: 'Pasta' },
+    label: {
+      nl: 'Pasta',
+      en: 'Pasta',
+      it: 'Pasta',
+      es: 'Pasta',
+      pl: 'Makarony',
+      fr: 'Pasta',
+      de: 'Pasta',
+    },
     categories: ['pasta', 'risotto'],
   },
   {
     id: 'pizza',
-    label: { nl: 'Pizza', en: 'Pizza', fr: 'Pizza', de: 'Pizza' },
+    label: {
+      nl: 'Pizza',
+      en: 'Pizza',
+      it: 'Pizza',
+      es: 'Pizza',
+      pl: 'Pizza',
+      fr: 'Pizza',
+      de: 'Pizza',
+    },
     categories: ['pizza'],
   },
   {
@@ -35,6 +56,9 @@ export const menuFilterGroups = [
     label: {
       nl: 'Vlees & Vis',
       en: 'Meat & Fish',
+      it: 'Carne & Pesce',
+      es: 'Carne y Pescado',
+      pl: 'Mięso i Ryby',
       fr: 'Viandes & Poissons',
       de: 'Fleisch & Fisch',
     },
@@ -45,6 +69,9 @@ export const menuFilterGroups = [
     label: {
       nl: 'Kindermenu',
       en: 'Kids Menu',
+      it: 'Menu Bambini',
+      es: 'Menú Infantil',
+      pl: 'Menu dla dzieci',
       fr: 'Menu Enfant',
       de: 'Kindermenü',
     },
@@ -52,7 +79,15 @@ export const menuFilterGroups = [
   },
   {
     id: 'desserts',
-    label: { nl: 'Desserts', en: 'Desserts', fr: 'Desserts', de: 'Desserts' },
+    label: {
+      nl: 'Desserts',
+      en: 'Desserts',
+      it: 'Dolci',
+      es: 'Postres',
+      pl: 'Desery',
+      fr: 'Desserts',
+      de: 'Desserts',
+    },
     categories: ['desserts'],
   },
 ]
@@ -90,6 +125,9 @@ export const menuCategories = [
     note: {
       nl: 'Glutenvrije pasta mogelijk · toeslag € 3,50',
       en: 'We also have gluten-free pasta, surcharge € 3.50',
+      it: 'Pasta senza glutine disponibile · supplemento € 3,50',
+      es: 'Pasta sin gluten disponible · suplemento 3,50 €',
+      pl: 'Dostępny makaron bezglutenowy · dopłata € 3,50',
       fr: 'Pâtes sans gluten disponibles · supplément 3,50 €',
       de: 'Glutenfreie Pasta möglich · Aufpreis € 3,50',
     },
@@ -104,12 +142,18 @@ export const menuCategories = [
     note: {
       nl: 'Glutenvrije pizza mogelijk · toeslag € 3,50',
       en: 'We also have gluten-free pizzas, surcharge € 3.50',
+      it: 'Pizza senza glutine disponibile · supplemento € 3,50',
+      es: 'Pizza sin gluten disponible · suplemento 3,50 €',
+      pl: 'Dostępna pizza bezglutenowa · dopłata € 3,50',
       fr: 'Pizzas sans gluten disponibles · supplément 3,50 €',
       de: 'Glutenfreie Pizza möglich · Aufpreis € 3,50',
     },
     story: {
       nl: 'Ons pizzadeeg rijst en fermenteert 48 uur voor uw eerste hap. Met verse ingrediënten en vakmanschap gebakken in onze steenoven voor een luchtige, knapperige bodem.',
       en: 'We bake our pizza after 48 hours of fermenting, resting and rising. Baked in our yellow dome with fresh ingredients for a light, crispy base.',
+      it: 'Il nostro impasto lievita e matura per 48 ore prima di essere cotto nel forno a pietra con ingredienti freschi, per una base leggera e croccante.',
+      es: 'Nuestra masa fermenta y reposa durante 48 horas antes de hornearse en nuestro horno de piedra con ingredientes frescos para lograr una base ligera y crujiente.',
+      pl: 'Nasze ciasto do pizzy dojrzewa i wyrasta przez 48 godzin, a następnie jest wypiekane w kamiennym piecu ze świeżymi składnikami dla lekkiego, chrupiącego spodu.',
       fr: 'Notre pâte à pizza fermente et lève pendant 48 heures avant d’être cuite au four sur pierre avec des ingrédients frais pour une croûte légère et croustillante.',
       de: 'Unser Pizzateig fermentiert und ruht 48 Stunden vor dem Backen im Steinofen — mit frischen Zutaten für einen besonders knusprigen Boden.',
     },
@@ -134,6 +178,9 @@ export const menuCategories = [
     note: {
       nl: 'Al onze visgerechten worden geserveerd met pasta en salade.',
       en: 'All our fish dishes are served with pasta and salad.',
+      it: 'Tutti i nostri piatti di pesce sono serviti con pasta e insalata.',
+      es: 'Todos nuestros platos de pescado se sirven con pasta y ensalada.',
+      pl: 'Wszystkie dania rybne podajemy z makaronem i sałatką.',
       fr: 'Tous nos plats de poisson sont servis avec des pâtes et une salade.',
       de: 'Alle Fischgerichte werden mit Pasta und Salat serviert.',
     },
@@ -158,7 +205,7 @@ export const menuCategories = [
   },
 ]
 
-export const menuItems = [
+const rawMenuItems = [
   // BREAD (1-2)
   {
     number: 1,
@@ -1471,3 +1518,17 @@ export const menuItems = [
     price: '€ 9,00',
   },
 ]
+
+export const menuItems = rawMenuItems.map((item) => {
+  const extra = extraMenuDescriptions[item.id]
+  if (!extra || !item.description || typeof item.description === 'string') {
+    return item
+  }
+  return {
+    ...item,
+    description: {
+      ...item.description,
+      ...extra,
+    },
+  }
+})
