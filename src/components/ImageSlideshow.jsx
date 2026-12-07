@@ -98,7 +98,7 @@ export default function ImageSlideshow({
         <button
           type="button"
           className="slideshow-expand-btn"
-          onClick={() => onExpand(current)}
+          onClick={() => onExpand(current, safeIndex)}
           aria-label={expandLabel || 'Enlarge photo'}
         >
           <Expand size={15} />

@@ -1855,19 +1855,107 @@ button {
 }
 
 .photo-lightbox {
-  max-width: 780px;
+  max-width: 860px;
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
 }
 
 .photo-lightbox-media {
-  max-height: 62vh;
+  position: relative;
+  height: min(56vh, 520px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
   overflow: hidden;
-  background: #111513;
+  background: #0d0d0d;
 }
 
 .photo-lightbox-media img {
   width: 100%;
-  max-height: 62vh;
+  height: 100%;
   object-fit: contain;
+}
+
+.lightbox-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 50%;
+  background: rgba(10, 10, 10, 0.68);
+  color: #ffffff;
+  backdrop-filter: blur(4px);
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.lightbox-arrow:hover {
+  background: rgba(10, 10, 10, 0.92);
+  border-color: var(--gold);
+}
+
+.lightbox-arrow-prev {
+  left: 14px;
+}
+
+.lightbox-arrow-next {
+  right: 14px;
+}
+
+.lightbox-counter {
+  position: absolute;
+  bottom: 12px;
+  right: 14px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(10, 10, 10, 0.72);
+  color: #f7f4ec;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+.lightbox-thumbs {
+  display: flex;
+  gap: 8px;
+  padding: 12px 16px;
+  background: #141414;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.lightbox-thumb {
+  flex: 0 0 74px;
+  height: 54px;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 3px;
+  overflow: hidden;
+  background: #0a0a0a;
+  opacity: 0.58;
+  transition: opacity 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.lightbox-thumb:hover {
+  opacity: 0.9;
+}
+
+.lightbox-thumb.active {
+  opacity: 1;
+  border-color: var(--gold);
+  transform: translateY(-1px);
+}
+
+.lightbox-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .photo-lightbox-title {

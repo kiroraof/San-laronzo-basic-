@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowUpRight, X } from 'lucide-react'
+import { ArrowUpRight, ChevronLeft, ChevronRight, X } from 'lucide-react'
 import ImageSlideshow from '../components/ImageSlideshow'
 import { useLanguage } from '../context/useLanguage'
 import { restaurant } from '../data/restaurantConfig'
@@ -83,7 +83,7 @@ const christmasPhotoSources = [
 
 export default function Home() {
   const { t } = useLanguage()
-  const [selectedPhoto, setSelectedPhoto] = useState(null)
+  const [lightbox, setLightbox] = useState(null)
 
   useEffect(() => {
     document.title = t.home.docTitle
@@ -93,15 +93,28 @@ export default function Home() {
   }, [t.home.docTitle, t.home.metaDescription])
 
   useEffect(() => {
-    if (!selectedPhoto) return undefined
+    if (!lightbox) return undefined
     const onKeyDown = (e) => {
       if (e.key === 'Escape') {
-        setSelectedPhoto(null)
+        setLightbox(null)
+      } else if (e.key === 'ArrowRight') {
+        setLightbox((prev) =>
+          prev ? { ...prev, index: (prev.index + 1) % prev.images.length } : null,
+        )
+      } else if (e.key === 'ArrowLeft') {
+        setLightbox((prev) =>
+          prev
+            ? {
+                ...prev,
+                index: (prev.index - 1 + prev.images.length) % prev.images.length,
+              }
+            : null,
+        )
       }
     }
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
-  }, [selectedPhoto])
+  }, [lightbox])
 
   const heroSlides = useMemo(
     () =>
@@ -257,10 +270,10 @@ export default function Home() {
                     showControls
                     showFullImage
                     expandLabel={`${t.home.zoomLabel}: ${block.title}`}
-                    onExpand={(currentImg) =>
-                      setSelectedPhoto({
-                        src: currentImg.src,
-                        alt: currentImg.alt,
+                    onExpand={(_currentImg, currentIdx) =>
+                      setLightbox({
+                        images: block.images,
+                        index: currentIdx,
                         eyebrow: block.eyebrow,
                         title: block.title,
                         caption: block.text,
@@ -334,13 +347,13 @@ export default function Home() {
       </section>
 
       <AnimatePresence>
-        {selectedPhoto && (
+        {lightbox && (
           <motion.div
             className="dish-modal-backdrop"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            onClick={() => setSelectedPhoto(null)}
+            onClick={() => setLightbox(null)}
           >
             <motion.div
               className="dish-modal photo-lightbox"
@@ -357,19 +370,76 @@ export default function Home() {
                 type="button"
                 className="dish-modal-close"
                 aria-label={t.common.closePhoto}
-                onClick={() => setSelectedPhoto(null)}
+                onClick={() => setLightbox(null)}
               >
                 <X size={18} />
               </button>
+
               <div className="photo-lightbox-media">
-                <img src={selectedPhoto.src} alt={selectedPhoto.alt} />
+                <img
+                  key={lightbox.images[lightbox.index].src}
+                  src={lightbox.images[lightbox.index].src}
+                  alt={lightbox.images[lightbox.index].alt}
+                />
+
+                {lightbox.images.length > 1 && (
+                  <>
+                    <button
+                      type="button"
+                      className="lightbox-arrow lightbox-arrow-prev"
+                      aria-label="Previous photo"
+                      onClick={() =>
+                        setLightbox((prev) => ({
+                          ...prev,
+                          index: (prev.index - 1 + prev.images.length) % prev.images.length,
+                        }))
+                      }
+                    >
+                      <ChevronLeft size={20} strokeWidth={1.75} />
+                    </button>
+                    <button
+                      type="button"
+                      className="lightbox-arrow lightbox-arrow-next"
+                      aria-label="Next photo"
+                      onClick={() =>
+                        setLightbox((prev) => ({
+                          ...prev,
+                          index: (prev.index + 1) % prev.images.length,
+                        }))
+                      }
+                    >
+                      <ChevronRight size={20} strokeWidth={1.75} />
+                    </button>
+                    <span className="lightbox-counter">
+                      {lightbox.index + 1} / {lightbox.images.length}
+                    </span>
+                  </>
+                )}
               </div>
+
+              {lightbox.images.length > 1 && (
+                <div className="lightbox-thumbs" role="tablist" aria-label={lightbox.title}>
+                  {lightbox.images.map((img, i) => (
+                    <button
+                      key={img.src}
+                      type="button"
+                      role="tab"
+                      aria-selected={i === lightbox.index}
+                      className={`lightbox-thumb ${i === lightbox.index ? 'active' : ''}`}
+                      onClick={() => setLightbox((prev) => ({ ...prev, index: i }))}
+                    >
+                      <img src={img.src} alt={`${lightbox.title} ${i + 1}`} loading="lazy" />
+                    </button>
+                  ))}
+                </div>
+              )}
+
               <div className="dish-modal-body">
-                <span className="dish-card-eyebrow">{selectedPhoto.eyebrow}</span>
+                <span className="dish-card-eyebrow">{lightbox.eyebrow}</span>
                 <h3 id="photo-lightbox-title" className="photo-lightbox-title">
-                  {selectedPhoto.title}
+                  {lightbox.title}
                 </h3>
-                <p className="dish-modal-desc">{selectedPhoto.caption}</p>
+                <p className="dish-modal-desc">{lightbox.caption}</p>
               </div>
             </motion.div>
           </motion.div>
