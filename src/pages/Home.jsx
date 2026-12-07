@@ -255,6 +255,7 @@ export default function Home() {
                     images={block.images}
                     intervalMs={SLIDE_INTERVAL_MS}
                     showControls
+                    showFullImage
                     expandLabel={`${t.home.zoomLabel}: ${block.title}`}
                     onExpand={(currentImg) =>
                       setSelectedPhoto({

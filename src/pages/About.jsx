@@ -37,14 +37,7 @@ export default function About() {
       </section>
 
       <section className="about-showcase">
-        <div className="container about-showcase-grid">
-          <div className="about-photo">
-            <img
-              src="/image/dishes/6be98f22-bff8-41d9-b840-bd3109886b4d.jpg"
-              alt={t.home.photos['dining-dish'].alt}
-            />
-          </div>
-
+        <div className="container">
           <div className="about-values">
             <p className="section-eyebrow">{t.about.valuesEyebrow}</p>
             <h2 className="section-title">{t.about.valuesTitle}</h2>

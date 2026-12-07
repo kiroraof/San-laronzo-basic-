@@ -9,6 +9,7 @@ export default function ImageSlideshow({
   showControls = false,
   showDots = false,
   dotsClassName = '',
+  showFullImage = false,
   onExpand,
   expandLabel,
 }) {
@@ -48,17 +49,49 @@ export default function ImageSlideshow({
   return (
     <div className={`slideshow ${className}`}>
       <AnimatePresence initial={false} mode="sync">
-        <motion.img
-          key={current.src}
-          src={current.src}
-          alt={current.alt || ''}
-          className="slideshow-img"
-          style={current.objectPosition ? { objectPosition: current.objectPosition } : undefined}
-          initial={{ x: '100%', opacity: 0.85 }}
-          animate={{ x: '0%', opacity: 1 }}
-          exit={{ x: '-100%', opacity: 0.85 }}
-          transition={{ duration: 0.85, ease: [0.4, 0, 0.2, 1] }}
-        />
+        {showFullImage ? (
+          <motion.div
+            key={current.src}
+            className="slideshow-slide"
+            initial={{ x: '100%', opacity: 0.85 }}
+            animate={{ x: '0%', opacity: 1 }}
+            exit={{ x: '-100%', opacity: 0.85 }}
+            transition={{ duration: 0.85, ease: [0.4, 0, 0.2, 1] }}
+          >
+            <img
+              src={current.src}
+              alt=""
+              aria-hidden="true"
+              className="slideshow-bg-blur"
+            />
+            <img
+              src={current.src}
+              alt={current.alt || ''}
+              className="slideshow-img slideshow-img-contain"
+              style={
+                current.objectPosition
+                  ? { objectPosition: current.objectPosition }
+                  : undefined
+              }
+            />
+          </motion.div>
+        ) : (
+          <motion.img
+            key={current.src}
+            src={current.src}
+            alt={current.alt || ''}
+            className="slideshow-img"
+            style={
+              current.objectPosition
+                ? { objectPosition: current.objectPosition }
+                : undefined
+            }
+            initial={{ x: '100%', opacity: 0.85 }}
+            animate={{ x: '0%', opacity: 1 }}
+            exit={{ x: '-100%', opacity: 0.85 }}
+            transition={{ duration: 0.85, ease: [0.4, 0, 0.2, 1] }}
+          />
+        )}
       </AnimatePresence>
 
       {onExpand && (
