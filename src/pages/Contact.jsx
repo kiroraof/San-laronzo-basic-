@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { ArrowUpRight, Clock, Mail, MapPin, Phone } from 'lucide-react'
+import SocialLinks from '../components/SocialLinks'
 import { useLanguage } from '../context/useLanguage'
 import { restaurant } from '../data/restaurantConfig'
 
@@ -72,6 +73,7 @@ export default function Contact() {
                 <Mail size={15} /> {restaurant.email}
               </a>
             </div>
+            <SocialLinks variant="contact" showLabels />
             <p className="contact-kvk">KVK: {restaurant.kvk}</p>
           </div>
         </div>

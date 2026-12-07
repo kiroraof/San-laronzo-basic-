@@ -1,36 +1,70 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowUpRight, Expand, X } from 'lucide-react'
-import MenuItemCard from '../components/MenuItemCard'
+import { ArrowUpRight, X } from 'lucide-react'
+import ImageSlideshow from '../components/ImageSlideshow'
 import { useLanguage } from '../context/useLanguage'
-import { getDishImage, menuCategories, menuItems, pickLang } from '../data/menuData'
 import { restaurant } from '../data/restaurantConfig'
+import { isChristmasSeason } from '../utils/christmasSeason'
 
-const restaurantPhotoSources = [
+const SLIDE_INTERVAL_MS = 10000
+
+const heroPhotoSources = [
   {
-    id: 'evening-room',
-    src: '/image/8190ea0b-c061-404e-a082-24d672309d56.jfif',
-    featured: true,
+    src: '/image/resturant/san_lorenzo_foto_3_original.jpg',
+    objectPosition: 'center 42%',
   },
   {
-    id: 'daylight-room',
-    src: '/image/6fedec89-f64c-4f99-a64d-b7dcc721483d.jfif',
+    src: '/image/resturant/sanlorenzo-1.webp',
+    objectPosition: 'center 52%',
   },
   {
-    id: 'signage',
-    src: '/image/840efd2d-837b-4dc2-85d0-d66320759e0c.jfif',
+    src: '/image/resturant/WhatsApp Image 2026-12-06 at 5.55.47 PM.jpeg?v=2',
+    objectPosition: 'center 58%',
   },
   {
-    id: 'dining-dish',
-    src: '/image/6be98f22-bff8-41d9-b840-bd3109886b4d.jpg',
+    src: '/image/resturant/8190ea0b-c061-404e-a082-24d672309d56.jfif',
+    objectPosition: 'center 58%',
+  },
+  {
+    src: '/image/resturant/san-lorenzo.jpg',
+    objectPosition: 'center 55%',
+  },
+  {
+    src: '/image/resturant/Untitled design.png',
+    objectPosition: 'center 50%',
   },
 ]
 
+const foodPhotoSources = [
+  '/image/dishes/63cf3aa4-8368-4f2b-90de-27091d0adf2a.jpg',
+  '/image/dishes/6eab2ab0-023e-4c9f-aafa-fae545585e37.jpg',
+  '/image/dishes/e2139fff-9f1c-4b25-a052-b7deb34921b5.jpg',
+  '/image/dishes/54a5c8f0-50b5-4e14-bff0-1d5a0b48c73a.jpg',
+  '/image/dishes/6be98f22-bff8-41d9-b840-bd3109886b4d.jpg',
+  '/image/dishes/83af7521-5f86-405d-84df-eb53d96b123e.jpg',
+  '/image/dishes/9ea09640-7fad-4e82-83fb-ab630c5abadc.jpg',
+  '/image/dishes/de370897-68fd-476c-adfc-abf04dc0d2ea.jpg',
+]
+
+const dessertPhotoSources = [
+  '/image/desert/7e31be3e-699e-44d4-977e-ad129457cbc9.jpg',
+]
+
+const eventPhotoSources = [
+  '/image/fastival/5301a903-3332-40d5-9390-00b8bd49c97e.jpg',
+  '/image/fastival/b9845d2b-dd26-4ac1-b43a-65812e526bc3.jpg',
+]
+
+const christmasPhotoSources = [
+  '/image/christmas/festive-1.jpg',
+  '/image/christmas/festive-2.jpg',
+  '/image/christmas/festive-3.jpg',
+]
+
 export default function Home() {
-  const { lang, t } = useLanguage()
-  const [selectedDish, setSelectedDish] = useState(null)
-  const [selectedPhotoId, setSelectedPhotoId] = useState(null)
+  const { t } = useLanguage()
+  const [selectedPhoto, setSelectedPhoto] = useState(null)
 
   useEffect(() => {
     document.title = t.home.docTitle
@@ -40,51 +74,95 @@ export default function Home() {
   }, [t.home.docTitle, t.home.metaDescription])
 
   useEffect(() => {
-    if (!selectedDish && !selectedPhotoId) return undefined
+    if (!selectedPhoto) return undefined
     const onKeyDown = (e) => {
       if (e.key === 'Escape') {
-        setSelectedDish(null)
-        setSelectedPhotoId(null)
+        setSelectedPhoto(null)
       }
     }
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
-  }, [selectedDish, selectedPhotoId])
+  }, [selectedPhoto])
 
-  const categoryMap = useMemo(
-    () => Object.fromEntries(menuCategories.map((c) => [c.id, c])),
-    [],
-  )
-
-  const featuredDishes = useMemo(
+  const heroSlides = useMemo(
     () =>
-      menuItems
-        .filter((item) => item.featured)
-        .sort((a, b) => (a.featuredOrder ?? 99) - (b.featuredOrder ?? 99))
-        .slice(0, 3),
-    [],
-  )
-
-  const restaurantPhotos = useMemo(
-    () =>
-      restaurantPhotoSources.map((photo) => ({
+      heroPhotoSources.map((photo) => ({
         ...photo,
-        ...t.home.photos[photo.id],
+        alt: t.home.photos['evening-room'].alt,
       })),
     [t.home.photos],
   )
 
-  const selectedPhoto = selectedPhotoId
-    ? restaurantPhotos.find((p) => p.id === selectedPhotoId)
-    : null
+  const christmasActive = isChristmasSeason()
+
+  const showcaseBlocks = useMemo(() => {
+    const blocks = [
+      {
+        id: 'food',
+        ...t.home.showcaseBlocks.food,
+        images: foodPhotoSources.map((src) => ({
+          src,
+          alt: t.home.showcaseBlocks.food.alt,
+        })),
+        actionType: 'internal',
+        to: '/menu',
+        buttonClass: 'btn-dark',
+      },
+      {
+        id: 'desserts',
+        ...t.home.showcaseBlocks.desserts,
+        images: dessertPhotoSources.map((src) => ({
+          src,
+          alt: t.home.showcaseBlocks.desserts.alt,
+        })),
+        actionType: 'internal',
+        to: '/menu?category=desserts',
+        buttonClass: 'btn-dark',
+      },
+      {
+        id: 'events',
+        ...t.home.showcaseBlocks.events,
+        images: eventPhotoSources.map((src) => ({
+          src,
+          alt: t.home.showcaseBlocks.events.alt,
+        })),
+        actionType: 'external',
+        href: restaurant.reservationUrl,
+        buttonClass: 'btn-gold',
+      },
+    ]
+
+    if (christmasActive) {
+      blocks.push({
+        id: 'christmas',
+        ...t.home.showcaseBlocks.christmas,
+        images: christmasPhotoSources.map((src) => ({
+          src,
+          alt: t.home.showcaseBlocks.christmas.alt,
+        })),
+        actionType: 'internal',
+        to: '/kerstmenu',
+        buttonClass: 'btn-dark',
+        secondaryHref: restaurant.reservationUrl,
+        secondaryLabel: t.home.showcaseBlocks.christmas.reserveCta,
+        isChristmas: true,
+      })
+    }
+
+    return blocks
+  }, [christmasActive, t.home.showcaseBlocks])
 
   return (
     <main className="home-page">
       <header className="home-hero">
         <div className="home-hero-media">
-          <img
-            src="/image/8190ea0b-c061-404e-a082-24d672309d56.jfif"
-            alt={t.home.photos['evening-room'].alt}
+          <ImageSlideshow
+            images={heroSlides}
+            intervalMs={SLIDE_INTERVAL_MS}
+            className="hero-slideshow"
+            showDots
+            dotsClassName="hero-slideshow-dots"
+            kenBurns
           />
           <div className="home-hero-scrim" />
         </div>
@@ -144,64 +222,66 @@ export default function Home() {
             </Link>
           </div>
 
-          <div className="restaurant-gallery-grid">
-            {restaurantPhotos.map((photo, index) => (
+          <div className="showcase-blocks">
+            {showcaseBlocks.map((block, index) => (
               <motion.article
-                key={photo.id}
-                className={`gallery-card ${photo.featured ? 'gallery-card-wide' : ''}`}
-                initial={{ opacity: 0, y: 18 }}
+                key={block.id}
+                className={`showcase-block ${block.isChristmas ? 'showcase-block-christmas' : ''}`}
+                initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.15 }}
                 transition={{ duration: 0.45, delay: index * 0.06 }}
               >
-                <button
-                  type="button"
-                  className="gallery-card-trigger"
-                  onClick={() => setSelectedPhotoId(photo.id)}
-                  aria-label={`${t.home.zoomLabel}: ${photo.title}`}
-                >
-                  <div className="gallery-card-media">
-                    <img src={photo.src} alt={photo.alt} loading="lazy" />
-                    <span className="gallery-zoom-badge" aria-hidden="true">
-                      <Expand size={14} />
-                    </span>
+                <div className="showcase-block-media">
+                  <ImageSlideshow
+                    images={block.images}
+                    intervalMs={SLIDE_INTERVAL_MS}
+                    showControls
+                    expandLabel={`${t.home.zoomLabel}: ${block.title}`}
+                    onExpand={(currentImg) =>
+                      setSelectedPhoto({
+                        src: currentImg.src,
+                        alt: currentImg.alt,
+                        eyebrow: block.eyebrow,
+                        title: block.title,
+                        caption: block.text,
+                      })
+                    }
+                  />
+                </div>
+
+                <div className="showcase-block-body">
+                  <span className="dish-card-eyebrow">{block.eyebrow}</span>
+                  <h3>{block.title}</h3>
+                  <p>{block.text}</p>
+                  <div className="showcase-block-actions">
+                    {block.actionType === 'internal' ? (
+                      <Link className={block.buttonClass} to={block.to}>
+                        {block.cta} <ArrowUpRight size={15} strokeWidth={1.75} />
+                      </Link>
+                    ) : (
+                      <a
+                        className={block.buttonClass}
+                        href={block.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {block.cta} <ArrowUpRight size={15} strokeWidth={1.75} />
+                      </a>
+                    )}
+                    {block.secondaryHref && (
+                      <a
+                        className="btn-gold"
+                        href={block.secondaryHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {block.secondaryLabel} <ArrowUpRight size={15} strokeWidth={1.75} />
+                      </a>
+                    )}
                   </div>
-                  <div className="gallery-card-body">
-                    <span className="dish-card-eyebrow">{photo.eyebrow}</span>
-                    <h3>{photo.title}</h3>
-                    <p>{photo.caption}</p>
-                  </div>
-                </button>
+                </div>
               </motion.article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="featured-section alt-surface">
-        <div className="container">
-          <div className="section-head-split">
-            <div>
-              <p className="section-eyebrow">{t.home.featuredEyebrow}</p>
-              <h2 className="section-title">{t.home.featuredTitle}</h2>
-            </div>
-            <Link className="inline-gold-link" to="/menu">
-              {t.home.featuredLink} <ArrowUpRight size={14} strokeWidth={1.75} />
-            </Link>
-          </div>
-
-          <div className="featured-grid">
-            {featuredDishes.map((item, index) => (
-              <MenuItemCard
-                key={item.id}
-                item={item}
-                categoryEyebrow={pickLang(
-                  categoryMap[item.category]?.eyebrow || item.category,
-                  lang,
-                ).toUpperCase()}
-                index={index}
-                onSelect={setSelectedDish}
-              />
             ))}
           </div>
         </div>
@@ -235,79 +315,13 @@ export default function Home() {
       </section>
 
       <AnimatePresence>
-        {selectedDish && (
-          <motion.div
-            className="dish-modal-backdrop"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setSelectedDish(null)}
-          >
-            <motion.div
-              className="dish-modal"
-              role="dialog"
-              aria-modal="true"
-              aria-labelledby="home-dish-modal-title"
-              initial={{ opacity: 0, y: 18, scale: 0.98 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 12, scale: 0.98 }}
-              transition={{ duration: 0.22 }}
-              onClick={(e) => e.stopPropagation()}
-            >
-              <button
-                type="button"
-                className="dish-modal-close"
-                aria-label={t.common.closeWindow}
-                onClick={() => setSelectedDish(null)}
-              >
-                <X size={18} />
-              </button>
-
-              <div className="dish-modal-media">
-                <img src={getDishImage(selectedDish)} alt={pickLang(selectedDish.name, lang)} />
-              </div>
-
-              <div className="dish-modal-body">
-                <span className="dish-card-eyebrow">
-                  {pickLang(
-                    categoryMap[selectedDish.category]?.eyebrow || selectedDish.category,
-                    lang,
-                  ).toUpperCase()}
-                </span>
-                <div className="dish-modal-header">
-                  <h3 id="home-dish-modal-title">{pickLang(selectedDish.name, lang)}</h3>
-                  <span className="dish-modal-price">{selectedDish.price}</span>
-                </div>
-                <p className="dish-modal-desc">{pickLang(selectedDish.description, lang)}</p>
-                {selectedDish.details && (
-                  <p className="dish-modal-extra">{pickLang(selectedDish.details, lang)}</p>
-                )}
-
-                <div className="dish-modal-actions">
-                  <Link className="btn-dark" to="/menu" onClick={() => setSelectedDish(null)}>
-                    {t.common.fullMenuCta} <ArrowUpRight size={15} />
-                  </Link>
-                  <a
-                    className="btn-gold-outline"
-                    href={restaurant.orderingUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    {t.common.orderTakeaway} <ArrowUpRight size={15} />
-                  </a>
-                </div>
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-
         {selectedPhoto && (
           <motion.div
             className="dish-modal-backdrop"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            onClick={() => setSelectedPhotoId(null)}
+            onClick={() => setSelectedPhoto(null)}
           >
             <motion.div
               className="dish-modal photo-lightbox"
@@ -324,7 +338,7 @@ export default function Home() {
                 type="button"
                 className="dish-modal-close"
                 aria-label={t.common.closePhoto}
-                onClick={() => setSelectedPhotoId(null)}
+                onClick={() => setSelectedPhoto(null)}
               >
                 <X size={18} />
               </button>

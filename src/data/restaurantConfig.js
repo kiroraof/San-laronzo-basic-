@@ -14,7 +14,7 @@ export const restaurant = {
   reservationUrl: 'https://live.reserveren.nl/reserveren_test/?token=75840ddb8d&baseurl=https://live.reserveren.nl',
   orderingUrl: 'https://sanlorenzo.ordersys.nl/',
   instagramUrl: 'https://www.instagram.com/sanlorenzohaarlem/',
-  facebookUrl: null,
+  facebookUrl: 'https://www.facebook.com/restaurantsanlorenzo/',
   mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Leidsevaart%20338%20zwart%2C%202014%20HK%20Haarlem%2C%20Netherlands',
   openingHours: [
     { day: 'Maandag', time: 'Gesloten' },

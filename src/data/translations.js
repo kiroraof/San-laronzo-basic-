@@ -32,6 +32,8 @@ export const translations = {
       takeawayHeading: 'Neem San Lorenzo mee naar huis',
       takeawayEyebrow: 'THUIS GENIETEN',
       fullMenuCta: 'Bekijk volledige menukaart',
+      christmasBanner: 'Fijne Kerstdagen & een Gelukkig Nieuwjaar — Buon Natale e Felice Anno Nuovo!',
+      christmasBannerLink: 'Bekijk het kerstmenu',
     },
     home: {
       docTitle: 'Home | San Lorenzo Ristorante Haarlem',
@@ -80,6 +82,38 @@ export const translations = {
       featuredEyebrow: 'VAN DE KAART',
       featuredTitle: 'Uit onze keuken',
       featuredLink: 'Bekijk alle gerechten',
+      showcaseBlocks: {
+        food: {
+          eyebrow: 'ONZE MENUKAART',
+          title: 'Authentieke Italiaanse gerechten',
+          text: 'Van huisgemaakte pasta’s en knapperige steenovenpizza’s tot malse vlees- en visgerechten — elke avond met aandacht en dagverse ingrediënten bereid in onze keuken.',
+          cta: 'Bekijk de menukaart',
+          alt: 'Authentiek Italiaans gerecht uit de keuken van San Lorenzo',
+        },
+        desserts: {
+          eyebrow: 'DOLCI & NAGERECHTEN',
+          title: 'Huisgemaakte Italiaanse desserts',
+          text: 'Sluit uw diner af met onze klassieke zoete lekkernijen, van romige tiramisu en panna cotta tot feestelijke nagerechten — met liefde bereid in eigen keuken.',
+          cta: 'Bekijk de dessertkaart',
+          pdfCta: 'Download dessertkaart (pdf)',
+          alt: 'Huisgemaakte Italiaanse desserts van San Lorenzo',
+        },
+        events: {
+          eyebrow: 'FEESTEN & GELEGENHEDEN',
+          title: 'Vier uw bijzondere momenten bij ons',
+          text: 'Verjaardagen, familiediners, jubilea of groepsbijeenkomsten: wij zorgen voor een warme sfeer en uitgebreide Italiaanse buffetten op maat voor uw gezelschap.',
+          cta: 'Reserveer voor uw gelegenheid',
+          alt: 'Italiaans buffet voor feesten en gelegenheden bij San Lorenzo',
+        },
+        christmas: {
+          eyebrow: 'KERST BIJ SAN LORENZO',
+          title: 'Feestelijke Kerstmenu’s I, II & III',
+          text: 'Vier de feestdagen samen aan tafel met onze drie exclusieve driegangen kerstmenu’s inclusief een feestelijk glas Prosecco als aperitief — met onder andere hertenrugfilet, zeebaarsfilet met saffraansaus en gebraden eendenborst (€ 76,– tot € 79,– p.p.).',
+          cta: 'Bekijk het kerstmenu',
+          reserveCta: 'Reserveer voor Kerst',
+          alt: 'Kerstsfeer en feestelijk diner bij San Lorenzo',
+        },
+      },
     },
     menu: {
       docTitle: 'De menukaart | San Lorenzo Ristorante',
@@ -90,6 +124,7 @@ export const translations = {
       bannerLead:
         'Ontdek onze Italiaanse gerechten. Voor thuis kunt u online bestellen en afhalen aan de Leidsevaart.',
       pdfLink: 'Download de menukaart (pdf)',
+      dessertPdfLink: 'Download de dessertkaart (pdf)',
       chooseCategory: 'KIES EEN CATEGORIE',
       all: 'Alles',
       featuredEyebrow: 'VAN DE KAART',
@@ -97,6 +132,8 @@ export const translations = {
       allDishesEyebrow: 'HET VOLLEDIGE ASSORTIMENT',
       allDishesTitle: 'Alle gerechten',
       allergyNote: 'Heeft u een allergie? Meld het aan ons personeel.',
+      vegetarian: 'Vegetarisch',
+      specialty: 'Specialiteit',
     },
     about: {
       docTitle: 'Over ons | San Lorenzo Ristorante',
@@ -177,6 +214,8 @@ export const translations = {
       takeawayHeading: 'Take San Lorenzo home with you',
       takeawayEyebrow: 'ENJOY AT HOME',
       fullMenuCta: 'View full menu',
+      christmasBanner: 'Merry Christmas & Happy New Year — Buon Natale e Felice Anno Nuovo!',
+      christmasBannerLink: 'View Christmas menu',
     },
     home: {
       docTitle: 'Home | San Lorenzo Ristorante Haarlem',
@@ -225,6 +264,38 @@ export const translations = {
       featuredEyebrow: 'FROM THE MENU',
       featuredTitle: 'From our kitchen',
       featuredLink: 'View all dishes',
+      showcaseBlocks: {
+        food: {
+          eyebrow: 'OUR MENU',
+          title: 'Authentic Italian dishes',
+          text: 'From homemade pasta and stone-baked pizzas to tender meat and fish dishes — crafted with care and daily fresh ingredients every evening in our kitchen.',
+          cta: 'Explore the menu',
+          alt: 'Authentic Italian dish from the San Lorenzo kitchen',
+        },
+        desserts: {
+          eyebrow: 'DOLCI & DESSERTS',
+          title: 'Homemade Italian desserts',
+          text: 'Finish your evening with our classic sweet treats, from creamy tiramisu and panna cotta to festive desserts — lovingly prepared in our own kitchen.',
+          cta: 'View dessert menu',
+          pdfCta: 'Download dessert menu (pdf)',
+          alt: 'Homemade Italian desserts at San Lorenzo',
+        },
+        events: {
+          eyebrow: 'PARTIES & EVENTS',
+          title: 'Celebrate your special moments with us',
+          text: 'Birthdays, family dinners, anniversaries, or group gatherings: we host your celebration with warm hospitality and generous Italian buffets tailored to your guests.',
+          cta: 'Book for your event',
+          alt: 'Italian buffet for parties and events at San Lorenzo',
+        },
+        christmas: {
+          eyebrow: 'CHRISTMAS AT SAN LORENZO',
+          title: 'Festive Christmas Menus I, II & III',
+          text: 'Celebrate the holidays around our table with three exclusive three-course Christmas menus including a festive glass of Prosecco — featuring roasted venison, sea bass with saffron sauce, and duck breast (€ 76 to € 79 per person).',
+          cta: 'View Christmas menu',
+          reserveCta: 'Reserve for Christmas',
+          alt: 'Festive Christmas dining atmosphere at San Lorenzo',
+        },
+      },
     },
     menu: {
       docTitle: 'Menu | San Lorenzo Ristorante',
@@ -235,6 +306,7 @@ export const translations = {
       bannerLead:
         'Discover our Italian dishes. For dining at home, order online for pickup at Leidsevaart.',
       pdfLink: 'Download the menu (pdf)',
+      dessertPdfLink: 'Download the dessert menu (pdf)',
       chooseCategory: 'CHOOSE A CATEGORY',
       all: 'All',
       featuredEyebrow: 'FROM THE MENU',
@@ -242,6 +314,8 @@ export const translations = {
       allDishesEyebrow: 'THE COMPLETE SELECTION',
       allDishesTitle: 'All dishes',
       allergyNote: 'Do you have an allergy? Please inform our staff.',
+      vegetarian: 'Vegetarian',
+      specialty: 'Specialty',
     },
     about: {
       docTitle: 'About us | San Lorenzo Ristorante',
@@ -322,6 +396,8 @@ export const translations = {
       takeawayHeading: 'Emportez San Lorenzo chez vous',
       takeawayEyebrow: 'À LA MAISON',
       fullMenuCta: 'Voir toute la carte',
+      christmasBanner: 'Joyeux Noël & Bonne Année — Buon Natale e Felice Anno Nuovo !',
+      christmasBannerLink: 'Voir le menu de Noël',
     },
     home: {
       docTitle: 'Accueil | San Lorenzo Ristorante Haarlem',
@@ -370,6 +446,38 @@ export const translations = {
       featuredEyebrow: 'À LA CARTE',
       featuredTitle: 'De notre cuisine',
       featuredLink: 'Voir tous les plats',
+      showcaseBlocks: {
+        food: {
+          eyebrow: 'NOTRE CARTE',
+          title: 'Plats italiens authentiques',
+          text: 'Des pâtes maison et pizzas sur pierre aux viandes et poissons savoureux — préparés chaque soir avec soin et des ingrédients frais du jour.',
+          cta: 'Découvrir la carte',
+          alt: 'Plat italien authentique de la cuisine San Lorenzo',
+        },
+        desserts: {
+          eyebrow: 'DOLCI & DESSERTS',
+          title: 'Desserts italiens maison',
+          text: 'Terminez votre dîner sur une note sucrée avec nos classiques tels que le tiramisu, la panna cotta et nos desserts festifs préparés maison.',
+          cta: 'Voir la carte des desserts',
+          pdfCta: 'Télécharger la carte desserts (pdf)',
+          alt: 'Desserts italiens maison de San Lorenzo',
+        },
+        events: {
+          eyebrow: 'FÊTES & ÉVÉNEMENTS',
+          title: 'Célébrez vos moments précieux chez nous',
+          text: 'Anniversaires, dîners de famille, célébrations ou repas de groupe : nous accueillons vos convives avec chaleur et de généreux buffets italiens sur mesure.',
+          cta: 'Réserver pour votre événement',
+          alt: 'Buffet italien pour fêtes et événements chez San Lorenzo',
+        },
+        christmas: {
+          eyebrow: 'NOËL CHEZ SAN LORENZO',
+          title: 'Menus de Noël festifs I, II & III',
+          text: 'Célébrez les fêtes autour de notre table avec nos trois menus de Noël en trois services, accompagnés d’un verre de Prosecco festif — filet de cerf, bar sauce safran et magret de canard (76 € à 79 € par personne).',
+          cta: 'Voir le menu de Noël',
+          reserveCta: 'Réserver pour Noël',
+          alt: 'Ambiance festive de Noël chez San Lorenzo',
+        },
+      },
     },
     menu: {
       docTitle: 'La carte | San Lorenzo Ristorante',
@@ -380,6 +488,7 @@ export const translations = {
       bannerLead:
         'Découvrez nos plats italiens. Pour déguster chez vous, commandez en ligne et retirez au Leidsevaart.',
       pdfLink: 'Télécharger la carte (pdf)',
+      dessertPdfLink: 'Télécharger la carte des desserts (pdf)',
       chooseCategory: 'CHOISIR UNE CATÉGORIE',
       all: 'Tout',
       featuredEyebrow: 'À LA CARTE',
@@ -387,6 +496,8 @@ export const translations = {
       allDishesEyebrow: 'LA SÉLECTION COMPLÈTE',
       allDishesTitle: 'Tous les plats',
       allergyNote: 'Vous avez une allergie ? Veuillez en informer notre personnel.',
+      vegetarian: 'Végétarien',
+      specialty: 'Spécialité',
     },
     about: {
       docTitle: 'À propos | San Lorenzo Ristorante',
@@ -467,6 +578,8 @@ export const translations = {
       takeawayHeading: 'Nehmen Sie San Lorenzo mit nach Hause',
       takeawayEyebrow: 'ZUHAUSE GENIESSEN',
       fullMenuCta: 'Komplette Speisekarte ansehen',
+      christmasBanner: 'Frohe Weihnachten & ein glückliches neues Jahr — Buon Natale e Felice Anno Nuovo!',
+      christmasBannerLink: 'Weihnachtsmenü ansehen',
     },
     home: {
       docTitle: 'Startseite | San Lorenzo Ristorante Haarlem',
@@ -515,6 +628,38 @@ export const translations = {
       featuredEyebrow: 'AUS DER KARTE',
       featuredTitle: 'Aus unserer Küche',
       featuredLink: 'Alle Gerichte ansehen',
+      showcaseBlocks: {
+        food: {
+          eyebrow: 'UNSERE SPEISEKARTE',
+          title: 'Authentische italienische Gerichte',
+          text: 'Von hausgemachter Pasta und Steinofenpizza bis hin zu zarten Fleisch- und Fischgerichten — jeden Abend frisch mit ausgewählten italienischen Zutaten zubereitet.',
+          cta: 'Speisekarte entdecken',
+          alt: 'Authentisches italienisches Gericht aus der Küche von San Lorenzo',
+        },
+        desserts: {
+          eyebrow: 'DOLCI & DESSERTS',
+          title: 'Hausgemachte italienische Desserts',
+          text: 'Runden Sie Ihren Abend mit unseren klassischen Süßspeisen ab — von cremigem Tiramisu und Panna Cotta bis zu festlichen Desserts aus eigener Küche.',
+          cta: 'Dessertkarte ansehen',
+          pdfCta: 'Dessertkarte herunterladen (pdf)',
+          alt: 'Hausgemachte italienische Desserts von San Lorenzo',
+        },
+        events: {
+          eyebrow: 'FEIERN & ANLÄSSE',
+          title: 'Feiern Sie besondere Momente bei uns',
+          text: 'Geburtstage, Familienessen, Jubiläen oder Gruppenfeiern: Wir gestalten Ihren Anlass mit herzlicher Gastfreundschaft und italienischen Buffets nach Wunsch.',
+          cta: 'Für Ihre Feier reservieren',
+          alt: 'Italienisches Buffet für Feiern und Anlässe bei San Lorenzo',
+        },
+        christmas: {
+          eyebrow: 'WEIHNACHTEN BEI SAN LORENZO',
+          title: 'Festliche Weihnachtsmenüs I, II & III',
+          text: 'Feiern Sie die Festtage an unserem Tisch mit drei exklusiven Drei-Gänge-Weihnachtsmenüs inklusive einem Glas Prosecco — mit Hirschrückenfilet, Wolfsbarsch in Safransauce und Entenbrust (€ 76 bis € 79 pro Person).',
+          cta: 'Weihnachtsmenü ansehen',
+          reserveCta: 'Für Weihnachten reservieren',
+          alt: 'Festliche Weihnachtsatmosphäre bei San Lorenzo',
+        },
+      },
     },
     menu: {
       docTitle: 'Speisekarte | San Lorenzo Ristorante',
@@ -525,6 +670,7 @@ export const translations = {
       bannerLead:
         'Entdecken Sie unsere italienischen Gerichte. Für zu Hause können Sie online bestellen und an der Leidsevaart abholen.',
       pdfLink: 'Speisekarte herunterladen (pdf)',
+      dessertPdfLink: 'Dessertkarte herunterladen (pdf)',
       chooseCategory: 'KATEGORIE WÄHLEN',
       all: 'Alle',
       featuredEyebrow: 'AUS DER KARTE',
@@ -532,6 +678,8 @@ export const translations = {
       allDishesEyebrow: 'DAS GESAMTE ANGEBOT',
       allDishesTitle: 'Alle Gerichte',
       allergyNote: 'Haben Sie eine Allergie? Bitte informieren Sie unser Personal.',
+      vegetarian: 'Vegetarisch',
+      specialty: 'Spezialität',
     },
     about: {
       docTitle: 'Über uns | San Lorenzo Ristorante',

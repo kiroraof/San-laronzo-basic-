@@ -497,6 +497,233 @@ button {
   text-underline-offset: 4px;
 }
 
+.menu-banner-actions {
+  margin-top: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* =========================================
+   WRITTEN MENU (TEXT-ONLY EDITORIAL LAYOUT)
+   ========================================= */
+.written-menu-section {
+  background: var(--cream);
+  padding: clamp(48px, 5.5vw, 76px) 0 clamp(60px, 6.5vw, 88px);
+}
+
+.written-menu-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-bottom: 32px;
+}
+
+.written-menu-legend {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.menu-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.menu-veg-icon {
+  color: #2e7d47;
+}
+
+.menu-spec-icon {
+  color: var(--gold-text);
+}
+
+.written-menu-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  align-items: start;
+}
+
+.written-menu-grid.single {
+  grid-template-columns: minmax(0, 840px);
+}
+
+.written-category-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  padding: clamp(24px, 3vw, 36px);
+}
+
+.written-category-header {
+  padding-bottom: 16px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--border-strong);
+}
+
+.written-category-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(28px, 2.5vw, 34px);
+  font-weight: 500;
+  line-height: 1.12;
+  color: var(--ink);
+  margin: 0;
+}
+
+.written-category-note {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--gold-text);
+  margin: 8px 0 0;
+}
+
+.written-category-story {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--muted);
+  font-style: italic;
+  margin: 10px 0 0;
+}
+
+.written-menu-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.written-menu-item {
+  padding: 6px 0;
+}
+
+.written-menu-item.is-specialty {
+  padding: 12px 14px;
+  margin: 4px -14px;
+  background: #fbf7ec;
+  border: 1px solid rgba(198, 167, 100, 0.55);
+  border-radius: 2px;
+}
+
+.written-item-top {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.written-item-num {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--gold-text);
+  min-width: 20px;
+  flex-shrink: 0;
+}
+
+.written-item-name-wrap {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.written-item-name {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.menu-badge-veg {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #2e7d47;
+}
+
+.menu-badge-specialty {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold-text);
+  background: rgba(198, 167, 100, 0.16);
+  border: 1px solid rgba(198, 167, 100, 0.45);
+  padding: 2px 7px;
+  border-radius: 2px;
+}
+
+.written-item-dots {
+  flex: 1;
+  min-width: 18px;
+  border-bottom: 1px dotted var(--border-strong);
+  transform: translateY(-4px);
+}
+
+.written-item-price-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  flex-shrink: 0;
+}
+
+.written-item-price {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.written-item-secondary-price {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+  white-space: nowrap;
+  margin-top: 2px;
+}
+
+.written-item-desc {
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--muted);
+  margin: 4px 0 0 30px;
+}
+
+.written-item-desc.no-indent {
+  margin-left: 0;
+}
+
+.written-menu-footer {
+  margin-top: 36px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border-strong);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.written-menu-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.written-allergy-note {
+  font-size: 14px;
+  color: var(--muted);
+  margin: 0;
+}
+
 /* =========================================
    CATEGORY FILTER BAR
    ========================================= */
@@ -842,11 +1069,13 @@ button {
 .home-hero-scrim {
   position: absolute;
   inset: 0;
+  z-index: 1;
+  pointer-events: none;
   background: linear-gradient(
     90deg,
-    rgba(14, 36, 27, 0.94) 0%,
-    rgba(14, 36, 27, 0.84) 52%,
-    rgba(14, 36, 27, 0.56) 100%
+    rgba(14, 36, 27, 0.72) 0%,
+    rgba(14, 36, 27, 0.44) 48%,
+    rgba(14, 36, 27, 0.14) 100%
   );
 }
 
@@ -859,6 +1088,10 @@ button {
   max-width: 650px;
 }
 
+.home-hero .banner-eyebrow {
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.45);
+}
+
 .home-hero-title {
   font-family: 'Cormorant Garamond', Georgia, serif;
   font-size: clamp(44px, 5.4vw, 68px);
@@ -866,6 +1099,12 @@ button {
   line-height: 1.04;
   letter-spacing: -0.015em;
   margin: 0 0 18px;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.42);
+}
+
+.home-hero .banner-lead {
+  color: rgba(255, 255, 255, 0.92);
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.45);
 }
 
 .home-hero-actions {
@@ -873,6 +1112,15 @@ button {
   flex-wrap: wrap;
   gap: 12px;
   margin-top: 28px;
+}
+
+.home-hero .btn-light-outline {
+  background: rgba(14, 36, 27, 0.38);
+  backdrop-filter: blur(4px);
+}
+
+.home-hero .btn-light-outline:hover {
+  background: rgba(14, 36, 27, 0.62);
 }
 
 .story-band {
@@ -903,6 +1151,458 @@ button {
 .featured-section.alt-surface {
   background: var(--cream-alt);
   border-top: 1px solid rgba(20, 38, 30, 0.08);
+}
+
+/* =========================================
+   IMAGE SLIDESHOW & 3-BLOCK SHOWCASE
+   ========================================= */
+.slideshow {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #141c18;
+}
+
+.slideshow-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.slideshow-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 2px;
+  background: rgba(14, 36, 27, 0.62);
+  color: #ffffff;
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  transition: opacity 0.22s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.slideshow:hover .slideshow-arrow,
+.slideshow:focus-within .slideshow-arrow {
+  opacity: 1;
+}
+
+.slideshow-arrow:hover {
+  background: rgba(14, 36, 27, 0.88);
+  border-color: var(--gold);
+}
+
+.slideshow-arrow-prev {
+  left: 14px;
+}
+
+.slideshow-arrow-next {
+  right: 14px;
+}
+
+.slideshow-expand-btn {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 3;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 2px;
+  background: rgba(14, 36, 27, 0.65);
+  color: #ffffff;
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  transition: opacity 0.22s ease, background 0.2s ease;
+}
+
+.slideshow:hover .slideshow-expand-btn,
+.slideshow:focus-within .slideshow-expand-btn {
+  opacity: 1;
+}
+
+.slideshow-expand-btn:hover {
+  background: rgba(14, 36, 27, 0.9);
+}
+
+.slideshow-dots {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(14, 36, 27, 0.48);
+  backdrop-filter: blur(4px);
+}
+
+.slideshow-dot {
+  width: 7px;
+  height: 7px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.48);
+  transition: width 0.28s ease, background 0.22s ease;
+}
+
+.slideshow-dot:hover {
+  background: rgba(255, 255, 255, 0.85);
+}
+
+.slideshow-dot.active {
+  width: 22px;
+  background: var(--gold);
+}
+
+.hero-slideshow-dots {
+  left: auto;
+  right: clamp(20px, 4vw, 48px);
+  bottom: 22px;
+  transform: none;
+  z-index: 4;
+}
+
+.showcase-blocks {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  margin-top: 32px;
+}
+
+.showcase-block {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  align-items: stretch;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  overflow: hidden;
+  transition: box-shadow 0.25s ease;
+}
+
+.showcase-block:hover {
+  box-shadow: 0 14px 32px rgba(18, 43, 33, 0.08);
+}
+
+.showcase-block-media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  min-height: 340px;
+  height: 100%;
+  background: #141c18;
+}
+
+.showcase-block-body {
+  padding: clamp(28px, 3.6vw, 48px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.showcase-block-body h3 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(28px, 2.7vw, 38px);
+  font-weight: 500;
+  line-height: 1.15;
+  color: var(--ink);
+  margin: 8px 0 14px;
+}
+
+.showcase-block-body p {
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--muted);
+  margin: 0;
+}
+
+.showcase-block-actions {
+  margin-top: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.slideshow-contain {
+  background: #f3ebd8;
+}
+
+.slideshow-contain .slideshow-img {
+  object-fit: contain;
+  padding: 12px;
+}
+
+.showcase-block-christmas {
+  border-color: rgba(198, 167, 100, 0.72);
+  background: linear-gradient(135deg, #ffffff 0%, #fcf8ee 100%);
+  box-shadow: 0 10px 28px rgba(198, 167, 100, 0.12);
+}
+
+/* =========================================
+   CHRISTMAS GREETING BAR & KERSTMENU PAGE
+   ========================================= */
+.christmas-greeting-bar {
+  position: relative;
+  z-index: 97;
+  background: linear-gradient(90deg, #0d2219 0%, #17382b 50%, #0d2219 100%);
+  border-bottom: 1px solid rgba(198, 167, 100, 0.35);
+  color: #f7f4ec;
+  padding: 10px 0;
+}
+
+.christmas-greeting-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  font-size: 13px;
+  text-align: center;
+}
+
+.christmas-greeting-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: rgba(255, 250, 238, 0.94);
+  font-weight: 500;
+}
+
+.christmas-greeting-icon {
+  color: var(--gold);
+  flex-shrink: 0;
+}
+
+.christmas-greeting-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--gold);
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(198, 167, 100, 0.5);
+  padding-bottom: 1px;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.christmas-greeting-link:hover {
+  color: #ffffff;
+  border-color: #ffffff;
+}
+
+.christmas-menus-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  align-items: stretch;
+}
+
+.christmas-menu-card {
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, #fffdf7 0%, #f9f3e3 100%);
+  border: 1px solid rgba(198, 167, 100, 0.65);
+  border-radius: 2px;
+  padding: clamp(24px, 2.8vw, 34px);
+  box-shadow: 0 12px 28px rgba(18, 43, 33, 0.06);
+}
+
+.christmas-menu-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 14px;
+  padding-bottom: 18px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid rgba(198, 167, 100, 0.45);
+}
+
+.christmas-menu-card-head h2 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 32px;
+  font-weight: 500;
+  color: var(--ink);
+  margin: 0;
+}
+
+.christmas-menu-price {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.christmas-menu-price strong {
+  display: block;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--gold-text);
+  line-height: 1;
+}
+
+.christmas-menu-price span {
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.christmas-courses {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  flex: 1;
+}
+
+.christmas-course-label {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--gold-text);
+  margin-bottom: 4px;
+}
+
+.christmas-course h3 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--ink);
+  margin: 0 0 5px;
+}
+
+.christmas-course p {
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--muted);
+  margin: 0;
+}
+
+.christmas-course-wine {
+  margin-top: 5px !important;
+  font-style: italic;
+  font-size: 12.5px !important;
+  color: var(--gold-text) !important;
+}
+
+.christmas-menu-card-foot {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(198, 167, 100, 0.35);
+}
+
+.christmas-card-btn {
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+
+/* =========================================
+   CHRISTMAS SEASON ANIMATIONS (AUTO-EXPIRES)
+   ========================================= */
+.christmas-garland {
+  position: fixed;
+  top: 78px;
+  left: 0;
+  right: 0;
+  height: 14px;
+  z-index: 98;
+  pointer-events: none;
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-start;
+  padding-inline: 12px;
+  overflow: hidden;
+}
+
+.christmas-bulb {
+  width: 6px;
+  height: 9px;
+  border-radius: 50% 50% 60% 60%;
+  animation: christmasTwinkle 2.8s ease-in-out infinite;
+}
+
+.christmas-bulb.is-gold {
+  background: #e9c97b;
+  box-shadow: 0 0 8px 2px rgba(233, 201, 123, 0.75);
+}
+
+.christmas-bulb.is-cream {
+  background: #fff6dc;
+  box-shadow: 0 0 7px 2px rgba(255, 246, 220, 0.65);
+}
+
+@keyframes christmasTwinkle {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+.christmas-snow-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.christmas-flake {
+  position: absolute;
+  top: -28px;
+  color: rgba(255, 255, 255, 0.9);
+  text-shadow: 0 0 6px rgba(18, 43, 33, 0.28);
+  opacity: var(--flake-opacity, 0.5);
+  user-select: none;
+  will-change: transform;
+  animation: christmasFall linear infinite;
+}
+
+.christmas-flake.is-gold {
+  color: rgba(212, 178, 106, 0.92);
+  text-shadow: 0 0 8px rgba(198, 167, 100, 0.45);
+}
+
+@keyframes christmasFall {
+  0% {
+    transform: translate3d(0, -5vh, 0) rotate(0deg);
+  }
+  25% {
+    transform: translate3d(14px, 24vh, 0) rotate(90deg);
+  }
+  50% {
+    transform: translate3d(-12px, 52vh, 0) rotate(180deg);
+  }
+  75% {
+    transform: translate3d(16px, 78vh, 0) rotate(270deg);
+  }
+  100% {
+    transform: translate3d(-8px, 106vh, 0) rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .christmas-snow-layer,
+  .christmas-garland {
+    display: none;
+  }
 }
 
 .restaurant-gallery-grid {
@@ -1365,8 +2065,60 @@ button {
 }
 
 .footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
   font-size: 12.5px;
   color: rgba(247, 244, 236, 0.65);
+}
+
+.social-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border-radius: 2px;
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.social-links-footer .social-link {
+  color: rgba(247, 244, 236, 0.9);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(247, 244, 236, 0.2);
+}
+
+.social-links-footer .social-link:hover {
+  color: #ffffff;
+  border-color: var(--gold);
+  background: rgba(198, 167, 100, 0.14);
+}
+
+.social-links-contact {
+  margin: 0 0 18px;
+}
+
+.social-links-contact .social-link {
+  color: var(--ink);
+  background: var(--cream);
+  border: 1px solid var(--border-strong);
+}
+
+.social-links-contact .social-link:hover {
+  color: var(--green-900);
+  border-color: var(--gold);
+  background: var(--sand);
 }
 
 /* =========================================
@@ -1389,8 +2141,19 @@ button {
   }
 
   .story-band-grid,
-  .about-showcase-grid {
+  .about-showcase-grid,
+  .showcase-block,
+  .written-menu-grid,
+  .christmas-menus-grid {
     grid-template-columns: 1fr;
+  }
+
+  .showcase-block-media {
+    min-height: 260px;
+  }
+
+  .slideshow-arrow {
+    opacity: 1;
   }
 }
 

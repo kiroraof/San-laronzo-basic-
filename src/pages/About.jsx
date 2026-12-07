@@ -40,7 +40,7 @@ export default function About() {
         <div className="container about-showcase-grid">
           <div className="about-photo">
             <img
-              src="/image/6be98f22-bff8-41d9-b840-bd3109886b4d.jpg"
+              src="/image/dishes/6be98f22-bff8-41d9-b840-bd3109886b4d.jpg"
               alt={t.home.photos['dining-dish'].alt}
             />
           </div>

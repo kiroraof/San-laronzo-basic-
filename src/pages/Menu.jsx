@@ -1,15 +1,30 @@
-import { useEffect, useMemo, useState } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowUpRight, X } from 'lucide-react'
-import MenuItemCard from '../components/MenuItemCard'
+import { useEffect, useMemo } from 'react'
+import { useSearchParams } from 'react-router-dom'
+import { ArrowUpRight, FileDown, Leaf, Sparkles } from 'lucide-react'
 import { useLanguage } from '../context/useLanguage'
-import { getDishImage, menuCategories, menuItems, pickLang } from '../data/menuData'
+import { menuCategories, menuItems, pickLang } from '../data/menuData'
 import { restaurant } from '../data/restaurantConfig'
 
 export default function Menu() {
   const { lang, t } = useLanguage()
-  const [active, setActive] = useState('alles')
-  const [selectedDish, setSelectedDish] = useState(null)
+  const [searchParams, setSearchParams] = useSearchParams()
+
+  const categoryMap = useMemo(
+    () => Object.fromEntries(menuCategories.map((c) => [c.id, c])),
+    [],
+  )
+
+  const requestedCategory = searchParams.get('category')
+  const active =
+    requestedCategory && categoryMap[requestedCategory] ? requestedCategory : 'alles'
+
+  const selectCategory = (id) => {
+    if (id === 'alles') {
+      setSearchParams({})
+    } else {
+      setSearchParams({ category: id })
+    }
+  }
 
   useEffect(() => {
     document.title = t.menu.docTitle
@@ -18,34 +33,10 @@ export default function Menu() {
       ?.setAttribute('content', t.menu.metaDescription)
   }, [t.menu.docTitle, t.menu.metaDescription])
 
-  useEffect(() => {
-    if (!selectedDish) return undefined
-    const onKeyDown = (e) => {
-      if (e.key === 'Escape') setSelectedDish(null)
-    }
-    window.addEventListener('keydown', onKeyDown)
-    return () => window.removeEventListener('keydown', onKeyDown)
-  }, [selectedDish])
-
-  const categoryMap = useMemo(
-    () => Object.fromEntries(menuCategories.map((c) => [c.id, c])),
-    [],
-  )
-
-  const featuredItems = useMemo(
-    () =>
-      menuItems
-        .filter((item) => item.featured)
-        .sort((a, b) => (a.featuredOrder ?? 99) - (b.featuredOrder ?? 99)),
-    [],
-  )
-
   const visibleCategories = useMemo(() => {
     if (active === 'alles') return menuCategories
     return menuCategories.filter((cat) => cat.id === active)
   }, [active])
-
-  const selectedCategory = selectedDish ? categoryMap[selectedDish.category] : null
 
   return (
     <main className="menu-page">
@@ -54,15 +45,28 @@ export default function Menu() {
           <p className="banner-eyebrow">{t.menu.bannerEyebrow}</p>
           <h1 className="banner-title">{t.menu.bannerTitle}</h1>
           <p className="banner-lead">{t.menu.bannerLead}</p>
-          <a
-            className="banner-pdf-link"
-            href="/menukaart-san-lorenzo.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            download="San-Lorenzo-Menukaart.pdf"
-          >
-            {t.menu.pdfLink} <ArrowUpRight size={14} strokeWidth={1.75} />
-          </a>
+          <div className="menu-banner-actions">
+            <a
+              className="btn-gold"
+              href="/menukaart-san-lorenzo.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              download="San-Lorenzo-Menukaart.pdf"
+            >
+              <FileDown size={16} strokeWidth={1.75} />
+              {t.menu.pdfLink}
+            </a>
+            <a
+              className="btn-light-outline"
+              href="/dessertkaart-san-lorenzo.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              download="San-Lorenzo-Dessertkaart.pdf"
+            >
+              <FileDown size={16} strokeWidth={1.75} />
+              {t.menu.dessertPdfLink}
+            </a>
+          </div>
         </div>
       </header>
 
@@ -75,7 +79,7 @@ export default function Menu() {
               role="tab"
               aria-selected={active === 'alles'}
               className={`category-pill ${active === 'alles' ? 'active' : ''}`}
-              onClick={() => setActive('alles')}
+              onClick={() => selectCategory('alles')}
             >
               {t.menu.all}
             </button>
@@ -86,7 +90,7 @@ export default function Menu() {
                 role="tab"
                 aria-selected={active === category.id}
                 className={`category-pill ${active === category.id ? 'active' : ''}`}
-                onClick={() => setActive(category.id)}
+                onClick={() => selectCategory(category.id)}
               >
                 {pickLang(category.label, lang)}
               </button>
@@ -95,162 +99,151 @@ export default function Menu() {
         </div>
       </section>
 
-      {active === 'alles' && featuredItems.length > 0 && (
-        <section className="featured-section">
-          <div className="container">
-            <p className="section-eyebrow">{t.menu.featuredEyebrow}</p>
-            <h2 className="section-title">{t.menu.featuredTitle}</h2>
+      <section className="written-menu-section" id="menu-overzicht">
+        <div className="container">
+          <div className="written-menu-head">
+            <div>
+              <p className="section-eyebrow">{t.menu.allDishesEyebrow}</p>
+              <h2 className="section-title">
+                {active === 'alles'
+                  ? t.menu.allDishesTitle
+                  : pickLang(categoryMap[active]?.label, lang) || t.menu.allDishesTitle}
+              </h2>
+            </div>
 
-            <div className="featured-grid">
-              {featuredItems.map((item, index) => (
-                <MenuItemCard
-                  key={item.id}
-                  item={item}
-                  categoryEyebrow={pickLang(
-                    categoryMap[item.category]?.eyebrow || item.category,
-                    lang,
-                  ).toUpperCase()}
-                  index={index}
-                  onSelect={setSelectedDish}
-                />
-              ))}
+            <div className="written-menu-legend" aria-label="Legenda">
+              <span className="menu-legend-item">
+                <Leaf size={13} strokeWidth={2} className="menu-veg-icon" />
+                {t.menu.vegetarian}
+              </span>
+              <span className="menu-legend-item">
+                <Sparkles size={13} strokeWidth={1.9} className="menu-spec-icon" />
+                {t.menu.specialty}
+              </span>
             </div>
           </div>
-        </section>
-      )}
 
-      <section className="all-dishes-section" id="menu-overzicht">
-        <div className="container">
-          <p className="section-eyebrow">{t.menu.allDishesEyebrow}</p>
-          <h2 className="section-title">
-            {active === 'alles'
-              ? t.menu.allDishesTitle
-              : pickLang(categoryMap[active]?.label, lang) || t.menu.allDishesTitle}
-          </h2>
-          <p className="all-dishes-note">{t.menu.allergyNote}</p>
-
-          <div className="menu-category-sections">
+          <div className={`written-menu-grid ${active !== 'alles' ? 'single' : ''}`}>
             {visibleCategories.map((category) => {
               const items = menuItems.filter((item) => item.category === category.id)
               return (
-                <div className="menu-category-block" key={category.id}>
-                  <div className="menu-category-block-head">
-                    <h3 className="menu-category-heading">{pickLang(category.label, lang)}</h3>
+                <article className="written-category-card" key={category.id}>
+                  <div className="written-category-header">
+                    <h3 className="written-category-title">{pickLang(category.label, lang)}</h3>
                     {category.note && (
-                      <p className="menu-category-subnote">{pickLang(category.note, lang)}</p>
+                      <p className="written-category-note">{pickLang(category.note, lang)}</p>
+                    )}
+                    {category.story && (
+                      <p className="written-category-story">{pickLang(category.story, lang)}</p>
                     )}
                   </div>
 
-                  <div className="featured-grid">
-                    {items.map((item, index) => (
-                      <MenuItemCard
+                  <ul className="written-menu-list">
+                    {items.map((item) => (
+                      <li
                         key={item.id}
-                        item={item}
-                        categoryEyebrow={pickLang(
-                          category.eyebrow || category.label,
-                          lang,
-                        ).toUpperCase()}
-                        index={index}
-                        onSelect={setSelectedDish}
-                      />
+                        className={`written-menu-item ${item.specialty ? 'is-specialty' : ''}`}
+                      >
+                        <div className="written-item-top">
+                          {item.number != null && (
+                            <span className="written-item-num">{item.number}</span>
+                          )}
+                          <div className="written-item-name-wrap">
+                            <span className="written-item-name">{pickLang(item.name, lang)}</span>
+                            {item.veg && (
+                              <span
+                                className="menu-badge-veg"
+                                title={t.menu.vegetarian}
+                                aria-label={t.menu.vegetarian}
+                              >
+                                <Leaf size={12} strokeWidth={2.2} />
+                              </span>
+                            )}
+                            {item.specialty && (
+                              <span className="menu-badge-specialty">{t.menu.specialty}</span>
+                            )}
+                          </div>
+                          <span className="written-item-dots" aria-hidden="true" />
+                          <div className="written-item-price-col">
+                            <span className="written-item-price">{item.price}</span>
+                            {item.secondaryPrice && (
+                              <span className="written-item-secondary-price">
+                                {pickLang(item.secondaryPrice, lang)}
+                              </span>
+                            )}
+                          </div>
+                        </div>
+                        {item.description && (
+                          <p
+                            className={`written-item-desc ${
+                              item.number == null ? 'no-indent' : ''
+                            }`}
+                          >
+                            {pickLang(item.description, lang)}
+                          </p>
+                        )}
+                      </li>
                     ))}
-                  </div>
-                </div>
+                  </ul>
+                </article>
               )
             })}
+          </div>
+
+          <div className="written-menu-footer">
+            <p className="written-allergy-note">{t.menu.allergyNote}</p>
+            <div className="written-menu-footer-links">
+              <a
+                className="inline-gold-link"
+                href="/menukaart-san-lorenzo.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                download="San-Lorenzo-Menukaart.pdf"
+              >
+                <FileDown size={15} strokeWidth={1.75} />
+                {t.menu.pdfLink}
+              </a>
+              <a
+                className="inline-gold-link"
+                href="/dessertkaart-san-lorenzo.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                download="San-Lorenzo-Dessertkaart.pdf"
+              >
+                <FileDown size={15} strokeWidth={1.75} />
+                {t.menu.dessertPdfLink}
+              </a>
+            </div>
           </div>
         </div>
       </section>
 
       <section className="takeaway-banner">
-        <div className="container">
-          <h2 className="takeaway-title">{t.common.takeawayHeading}</h2>
-          <a
-            className="btn-dark"
-            href={restaurant.orderingUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            {t.common.orderTakeaway} <ArrowUpRight size={15} strokeWidth={1.75} />
-          </a>
+        <div className="container takeaway-split">
+          <div>
+            <p className="section-eyebrow">{t.common.takeawayEyebrow}</p>
+            <h2 className="takeaway-title">{t.common.takeawayHeading}</h2>
+          </div>
+          <div className="takeaway-actions">
+            <a
+              className="btn-dark"
+              href={restaurant.orderingUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {t.common.orderTakeaway} <ArrowUpRight size={15} strokeWidth={1.75} />
+            </a>
+            <a
+              className="btn-gold-outline"
+              href={restaurant.reservationUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {t.common.reserveTable} <ArrowUpRight size={15} strokeWidth={1.75} />
+            </a>
+          </div>
         </div>
       </section>
-
-      <AnimatePresence>
-        {selectedDish && (
-          <motion.div
-            className="dish-modal-backdrop"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setSelectedDish(null)}
-          >
-            <motion.div
-              className="dish-modal"
-              role="dialog"
-              aria-modal="true"
-              aria-labelledby="dish-modal-title"
-              initial={{ opacity: 0, y: 18, scale: 0.98 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 12, scale: 0.98 }}
-              transition={{ duration: 0.22 }}
-              onClick={(e) => e.stopPropagation()}
-            >
-              <button
-                type="button"
-                className="dish-modal-close"
-                aria-label={t.common.closeWindow}
-                onClick={() => setSelectedDish(null)}
-              >
-                <X size={18} />
-              </button>
-
-              <div className="dish-modal-media">
-                <img src={getDishImage(selectedDish)} alt={pickLang(selectedDish.name, lang)} />
-              </div>
-
-              <div className="dish-modal-body">
-                <span className="dish-card-eyebrow">
-                  {pickLang(
-                    selectedCategory?.eyebrow || selectedDish.category,
-                    lang,
-                  ).toUpperCase()}
-                </span>
-                <div className="dish-modal-header">
-                  <h3 id="dish-modal-title">{pickLang(selectedDish.name, lang)}</h3>
-                  <span className="dish-modal-price">{selectedDish.price}</span>
-                </div>
-                <p className="dish-modal-desc">{pickLang(selectedDish.description, lang)}</p>
-                {selectedDish.details && (
-                  <p className="dish-modal-extra">{pickLang(selectedDish.details, lang)}</p>
-                )}
-                {selectedCategory?.note && (
-                  <p className="dish-modal-dietary">{pickLang(selectedCategory.note, lang)}</p>
-                )}
-
-                <div className="dish-modal-actions">
-                  <a
-                    className="btn-dark"
-                    href={restaurant.reservationUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    {t.common.reserveTable} <ArrowUpRight size={15} />
-                  </a>
-                  <a
-                    className="btn-gold-outline"
-                    href={restaurant.orderingUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    {t.common.orderTakeaway} <ArrowUpRight size={15} />
-                  </a>
-                </div>
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </main>
   )
 }

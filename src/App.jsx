@@ -4,8 +4,10 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { LanguageProvider } from './context/LanguageContext'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
+import ChristmasOverlay from './components/ChristmasOverlay'
 import Home from './pages/Home'
 import Menu from './pages/Menu'
+import ChristmasMenu from './pages/ChristmasMenu'
 import About from './pages/About'
 import Contact from './pages/Contact'
 import './App.css'
@@ -34,6 +36,7 @@ function AnimatedRoutes() {
         <Routes location={location}>
           <Route path="/" element={<Home />} />
           <Route path="/menu" element={<Menu />} />
+          <Route path="/kerstmenu" element={<ChristmasMenu />} />
           <Route path="/over-ons" element={<About />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="*" element={<Home />} />
@@ -58,6 +61,7 @@ export default function App() {
       <BrowserRouter>
         <ScrollAndMeta />
         <Navbar />
+        <ChristmasOverlay />
         <AnimatedRoutes />
         <Footer />
       </BrowserRouter>

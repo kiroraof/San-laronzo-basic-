@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { useLanguage } from '../context/useLanguage'
 import { restaurant } from '../data/restaurantConfig'
+import SocialLinks from './SocialLinks'
 
 export default function Footer() {
   const { t } = useLanguage()
@@ -30,6 +31,7 @@ export default function Footer() {
 
         <div className="footer-bottom">
           <span>{t.footer.copyright}</span>
+          <SocialLinks variant="footer" showLabels />
         </div>
       </div>
     </footer>
