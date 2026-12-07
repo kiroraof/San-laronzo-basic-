@@ -9,6 +9,54 @@ export function pickLang(value, lang = 'nl') {
   return value[lang] || value.nl || value.en || ''
 }
 
+export const menuFilterGroups = [
+  {
+    id: 'voorgerechten',
+    label: {
+      nl: 'Voorgerechten',
+      en: 'Voorgerechten',
+      fr: 'Entrées',
+      de: 'Vorspeisen',
+    },
+    categories: ['brood', 'soepen', 'voorgerechten', 'salades'],
+  },
+  {
+    id: 'pasta',
+    label: { nl: 'Pasta', en: 'Pasta', fr: 'Pasta', de: 'Pasta' },
+    categories: ['pasta', 'risotto'],
+  },
+  {
+    id: 'pizza',
+    label: { nl: 'Pizza', en: 'Pizza', fr: 'Pizza', de: 'Pizza' },
+    categories: ['pizza'],
+  },
+  {
+    id: 'vlees-vis',
+    label: {
+      nl: 'Vlees & Vis',
+      en: 'Meat & Fish',
+      fr: 'Viandes & Poissons',
+      de: 'Fleisch & Fisch',
+    },
+    categories: ['vleesgerechten', 'visgerechten'],
+  },
+  {
+    id: 'kindermenu',
+    label: {
+      nl: 'Kindermenu',
+      en: 'Kids Menu',
+      fr: 'Menu Enfant',
+      de: 'Kindermenü',
+    },
+    categories: ['kindermenu'],
+  },
+  {
+    id: 'desserts',
+    label: { nl: 'Desserts', en: 'Desserts', fr: 'Desserts', de: 'Desserts' },
+    categories: ['desserts'],
+  },
+]
+
 export const menuCategories = [
   {
     id: 'brood',
@@ -100,48 +148,12 @@ export const menuCategories = [
     },
   },
   {
-    id: 'bijgerechten',
-    label: {
-      nl: 'Bijgerechten',
-      en: 'Additional Side Dishes',
-      fr: 'Accompagnements',
-      de: 'Beilagen',
-    },
-  },
-  {
     id: 'desserts',
     label: {
       nl: 'Desserts — Dolci',
       en: 'Desserts — Dolci',
       fr: 'Desserts — Dolci',
       de: 'Desserts — Dolci',
-    },
-  },
-  {
-    id: 'koffie',
-    label: {
-      nl: 'Koffie & Thee',
-      en: 'Coffee & Tea',
-      fr: 'Café & Thé',
-      de: 'Kaffee & Tee',
-    },
-  },
-  {
-    id: 'frisdranken',
-    label: {
-      nl: 'Frisdranken',
-      en: 'Soft Drinks',
-      fr: 'Boissons fraîches',
-      de: 'Alkoholfreie Getränke',
-    },
-  },
-  {
-    id: 'likeuren',
-    label: {
-      nl: 'Likeuren, Aperitief & Gedistilleerd',
-      en: 'Liqueurs, Aperitifs & Spirits',
-      fr: 'Liqueurs, Apéritifs & Spiritueux',
-      de: 'Liköre, Aperitifs & Spirituosen',
     },
   },
 ]
@@ -1074,36 +1086,6 @@ export const menuItems = [
       en: 'Garlic, olive oil, chili pepper and Parmesan cheese.',
       fr: 'Ail, huile d’olive, piment et parmesan.',
       de: 'Knoblauch, Olivenöl, Chili und Parmesan.',
-    },
-    price: '€ 10,00',
-  },
-
-  // ADDITIONAL SIDE DISHES (68-69)
-  {
-    number: 68,
-    id: 'fries',
-    category: 'bijgerechten',
-    veg: true,
-    name: { nl: 'Friet', en: 'Fries', fr: 'Frites', de: 'Pommes frites' },
-    description: {
-      nl: 'Met mayonaise / ketchup.',
-      en: 'With mayonnaise / ketchup.',
-      fr: 'Avec mayonnaise / ketchup.',
-      de: 'Mit Mayonnaise / Ketchup.',
-    },
-    price: '€ 8,50',
-  },
-  {
-    number: 69,
-    id: 'vegetables',
-    category: 'bijgerechten',
-    veg: true,
-    name: { nl: 'Groenten', en: 'Vegetables', fr: 'Légumes', de: 'Gemüse' },
-    description: {
-      nl: 'Verse groenten en aardappelen uit de oven.',
-      en: 'Fresh vegetables and potatoes from the oven.',
-      fr: 'Légumes frais et pommes de terre au four.',
-      de: 'Frisches Gemüse und Kartoffeln aus dem Ofen.',
     },
     price: '€ 10,00',
   },

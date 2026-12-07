@@ -4,12 +4,11 @@ import { ChevronLeft, ChevronRight, Expand } from 'lucide-react'
 
 export default function ImageSlideshow({
   images,
-  intervalMs = 10000,
+  intervalMs = 5000,
   className = '',
   showControls = false,
   showDots = false,
   dotsClassName = '',
-  kenBurns = false,
   onExpand,
   expandLabel,
 }) {
@@ -55,10 +54,10 @@ export default function ImageSlideshow({
           alt={current.alt || ''}
           className="slideshow-img"
           style={current.objectPosition ? { objectPosition: current.objectPosition } : undefined}
-          initial={{ opacity: 0, scale: kenBurns ? 1.05 : 1.02 }}
-          animate={{ opacity: 1, scale: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 1.05, ease: [0.4, 0, 0.2, 1] }}
+          initial={{ x: '100%', opacity: 0.85 }}
+          animate={{ x: '0%', opacity: 1 }}
+          exit={{ x: '-100%', opacity: 0.85 }}
+          transition={{ duration: 0.85, ease: [0.4, 0, 0.2, 1] }}
         />
       </AnimatePresence>
 

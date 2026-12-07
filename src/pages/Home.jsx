@@ -7,7 +7,7 @@ import { useLanguage } from '../context/useLanguage'
 import { restaurant } from '../data/restaurantConfig'
 import { isChristmasSeason } from '../utils/christmasSeason'
 
-const SLIDE_INTERVAL_MS = 10000
+const SLIDE_INTERVAL_MS = 5000
 
 const heroPhotoSources = [
   {
@@ -42,24 +42,43 @@ const foodPhotoSources = [
   '/image/dishes/e2139fff-9f1c-4b25-a052-b7deb34921b5.jpg',
   '/image/dishes/54a5c8f0-50b5-4e14-bff0-1d5a0b48c73a.jpg',
   '/image/dishes/6be98f22-bff8-41d9-b840-bd3109886b4d.jpg',
-  '/image/dishes/83af7521-5f86-405d-84df-eb53d96b123e.jpg',
+  '/image/dishes/67764157_2443966805649313_136979267417276416_n.jpg',
+  '/image/dishes/74161628_2585550841490908_3378467196823928832_n.jpg',
+  '/image/dishes/80061333_2706602652719059_2995818613279031296_n.jpg',
+  '/image/dishes/85122471_2818850414827615_7049446109164339200_n.jpg',
+  '/image/dishes/909694390_1796791979116849_8272032215459533493_n.jpg',
+  '/image/dishes/912474126_1796791942450186_1845917807360944908_n.jpg',
   '/image/dishes/9ea09640-7fad-4e82-83fb-ab630c5abadc.jpg',
   '/image/dishes/de370897-68fd-476c-adfc-abf04dc0d2ea.jpg',
+  '/image/dishes/WhatsApp Image 2026-12-07 at 2.45.58 PM.jpeg',
+  '/image/dishes/WhatsApp Image 2026-12-07 at 2.47.45 PM.jpeg',
 ]
 
 const dessertPhotoSources = [
-  '/image/desert/7e31be3e-699e-44d4-977e-ad129457cbc9.jpg',
+  '/image/desert/WhatsApp Image 2026-12-07 at 2.40.26 PM.jpeg',
+  '/image/desert/WhatsApp Image 2026-12-07 at 2.41.37 PM.jpeg',
+  '/image/desert/WhatsApp Image 2026-12-07 at 2.42.30 PM.jpeg',
+  '/image/desert/WhatsApp Image 2026-12-07 at 2.43.37 PM.jpeg',
+  '/image/desert/WhatsApp Image 2026-12-07 at 2.44.07 PM.jpeg',
+  '/image/desert/WhatsApp Image 2026-12-07 at 2.44.33 PM.jpeg',
 ]
 
 const eventPhotoSources = [
+  '/image/fastival/WhatsApp Image 2026-12-07 at 2.50.24 PM2.jpeg',
+  '/image/fastival/WhatsApp Image 2026-12-07 at 2.50.24 PM3.jpeg',
+  '/image/fastival/WhatsApp Image 2026-12-07 at 2.50.24 PM.jpeg',
+  '/image/fastival/7e31be3e-699e-44d4-977e-ad129457cbc9.jpg',
   '/image/fastival/5301a903-3332-40d5-9390-00b8bd49c97e.jpg',
   '/image/fastival/b9845d2b-dd26-4ac1-b43a-65812e526bc3.jpg',
+  '/image/fastival/920315115_29385362761083019_807393016076244640_n.jpg',
+  '/image/fastival/920629995_29385362104416418_5005485469333535948_n.jpg',
+  '/image/fastival/923788388_29385362507749711_4751947157939152687_n.jpg',
 ]
 
 const christmasPhotoSources = [
-  '/image/christmas/festive-1.jpg',
-  '/image/christmas/festive-2.jpg',
-  '/image/christmas/festive-3.jpg',
+  '/image/christmas/50330770_2112144155498248_1374074756566876160_n.jpg',
+  '/image/christmas/67965307_2443966608982666_6732012450775826432_n.jpg',
+  '/image/christmas/78621969_2675529862493005_5837664744940503040_n.jpg',
 ]
 
 export default function Home() {
@@ -162,7 +181,6 @@ export default function Home() {
             className="hero-slideshow"
             showDots
             dotsClassName="hero-slideshow-dots"
-            kenBurns
           />
           <div className="home-hero-scrim" />
         </div>

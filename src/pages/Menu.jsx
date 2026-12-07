@@ -2,7 +2,7 @@ import { useEffect, useMemo } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { ArrowUpRight, FileDown, Leaf, Sparkles } from 'lucide-react'
 import { useLanguage } from '../context/useLanguage'
-import { menuCategories, menuItems, pickLang } from '../data/menuData'
+import { menuCategories, menuFilterGroups, menuItems, pickLang } from '../data/menuData'
 import { restaurant } from '../data/restaurantConfig'
 
 export default function Menu() {
@@ -14,9 +14,14 @@ export default function Menu() {
     [],
   )
 
+  const groupMap = useMemo(
+    () => Object.fromEntries(menuFilterGroups.map((g) => [g.id, g])),
+    [],
+  )
+
   const requestedCategory = searchParams.get('category')
   const active =
-    requestedCategory && categoryMap[requestedCategory] ? requestedCategory : 'alles'
+    requestedCategory && groupMap[requestedCategory] ? requestedCategory : 'alles'
 
   const selectCategory = (id) => {
     if (id === 'alles') {
@@ -33,9 +38,9 @@ export default function Menu() {
       ?.setAttribute('content', t.menu.metaDescription)
   }, [t.menu.docTitle, t.menu.metaDescription])
 
-  const visibleCategories = useMemo(() => {
-    if (active === 'alles') return menuCategories
-    return menuCategories.filter((cat) => cat.id === active)
+  const visibleGroups = useMemo(() => {
+    if (active === 'alles') return menuFilterGroups
+    return menuFilterGroups.filter((group) => group.id === active)
   }, [active])
 
   return (
@@ -83,16 +88,16 @@ export default function Menu() {
             >
               {t.menu.all}
             </button>
-            {menuCategories.map((category) => (
+            {menuFilterGroups.map((group) => (
               <button
-                key={category.id}
+                key={group.id}
                 type="button"
                 role="tab"
-                aria-selected={active === category.id}
-                className={`category-pill ${active === category.id ? 'active' : ''}`}
-                onClick={() => selectCategory(category.id)}
+                aria-selected={active === group.id}
+                className={`category-pill ${active === group.id ? 'active' : ''}`}
+                onClick={() => selectCategory(group.id)}
               >
-                {pickLang(category.label, lang)}
+                {pickLang(group.label, lang)}
               </button>
             ))}
           </div>
@@ -107,7 +112,7 @@ export default function Menu() {
               <h2 className="section-title">
                 {active === 'alles'
                   ? t.menu.allDishesTitle
-                  : pickLang(categoryMap[active]?.label, lang) || t.menu.allDishesTitle}
+                  : pickLang(groupMap[active]?.label, lang) || t.menu.allDishesTitle}
               </h2>
             </div>
 
@@ -123,19 +128,33 @@ export default function Menu() {
             </div>
           </div>
 
-          <div className={`written-menu-grid ${active !== 'alles' ? 'single' : ''}`}>
-            {visibleCategories.map((category) => {
-              const items = menuItems.filter((item) => item.category === category.id)
+          <div
+            className={`written-menu-grid ${visibleGroups.length === 1 ? 'single' : ''}`}
+          >
+            {visibleGroups.map((group) => {
+              const allowed = new Set(group.categories)
+              const items = menuItems.filter((item) => allowed.has(item.category))
+              const notes = group.categories
+                .map((catId) => categoryMap[catId]?.note)
+                .filter(Boolean)
+              const stories = group.categories
+                .map((catId) => categoryMap[catId]?.story)
+                .filter(Boolean)
+
               return (
-                <article className="written-category-card" key={category.id}>
+                <article className="written-category-card" key={group.id}>
                   <div className="written-category-header">
-                    <h3 className="written-category-title">{pickLang(category.label, lang)}</h3>
-                    {category.note && (
-                      <p className="written-category-note">{pickLang(category.note, lang)}</p>
-                    )}
-                    {category.story && (
-                      <p className="written-category-story">{pickLang(category.story, lang)}</p>
-                    )}
+                    <h3 className="written-category-title">{pickLang(group.label, lang)}</h3>
+                    {notes.map((note, idx) => (
+                      <p className="written-category-note" key={idx}>
+                        {pickLang(note, lang)}
+                      </p>
+                    ))}
+                    {stories.map((story, idx) => (
+                      <p className="written-category-story" key={idx}>
+                        {pickLang(story, lang)}
+                      </p>
+                    ))}
                   </div>
 
                   <ul className="written-menu-list">
