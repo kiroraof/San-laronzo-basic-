@@ -4,7 +4,6 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowLeft, ArrowUpRight, Expand, Sparkles, X } from 'lucide-react'
 import { useLanguage } from '../context/useLanguage'
 import { pickLang } from '../data/menuData'
-import { restaurant } from '../data/restaurantConfig'
 
 const CHRISTMAS_MENUS = [
   {
@@ -445,14 +444,9 @@ export default function ChristmasMenu() {
           <h1 className="banner-title">{copy.title}</h1>
           <p className="banner-lead">{copy.lead}</p>
           <div className="menu-banner-actions">
-            <a
-              className="btn-gold"
-              href={restaurant.reservationUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <Link className="btn-gold" to="/reserveren">
               {copy.ctaBtn} <ArrowUpRight size={15} strokeWidth={1.75} />
-            </a>
+            </Link>
             <Link className="btn-light-outline" to="/">
               <ArrowLeft size={15} strokeWidth={1.75} />
               {copy.backHome}
@@ -514,14 +508,9 @@ export default function ChristmasMenu() {
             <h2 className="takeaway-title">{copy.ctaTitle}</h2>
           </div>
           <div className="takeaway-actions">
-            <a
-              className="btn-dark"
-              href={restaurant.reservationUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <Link className="btn-dark" to="/reserveren">
               {copy.ctaBtn} <ArrowUpRight size={15} strokeWidth={1.75} />
-            </a>
+            </Link>
             <Link className="btn-gold-outline" to="/menu">
               {t.common.fullMenuCta} <ArrowUpRight size={15} strokeWidth={1.75} />
             </Link>

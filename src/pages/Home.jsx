@@ -158,8 +158,8 @@ export default function Home() {
           src,
           alt: t.home.showcaseBlocks.events.alt,
         })),
-        actionType: 'external',
-        href: restaurant.reservationUrl,
+        actionType: 'internal',
+        to: '/contact',
         buttonClass: 'btn-gold',
       },
     ]
@@ -175,7 +175,7 @@ export default function Home() {
         actionType: 'internal',
         to: '/kerstmenu',
         buttonClass: 'btn-dark',
-        secondaryHref: restaurant.reservationUrl,
+        secondaryTo: '/reserveren',
         secondaryLabel: t.home.showcaseBlocks.christmas.reserveCta,
         isChristmas: true,
       })
@@ -213,14 +213,12 @@ export default function Home() {
               <Link className="btn-gold" to="/menu">
                 {t.home.heroMenuBtn} <ArrowUpRight size={15} strokeWidth={1.75} />
               </Link>
-              <a
+              <Link
                 className="btn-light-outline"
-                href={restaurant.reservationUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+                to="/reserveren"
               >
                 {t.common.reserveTable} <ArrowUpRight size={15} strokeWidth={1.75} />
-              </a>
+              </Link>
             </div>
           </motion.div>
         </div>
@@ -301,15 +299,10 @@ export default function Home() {
                         {block.cta} <ArrowUpRight size={15} strokeWidth={1.75} />
                       </a>
                     )}
-                    {block.secondaryHref && (
-                      <a
-                        className="btn-gold"
-                        href={block.secondaryHref}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
+                    {block.secondaryTo && (
+                      <Link className="btn-gold" to={block.secondaryTo}>
                         {block.secondaryLabel} <ArrowUpRight size={15} strokeWidth={1.75} />
-                      </a>
+                      </Link>
                     )}
                   </div>
                 </div>
@@ -334,14 +327,9 @@ export default function Home() {
             >
               {t.common.orderTakeaway} <ArrowUpRight size={15} strokeWidth={1.75} />
             </a>
-            <a
-              className="btn-gold-outline"
-              href={restaurant.reservationUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <Link className="btn-gold-outline" to="/reserveren">
               {t.common.reserveTable} <ArrowUpRight size={15} strokeWidth={1.75} />
-            </a>
+            </Link>
           </div>
         </div>
       </section>

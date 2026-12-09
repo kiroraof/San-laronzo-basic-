@@ -112,15 +112,13 @@ export default function Navbar() {
             <ShoppingBag size={15} strokeWidth={1.75} />
             {t.nav.order}
           </a>
-          <a
+          <Link
             className="nav-cta"
-            href={restaurant.reservationUrl}
-            target="_blank"
-            rel="noopener noreferrer"
+            to="/reserveren"
             aria-label={t.nav.reserve}
           >
             {t.nav.reserve} <ArrowUpRight size={15} strokeWidth={1.75} />
-          </a>
+          </Link>
         </div>
 
         <button
@@ -171,15 +169,13 @@ export default function Navbar() {
             >
               <ShoppingBag size={15} /> {t.nav.order}
             </a>
-            <a
+            <Link
               className="mobile-nav-cta"
-              href={restaurant.reservationUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+              to="/reserveren"
               onClick={() => setOpen(false)}
             >
               {t.nav.reserve} <ArrowUpRight size={15} />
-            </a>
+            </Link>
           </motion.nav>
         )}
       </AnimatePresence>

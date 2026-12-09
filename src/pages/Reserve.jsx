@@ -1,0 +1,396 @@
+import { useEffect, useState } from 'react'
+import { motion } from 'framer-motion'
+import {
+  AlertCircle,
+  ArrowUpRight,
+  Calendar,
+  CheckCircle2,
+  Clock,
+  Loader2,
+  Mail,
+  MapPin,
+  MessageCircle,
+  Phone,
+  Users,
+} from 'lucide-react'
+import { useLanguage } from '../context/useLanguage'
+import { restaurant } from '../data/restaurantConfig'
+import { reservationTranslations } from '../data/reservationTranslations'
+import { createReservation } from '../lib/supabase'
+
+const TIME_SLOTS = [
+  '17:00',
+  '17:30',
+  '18:00',
+  '18:30',
+  '19:00',
+  '19:30',
+  '20:00',
+  '20:30',
+  '21:00',
+]
+
+function getDefaultDate() {
+  const today = new Date()
+  const year = today.getFullYear()
+  const month = String(today.getMonth() + 1).padStart(2, '0')
+  const day = String(today.getDate()).padStart(2, '0')
+  return `${year}-${month}-${day}`
+}
+
+export default function Reserve() {
+  const { lang } = useLanguage()
+  const copy = reservationTranslations[lang] || reservationTranslations.nl
+  const tableCopy = copy.types.table
+
+  const [submitted, setSubmitted] = useState(null)
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [errorMessage, setErrorMessage] = useState('')
+
+  const [form, setForm] = useState(() => ({
+    name: '',
+    email: '',
+    phone: '',
+    date: getDefaultDate(),
+    time: '18:30',
+    guests: '2',
+    notes: '',
+  }))
+
+  useEffect(() => {
+    document.title = copy.docTitle
+    document
+      .querySelector('meta[name="description"]')
+      ?.setAttribute('content', copy.metaDescription)
+  }, [copy.docTitle, copy.metaDescription])
+
+  const guestsCount = Number(form.guests)
+  const isLargeGroup = Number.isFinite(guestsCount) && guestsCount > 8
+
+  const updateField = (field) => (e) => {
+    if (errorMessage) setErrorMessage('')
+    setForm((prev) => ({ ...prev, [field]: e.target.value }))
+  }
+
+  const handleSubmit = async (e) => {
+    e.preventDefault()
+    if (isSubmitting || isLargeGroup) return
+
+    const customerName = form.name.trim()
+    const phone = form.phone.trim()
+
+    if (!customerName || !phone || !form.date || !form.time) {
+      setErrorMessage(copy.validation.requiredFields)
+      return
+    }
+
+    if (!Number.isInteger(guestsCount) || guestsCount < 1) {
+      setErrorMessage(copy.validation.invalidGuests)
+      return
+    }
+
+    setIsSubmitting(true)
+    setErrorMessage('')
+
+    try {
+      const referenceId = await createReservation({
+        customerName,
+        phone,
+        email: form.email.trim() || null,
+        guests: guestsCount,
+        reservationDate: form.date,
+        reservationTime: form.time,
+        specialRequests: form.notes.trim() || null,
+      })
+
+      setSubmitted({
+        referenceId,
+        ...form,
+        name: customerName,
+        phone,
+        email: form.email.trim(),
+        guests: guestsCount,
+      })
+    } catch (err) {
+      const details = err instanceof Error && err.message ? ` (${err.message})` : ''
+      setErrorMessage(`${copy.validation.submitError}${details}`)
+    } finally {
+      setIsSubmitting(false)
+    }
+  }
+
+  return (
+    <main className="reserve-page">
+      <header className="page-banner">
+        <div className="container">
+          <p className="banner-eyebrow">{copy.bannerEyebrow}</p>
+          <h1 className="banner-title">{tableCopy.heading}</h1>
+          <p className="banner-lead">{tableCopy.desc}</p>
+        </div>
+      </header>
+
+      <section className="reserve-section">
+        <div className="container">
+          <div className="reserve-layout">
+            <motion.div
+              key={submitted ? 'done' : 'form'}
+              className="reserve-form-card"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.25 }}
+            >
+              {submitted ? (
+                <div className="reserve-success">
+                  <div className="reserve-success-icon">
+                    <CheckCircle2 size={28} strokeWidth={1.75} />
+                  </div>
+                  <span className="reserve-pending-badge">{copy.success.statusBadge}</span>
+                  <h2 className="reserve-form-title">{copy.success.titleTable}</h2>
+                  <p className="reserve-form-desc">{copy.success.subtitle}</p>
+
+                  {submitted.referenceId && (
+                    <div className="reserve-ref-box">
+                      <span>{copy.success.referenceLabel}</span>
+                      <code>{submitted.referenceId}</code>
+                    </div>
+                  )}
+
+                  <dl className="reserve-summary">
+                    <div>
+                      <dt>{copy.success.summaryLabels.name}</dt>
+                      <dd>{submitted.name}</dd>
+                    </div>
+                    <div>
+                      <dt>{copy.success.summaryLabels.contact}</dt>
+                      <dd>
+                        {submitted.phone}
+                        {submitted.email ? ` · ${submitted.email}` : ''}
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>{copy.success.summaryLabels.dateTime}</dt>
+                      <dd>
+                        {submitted.date} · {submitted.time}
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>{copy.success.summaryLabels.guests}</dt>
+                      <dd>{submitted.guests}</dd>
+                    </div>
+                    {submitted.notes && (
+                      <div>
+                        <dt>{copy.success.summaryLabels.notes}</dt>
+                        <dd>{submitted.notes}</dd>
+                      </div>
+                    )}
+                  </dl>
+
+                  <div className="reserve-success-actions">
+                    <a className="btn-dark" href={restaurant.phoneHref}>
+                      <Phone size={15} strokeWidth={1.75} />
+                      {copy.success.callNowBtn}
+                    </a>
+                    <button
+                      type="button"
+                      className="btn-gold-outline"
+                      onClick={() => setSubmitted(null)}
+                    >
+                      {copy.success.newRequestBtn}
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <form className="reserve-form" onSubmit={handleSubmit}>
+                  <div className="reserve-form-head">
+                    <span className="dish-card-eyebrow">{tableCopy.badge}</span>
+                    <h2 className="reserve-form-title">{tableCopy.heading}</h2>
+                    <p className="reserve-form-desc">{tableCopy.desc}</p>
+                  </div>
+
+                  {errorMessage && (
+                    <div className="reserve-error-alert" role="alert">
+                      <AlertCircle size={17} strokeWidth={1.8} />
+                      <span>{errorMessage}</span>
+                    </div>
+                  )}
+
+                  <div className="reserve-fields-grid">
+                    <label className="reserve-field">
+                      <span>{copy.fields.name} *</span>
+                      <input
+                        type="text"
+                        required
+                        value={form.name}
+                        onChange={updateField('name')}
+                        placeholder={copy.fields.namePlaceholder}
+                      />
+                    </label>
+
+                    <label className="reserve-field">
+                      <span>{copy.fields.phone} *</span>
+                      <input
+                        type="tel"
+                        required
+                        value={form.phone}
+                        onChange={updateField('phone')}
+                        placeholder={copy.fields.phonePlaceholder}
+                      />
+                    </label>
+
+                    <label className="reserve-field reserve-field-full">
+                      <span>{copy.fields.email}</span>
+                      <input
+                        type="email"
+                        value={form.email}
+                        onChange={updateField('email')}
+                        placeholder={copy.fields.emailPlaceholder}
+                      />
+                    </label>
+
+                    <label className="reserve-field">
+                      <span>
+                        <Calendar size={13} strokeWidth={1.8} /> {copy.fields.date} *
+                      </span>
+                      <input
+                        type="date"
+                        required
+                        min={getDefaultDate()}
+                        value={form.date}
+                        onChange={updateField('date')}
+                      />
+                    </label>
+
+                    <label className="reserve-field">
+                      <span>
+                        <Clock size={13} strokeWidth={1.8} /> {copy.fields.time} *
+                      </span>
+                      <select value={form.time} onChange={updateField('time')} required>
+                        {TIME_SLOTS.map((slot) => (
+                          <option key={slot} value={slot}>
+                            {slot}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+
+                    <label className="reserve-field reserve-field-full">
+                      <span>
+                        <Users size={13} strokeWidth={1.8} /> {copy.fields.guests} *
+                      </span>
+                      <input
+                        type="number"
+                        min={1}
+                        max={30}
+                        required
+                        value={form.guests}
+                        onChange={updateField('guests')}
+                      />
+                    </label>
+
+                    {isLargeGroup && (
+                      <div className="reserve-large-group-box reserve-field-full" role="status">
+                        <div className="reserve-large-group-copy">
+                          <strong>{copy.largeGroup.title}</strong>
+                          <p>{copy.largeGroup.message}</p>
+                        </div>
+                        <div className="reserve-large-group-actions">
+                          <a
+                            className="btn-gold"
+                            href="https://wa.me/31235249255"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            <MessageCircle size={15} strokeWidth={1.8} />
+                            {copy.largeGroup.whatsappBtn}
+                          </a>
+                          <a className="btn-dark" href={restaurant.phoneHref}>
+                            <Phone size={15} strokeWidth={1.75} />
+                            {copy.largeGroup.callBtn}
+                          </a>
+                        </div>
+                      </div>
+                    )}
+
+                    <label className="reserve-field reserve-field-full">
+                      <span>{copy.fields.notes}</span>
+                      <textarea
+                        rows={4}
+                        value={form.notes}
+                        onChange={updateField('notes')}
+                        placeholder={copy.fields.notesTablePlaceholder}
+                      />
+                    </label>
+                  </div>
+
+                  <div className="reserve-form-footer">
+                    <p className="reserve-hours-note">{tableCopy.hoursNote}</p>
+                    <button
+                      type="submit"
+                      className="btn-gold"
+                      disabled={isSubmitting || isLargeGroup}
+                      aria-busy={isSubmitting}
+                    >
+                      {isSubmitting ? (
+                        <>
+                          <Loader2 size={15} strokeWidth={1.9} className="spin-icon" />
+                          {tableCopy.submittingBtn}
+                        </>
+                      ) : (
+                        <>
+                          {tableCopy.submitBtn} <ArrowUpRight size={15} strokeWidth={1.75} />
+                        </>
+                      )}
+                    </button>
+                  </div>
+                </form>
+              )}
+            </motion.div>
+
+            <aside className="reserve-sidebar">
+              <div className="contact-card">
+                <div className="contact-card-icon">
+                  <Clock size={20} strokeWidth={1.75} />
+                </div>
+                <p className="section-eyebrow">{copy.sidebar.eyebrow}</p>
+                <h3>{copy.sidebar.title}</h3>
+
+                <div className="reserve-sidebar-block">
+                  <strong>{copy.sidebar.hoursLabel}</strong>
+                  <p>{copy.sidebar.hoursValue}</p>
+                  <p>{copy.sidebar.closedValue}</p>
+                </div>
+
+                <div className="reserve-sidebar-block">
+                  <strong>{copy.sidebar.phoneLabel}</strong>
+                  <p>
+                    <a href={restaurant.phoneHref} className="inline-gold-link">
+                      <Phone size={14} /> 023 524 9255
+                    </a>
+                  </p>
+                  <p>
+                    <a href={restaurant.emailHref} className="inline-gold-link">
+                      <Mail size={14} /> {restaurant.email}
+                    </a>
+                  </p>
+                </div>
+
+                <div className="reserve-sidebar-block">
+                  <strong>{copy.sidebar.addressLabel}</strong>
+                  <p>Leidsevaart 338 Zwart, 2014 HK Haarlem</p>
+                  <a
+                    className="inline-gold-link"
+                    href={restaurant.mapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <MapPin size={14} /> Google Maps <ArrowUpRight size={13} />
+                  </a>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+    </main>
+  )
+}

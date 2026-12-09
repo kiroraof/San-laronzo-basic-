@@ -11,7 +11,7 @@ export const restaurant = {
   email: 'info@sanlorenzohaarlem.nl',
   emailHref: 'mailto:info@sanlorenzohaarlem.nl',
   kvk: '89096177',
-  reservationUrl: 'https://live.reserveren.nl/reserveren_test/?token=75840ddb8d&baseurl=https://live.reserveren.nl',
+  reservationPath: '/reserveren',
   orderingUrl: 'https://sanlorenzo.ordersys.nl/',
   instagramUrl: 'https://www.instagram.com/sanlorenzohaarlem/',
   facebookUrl: 'https://www.facebook.com/restaurantsanlorenzo/',

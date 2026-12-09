@@ -2,7 +2,6 @@ import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowUpRight } from 'lucide-react'
 import { useLanguage } from '../context/useLanguage'
-import { restaurant } from '../data/restaurantConfig'
 
 export default function About() {
   const { t } = useLanguage()
@@ -64,14 +63,9 @@ export default function About() {
             <h2 className="takeaway-title">{t.about.ctaTitle}</h2>
           </div>
           <div className="takeaway-actions">
-            <a
-              className="btn-dark"
-              href={restaurant.reservationUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <Link className="btn-dark" to="/reserveren">
               {t.common.reserveTable} <ArrowUpRight size={15} strokeWidth={1.75} />
-            </a>
+            </Link>
             <Link className="btn-gold-outline" to="/menu">
               {t.about.ctaMenu} <ArrowUpRight size={15} strokeWidth={1.75} />
             </Link>

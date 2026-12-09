@@ -1,0 +1,40 @@
+import { createClient } from '@supabase/supabase-js'
+
+const supabaseUrl = import.meta.env.VITE_SUPABASE_URL
+const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY
+
+if (!supabaseUrl || !supabaseAnonKey) {
+  throw new Error(
+    'Missing Supabase environment variables (VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY).',
+  )
+}
+
+export const supabase = createClient(supabaseUrl, supabaseAnonKey)
+
+export interface ReservationPayload {
+  customerName: string
+  phone: string
+  email?: string | null
+  guests: number
+  reservationDate: string
+  reservationTime: string
+  specialRequests?: string | null
+}
+
+export async function createReservation(payload: ReservationPayload): Promise<string> {
+  const { data, error } = await supabase.rpc('create_reservation', {
+    p_customer_name: payload.customerName.trim(),
+    p_phone: payload.phone.trim(),
+    p_email: payload.email?.trim() || null,
+    p_guests: Number(payload.guests),
+    p_reservation_date: payload.reservationDate,
+    p_reservation_time: payload.reservationTime,
+    p_special_requests: payload.specialRequests?.trim() || null,
+  })
+
+  if (error) {
+    throw new Error(error.message || 'Failed to submit reservation.')
+  }
+
+  return typeof data === 'string' ? data : String(data ?? '')
+}

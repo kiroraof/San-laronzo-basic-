@@ -8,6 +8,7 @@ import ChristmasOverlay from './components/ChristmasOverlay'
 import Home from './pages/Home'
 import Menu from './pages/Menu'
 import ChristmasMenu from './pages/ChristmasMenu'
+import Reserve from './pages/Reserve'
 import About from './pages/About'
 import Contact from './pages/Contact'
 import './App.css'
@@ -37,6 +38,7 @@ function AnimatedRoutes() {
           <Route path="/" element={<Home />} />
           <Route path="/menu" element={<Menu />} />
           <Route path="/kerstmenu" element={<ChristmasMenu />} />
+          <Route path="/reserveren" element={<Reserve />} />
           <Route path="/over-ons" element={<About />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="*" element={<Home />} />

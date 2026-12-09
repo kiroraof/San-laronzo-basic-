@@ -335,9 +335,9 @@ export const extraMenuDescriptions = {
     pl: 'Czosnek, oliwa z oliwek, chili i parmezan.',
   },
   'verrassing-van-de-chef': {
-    it: '1 persona € 16,00 · 2 persone € 25,00 · 3 persone € 36,00.',
-    es: '1 persona 16,00 € · 2 personas 25,00 € · 3 personas 36,00 €.',
-    pl: '1 osoba € 16,00 · 2 osoby € 25,00 · 3 osoby € 36,00.',
+    it: '1 persona: € 16,00\n2 persone: € 25,00\n3 persone: € 36,00',
+    es: '1 persona: 16,00 €\n2 personas: 25,00 €\n3 personas: 36,00 €',
+    pl: '1 osoba: € 16,00\n2 osoby: € 25,00\n3 osoby: € 36,00',
   },
   tiramisu: {
     it: 'Tiramisù fatto in casa con savoiardi inzuppati in espresso e amaretto.',

@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { Link } from 'react-router-dom'
 import { ArrowUpRight, Clock, Mail, MapPin, Phone } from 'lucide-react'
 import SocialLinks from '../components/SocialLinks'
 import { useLanguage } from '../context/useLanguage'
@@ -93,14 +94,9 @@ export default function Contact() {
             >
               {t.common.orderTakeaway} <ArrowUpRight size={15} strokeWidth={1.75} />
             </a>
-            <a
-              className="btn-gold-outline"
-              href={restaurant.reservationUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <Link className="btn-gold-outline" to="/reserveren">
               {t.common.reserveTable} <ArrowUpRight size={15} strokeWidth={1.75} />
-            </a>
+            </Link>
           </div>
         </div>
       </section>

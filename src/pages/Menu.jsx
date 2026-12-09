@@ -1,5 +1,5 @@
 import { useEffect, useMemo } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { ArrowUpRight, FileDown, Leaf, Sparkles } from 'lucide-react'
 import { useLanguage } from '../context/useLanguage'
 import { menuCategories, menuFilterGroups, menuItems, pickLang } from '../data/menuData'
@@ -140,6 +140,9 @@ export default function Menu() {
               const stories = group.categories
                 .map((catId) => categoryMap[catId]?.story)
                 .filter(Boolean)
+              const footerNotes = group.categories
+                .map((catId) => categoryMap[catId]?.footerNote)
+                .filter(Boolean)
 
               return (
                 <article className="written-category-card" key={group.id}>
@@ -182,15 +185,21 @@ export default function Menu() {
                               <span className="menu-badge-specialty">{t.menu.specialty}</span>
                             )}
                           </div>
-                          <span className="written-item-dots" aria-hidden="true" />
-                          <div className="written-item-price-col">
-                            <span className="written-item-price">{item.price}</span>
-                            {item.secondaryPrice && (
-                              <span className="written-item-secondary-price">
-                                {pickLang(item.secondaryPrice, lang)}
-                              </span>
-                            )}
-                          </div>
+                          {(item.price || item.secondaryPrice) && (
+                            <>
+                              <span className="written-item-dots" aria-hidden="true" />
+                              <div className="written-item-price-col">
+                                {item.price && (
+                                  <span className="written-item-price">{item.price}</span>
+                                )}
+                                {item.secondaryPrice && (
+                                  <span className="written-item-secondary-price">
+                                    {pickLang(item.secondaryPrice, lang)}
+                                  </span>
+                                )}
+                              </div>
+                            </>
+                          )}
                         </div>
                         {item.description && (
                           <p
@@ -204,6 +213,12 @@ export default function Menu() {
                       </li>
                     ))}
                   </ul>
+
+                  {footerNotes.map((note, idx) => (
+                    <p className="written-category-footer-note" key={idx}>
+                      {pickLang(note, lang)}
+                    </p>
+                  ))}
                 </article>
               )
             })}
@@ -252,14 +267,9 @@ export default function Menu() {
             >
               {t.common.orderTakeaway} <ArrowUpRight size={15} strokeWidth={1.75} />
             </a>
-            <a
-              className="btn-gold-outline"
-              href={restaurant.reservationUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <Link className="btn-gold-outline" to="/reserveren">
               {t.common.reserveTable} <ArrowUpRight size={15} strokeWidth={1.75} />
-            </a>
+            </Link>
           </div>
         </div>
       </section>
