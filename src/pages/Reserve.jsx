@@ -12,13 +12,15 @@ import {
   Mail,
   MapPin,
   MessageCircle,
+  Pencil,
   Phone,
+  Trash2,
   Users,
 } from 'lucide-react'
 import { useLanguage } from '../context/useLanguage'
 import { restaurant } from '../data/restaurantConfig'
 import { reservationTranslations } from '../data/reservationTranslations'
-import { createReservation } from '../lib/supabase'
+import { cancelReservation, createReservation } from '../lib/supabase'
 
 const TIME_SLOTS = [
   '17:00',
@@ -46,6 +48,9 @@ export default function Reserve() {
   const tableCopy = copy.types.table
 
   const [submitted, setSubmitted] = useState(null)
+  const [cancelled, setCancelled] = useState(false)
+  const [isCancelling, setIsCancelling] = useState(false)
+  const [cancelError, setCancelError] = useState('')
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [errorMessage, setErrorMessage] = useState('')
 
@@ -123,6 +128,8 @@ export default function Reserve() {
         email,
         guests: guestsCount,
       })
+      setCancelled(false)
+      setCancelError('')
     } catch (err) {
       const details = err instanceof Error && err.message ? ` (${err.message})` : ''
       setErrorMessage(`${copy.validation.submitError}${details}`)
@@ -130,6 +137,38 @@ export default function Reserve() {
       setIsSubmitting(false)
     }
   }
+
+  const handleCancelReservation = async () => {
+    if (!submitted || isCancelling) return
+    setIsCancelling(true)
+    setCancelError('')
+
+    try {
+      await cancelReservation(submitted.referenceId, submitted.phone)
+      setSubmitted(null)
+      setCancelled(true)
+      setForm({
+        name: '',
+        email: '',
+        phone: '',
+        date: getDefaultDate(),
+        time: '18:30',
+        guests: '2',
+        notes: '',
+      })
+    } catch (err) {
+      const details = err instanceof Error && err.message ? ` (${err.message})` : ''
+      setCancelError(`${copy.success.cancelError}${details}`)
+    } finally {
+      setIsCancelling(false)
+    }
+  }
+
+  const cancelWhatsappHref = submitted
+    ? `https://wa.me/31235249255?text=${encodeURIComponent(
+        `Cancel reservation\nRef: ${submitted.referenceId}\nName: ${submitted.name}\nDate: ${submitted.date} ${submitted.time}\nGuests: ${submitted.guests}`,
+      )}`
+    : 'https://wa.me/31235249255'
 
   return (
     <main className="reserve-page">
@@ -145,18 +184,34 @@ export default function Reserve() {
         <div className="container">
           <div className="reserve-layout">
             <motion.div
-              key={submitted ? 'done' : 'form'}
+              key={cancelled ? 'cancelled' : submitted ? 'done' : 'form'}
               className="reserve-form-card"
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.25 }}
             >
-              {submitted ? (
+              {cancelled ? (
                 <div className="reserve-success">
                   <div className="reserve-success-icon">
                     <CheckCircle2 size={28} strokeWidth={1.75} />
                   </div>
-                  <span className="reserve-pending-badge">{copy.success.statusBadge}</span>
+                  <h2 className="reserve-form-title">{copy.success.cancelledTitle}</h2>
+                  <p className="reserve-form-desc">{copy.success.cancelledDesc}</p>
+                  <div className="reserve-success-actions" style={{ marginTop: 24 }}>
+                    <button
+                      type="button"
+                      className="btn-gold"
+                      onClick={() => setCancelled(false)}
+                    >
+                      {copy.success.newRequestBtn}
+                    </button>
+                  </div>
+                </div>
+              ) : submitted ? (
+                <div className="reserve-success">
+                  <div className="reserve-success-icon">
+                    <CheckCircle2 size={28} strokeWidth={1.75} />
+                  </div>
                   <h2 className="reserve-form-title">{copy.success.titleTable}</h2>
                   <p className="reserve-form-desc">{copy.success.subtitle}</p>
 
@@ -164,6 +219,30 @@ export default function Reserve() {
                     <div className="reserve-ref-box">
                       <span>{copy.success.referenceLabel}</span>
                       <code>{submitted.referenceId}</code>
+                    </div>
+                  )}
+
+                  {cancelError && (
+                    <div className="reserve-error-alert" role="alert" style={{ marginTop: 16 }}>
+                      <AlertCircle size={17} strokeWidth={1.8} />
+                      <div>
+                        <span>{cancelError}</span>
+                        <div className="reserve-success-actions" style={{ marginTop: 10 }}>
+                          <a
+                            className="btn-gold"
+                            href={cancelWhatsappHref}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            <MessageCircle size={15} strokeWidth={1.8} />
+                            {copy.success.cancelWhatsappBtn}
+                          </a>
+                          <a className="btn-dark" href={restaurant.phoneHref}>
+                            <Phone size={15} strokeWidth={1.75} />
+                            {copy.success.callNowBtn}
+                          </a>
+                        </div>
+                      </div>
                     </div>
                   )}
 
@@ -198,14 +277,53 @@ export default function Reserve() {
                   </dl>
 
                   <div className="reserve-success-actions">
-                    <a className="btn-dark" href={restaurant.phoneHref}>
-                      <Phone size={15} strokeWidth={1.75} />
-                      {copy.success.callNowBtn}
-                    </a>
+                    <button
+                      type="button"
+                      className="btn-gold"
+                      disabled={isCancelling}
+                      onClick={() => {
+                        setCancelError('')
+                        setSubmitted(null)
+                      }}
+                    >
+                      <Pencil size={15} strokeWidth={1.75} />
+                      {copy.success.editBtn}
+                    </button>
                     <button
                       type="button"
                       className="btn-gold-outline"
-                      onClick={() => setSubmitted(null)}
+                      disabled={isCancelling}
+                      onClick={handleCancelReservation}
+                    >
+                      {isCancelling ? (
+                        <>
+                          <Loader2 size={15} strokeWidth={1.9} className="spin-icon" />
+                          {copy.success.cancellingBtn}
+                        </>
+                      ) : (
+                        <>
+                          <Trash2 size={15} strokeWidth={1.75} />
+                          {copy.success.cancelBtn}
+                        </>
+                      )}
+                    </button>
+                    <button
+                      type="button"
+                      className="btn-dark"
+                      disabled={isCancelling}
+                      onClick={() => {
+                        setCancelError('')
+                        setSubmitted(null)
+                        setForm({
+                          name: '',
+                          email: '',
+                          phone: '',
+                          date: getDefaultDate(),
+                          time: '18:30',
+                          guests: '2',
+                          notes: '',
+                        })
+                      }}
                     >
                       {copy.success.newRequestBtn}
                     </button>

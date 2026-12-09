@@ -65,12 +65,23 @@ export const reservationTranslations = {
     success: {
       titleTable: 'Reserveringsaanvraag ontvangen',
       titleCatering: 'Cateringaanvraag ontvangen',
-      statusBadge: 'Status: In afwachting van bevestiging',
       referenceLabel: 'Referentienummer',
       subtitle:
-        'Uw aanvraag is ontvangen en staat op status in afwachting. Uw reservering is pas definitief zodra het restaurant deze bevestigt.',
+        'Bedankt voor uw aanvraag! Wij hebben uw reservering goed ontvangen en nemen zo nodig contact met u op.',
+      editBtn: 'Reservering wijzigen',
+      cancelBtn: 'Reservering annuleren',
+      cancellingBtn: 'Bezig met annuleren...',
+      cancelledTitle: 'Reservering geannuleerd',
+      cancelledDesc: 'Uw reservering is volledig geannuleerd en verwijderd.',
+      cancelError:
+        'Annuleren via de website is nog niet actief. Neem contact op via WhatsApp of bel 023 524 9255.',
+      cancelTitle: 'Reservering annuleren',
+      cancelDesc:
+        'Wilt u deze reservering annuleren? Stuur ons direct een WhatsApp-bericht met uw referentienummer of bel ons op 023 524 9255.',
+      cancelWhatsappBtn: 'Annuleren via WhatsApp',
+      backBtn: 'Terug naar overzicht',
       callNowBtn: 'Bel bij vragen: 023 524 9255',
-      newRequestBtn: 'Nieuwe aanvraag invullen',
+      newRequestBtn: 'Nieuwe reservering',
       summaryLabels: {
         type: 'Type',
         name: 'Naam',
@@ -166,12 +177,23 @@ export const reservationTranslations = {
     success: {
       titleTable: 'Reservation request received',
       titleCatering: 'Catering request received',
-      statusBadge: 'Status: Pending confirmation',
       referenceLabel: 'Reference ID',
       subtitle:
-        'Your request has been received and is currently pending. Your table is not confirmed until the restaurant reviews and confirms your booking.',
+        'Thank you for your request! We have received your reservation details and will contact you if needed.',
+      editBtn: 'Edit reservation',
+      cancelBtn: 'Cancel reservation',
+      cancellingBtn: 'Cancelling...',
+      cancelledTitle: 'Reservation cancelled',
+      cancelledDesc: 'Your reservation has been completely cancelled and removed.',
+      cancelError:
+        'Online cancellation is not active yet. Please message us on WhatsApp or call 023 524 9255.',
+      cancelTitle: 'Cancel reservation',
+      cancelDesc:
+        'Would you like to cancel this reservation? Send us a WhatsApp message with your reference ID or call us at 023 524 9255.',
+      cancelWhatsappBtn: 'Cancel via WhatsApp',
+      backBtn: 'Back to summary',
       callNowBtn: 'Questions? Call 023 524 9255',
-      newRequestBtn: 'Make another request',
+      newRequestBtn: 'New reservation',
       summaryLabels: {
         type: 'Type',
         name: 'Name',
@@ -267,12 +289,23 @@ export const reservationTranslations = {
     success: {
       titleTable: 'Richiesta ricevuta',
       titleCatering: 'Richiesta catering ricevuta',
-      statusBadge: 'Stato: In attesa di conferma',
       referenceLabel: 'ID di riferimento',
       subtitle:
-        'La tua richiesta è stata ricevuta ed è in attesa di conferma. Il tavolo sarà confermato solo dopo la verifica del ristorante.',
+        'Grazie per la tua richiesta! Abbiamo ricevuto i dettagli della tua prenotazione.',
+      editBtn: 'Modifica prenotazione',
+      cancelBtn: 'Annulla prenotazione',
+      cancellingBtn: 'Annullamento...',
+      cancelledTitle: 'Prenotazione annullata',
+      cancelledDesc: 'La tua prenotazione è stata annullata e rimossa.',
+      cancelError:
+        'Annullamento online non ancora attivo. Scrivici su WhatsApp o chiama 023 524 9255.',
+      cancelTitle: 'Annulla prenotazione',
+      cancelDesc:
+        'Vuoi annullare questa prenotazione? Inviaci un messaggio WhatsApp con il tuo ID di riferimento o chiamaci allo 023 524 9255.',
+      cancelWhatsappBtn: 'Annulla su WhatsApp',
+      backBtn: 'Torna al riepilogo',
       callNowBtn: 'Chiama ora: 023 524 9255',
-      newRequestBtn: 'Nuova richiesta',
+      newRequestBtn: 'Nuova prenotazione',
       summaryLabels: {
         type: 'Tipo',
         name: 'Nome',
@@ -368,12 +401,23 @@ export const reservationTranslations = {
     success: {
       titleTable: 'Solicitud de reserva recibida',
       titleCatering: 'Solicitud de catering recibida',
-      statusBadge: 'Estado: Pendiente de confirmación',
       referenceLabel: 'ID de referencia',
       subtitle:
-        'Hemos recibido tu solicitud y está pendiente de confirmación. Tu mesa no está confirmada hasta que el restaurante la revise y confirme.',
+        '¡Gracias por tu solicitud! Hemos recibido los detalles de tu reserva.',
+      editBtn: 'Editar reserva',
+      cancelBtn: 'Cancelar reserva',
+      cancellingBtn: 'Cancelando...',
+      cancelledTitle: 'Reserva cancelada',
+      cancelledDesc: 'Tu reserva ha sido cancelada y eliminada por completo.',
+      cancelError:
+        'La cancelación online aún no está activa. Contáctanos por WhatsApp o llama al 023 524 9255.',
+      cancelTitle: 'Cancelar reserva',
+      cancelDesc:
+        '¿Deseas cancelar esta reserva? Envíanos un mensaje de WhatsApp con tu ID de referencia o llámanos al 023 524 9255.',
+      cancelWhatsappBtn: 'Cancelar por WhatsApp',
+      backBtn: 'Volver al resumen',
       callNowBtn: 'Llamar ahora: 023 524 9255',
-      newRequestBtn: 'Nueva solicitud',
+      newRequestBtn: 'Nueva reserva',
       summaryLabels: {
         type: 'Tipo',
         name: 'Nombre',
@@ -469,12 +513,23 @@ export const reservationTranslations = {
     success: {
       titleTable: 'Otrzymaliśmy prośbę o rezerwację',
       titleCatering: 'Otrzymaliśmy zapytanie o catering',
-      statusBadge: 'Status: Oczekuje na potwierdzenie',
       referenceLabel: 'Numer referencyjny',
       subtitle:
-        'Twoja prośba została zapisana i oczekuje na potwierdzenie. Stolik będzie potwierdzony dopiero po weryfikacji przez restaurację.',
+        'Dziękujemy! Otrzymaliśmy szczegóły Twojej rezerwacji.',
+      editBtn: 'Edytuj rezerwację',
+      cancelBtn: 'Anuluj rezerwację',
+      cancellingBtn: 'Anulowanie...',
+      cancelledTitle: 'Rezerwacja anulowana',
+      cancelledDesc: 'Twoja rezerwacja została całkowicie anulowana i usunięta.',
+      cancelError:
+        'Anulowanie online nie jest jeszcze aktywne. Napisz na WhatsApp lub zadzwoń pod 023 524 9255.',
+      cancelTitle: 'Anuluj rezerwację',
+      cancelDesc:
+        'Chcesz anulować tę rezerwację? Wyślij nam wiadomość na WhatsApp z numerem referencyjnym lub zadzwoń pod numer 023 524 9255.',
+      cancelWhatsappBtn: 'Anuluj przez WhatsApp',
+      backBtn: 'Wróć do podsumowania',
       callNowBtn: 'Zadzwoń: 023 524 9255',
-      newRequestBtn: 'Nowe zgłoszenie',
+      newRequestBtn: 'Nowa rezerwacja',
       summaryLabels: {
         type: 'Rodzaj',
         name: 'Imię',
@@ -570,12 +625,23 @@ export const reservationTranslations = {
     success: {
       titleTable: 'Demande de réservation reçue',
       titleCatering: 'Demande de catering reçue',
-      statusBadge: 'Statut : En attente de confirmation',
       referenceLabel: 'Référence',
       subtitle:
-        'Votre demande a bien été reçue et est en attente. Votre table ne sera confirmée qu’après validation par le restaurant.',
+        'Merci pour votre demande ! Nous avons bien reçu les détails de votre réservation.',
+      editBtn: 'Modifier la réservation',
+      cancelBtn: 'Annuler la réservation',
+      cancellingBtn: 'Annulation...',
+      cancelledTitle: 'Réservation annulée',
+      cancelledDesc: 'Votre réservation a été entièrement annulée et supprimée.',
+      cancelError:
+        'L’annulation en ligne n’est pas encore active. Contactez-nous sur WhatsApp ou appelez le 023 524 9255.',
+      cancelTitle: 'Annuler la réservation',
+      cancelDesc:
+        'Souhaitez-vous annuler cette réservation ? Envoyez-nous un message WhatsApp avec votre référence ou appelez le 023 524 9255.',
+      cancelWhatsappBtn: 'Annuler via WhatsApp',
+      backBtn: 'Retour au récapitulatif',
       callNowBtn: 'Appeler : 023 524 9255',
-      newRequestBtn: 'Nouvelle demande',
+      newRequestBtn: 'Nouvelle réservation',
       summaryLabels: {
         type: 'Type',
         name: 'Nom',
@@ -671,12 +737,23 @@ export const reservationTranslations = {
     success: {
       titleTable: 'Reservierungsanfrage erhalten',
       titleCatering: 'Catering-Anfrage erhalten',
-      statusBadge: 'Status: Bestätigung ausstehend',
       referenceLabel: 'Referenznummer',
       subtitle:
-        'Ihre Anfrage wurde empfangen und ist noch ausstehend. Ihr Tisch ist erst bestätigt, wenn das Restaurant die Reservierung bestätigt.',
+        'Vielen Dank für Ihre Anfrage! Wir haben Ihre Reservierungsdaten erhalten.',
+      editBtn: 'Reservierung ändern',
+      cancelBtn: 'Reservierung stornieren',
+      cancellingBtn: 'Wird storniert...',
+      cancelledTitle: 'Reservierung storniert',
+      cancelledDesc: 'Ihre Reservierung wurde vollständig storniert und entfernt.',
+      cancelError:
+        'Online-Stornierung ist noch nicht aktiv. Bitte schreiben Sie uns per WhatsApp oder rufen Sie 023 524 9255 an.',
+      cancelTitle: 'Reservierung stornieren',
+      cancelDesc:
+        'Möchten Sie diese Reservierung stornieren? Senden Sie uns eine WhatsApp-Nachricht mit Ihrer Referenznummer oder rufen Sie uns unter 023 524 9255 an.',
+      cancelWhatsappBtn: 'Per WhatsApp stornieren',
+      backBtn: 'Zurück zur Übersicht',
       callNowBtn: 'Jetzt anrufen: 023 524 9255',
-      newRequestBtn: 'Neue Anfrage stellen',
+      newRequestBtn: 'Neue Reservierung',
       summaryLabels: {
         type: 'Art',
         name: 'Name',

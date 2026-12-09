@@ -41,3 +41,18 @@ export async function createReservation(payload: ReservationPayload): Promise<st
 
   return typeof data === 'string' ? data : String(data ?? '')
 }
+
+export async function cancelReservation(id: string, phone: string): Promise<void> {
+  if (!supabase) {
+    throw new Error('Reservation service is not configured yet.')
+  }
+
+  const { error } = await supabase.rpc('cancel_reservation', {
+    p_id: id,
+    p_phone: phone.trim(),
+  })
+
+  if (error) {
+    throw new Error(error.message || 'Failed to cancel reservation.')
+  }
+}
