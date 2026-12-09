@@ -2233,6 +2233,8 @@ button {
   border: 1px solid var(--border);
   border-radius: 2px;
   padding: clamp(26px, 3.5vw, 42px);
+  overflow: hidden;
+  min-width: 0;
 }
 
 .reserve-form-head {
@@ -2268,13 +2270,15 @@ button {
   display: flex;
   flex-direction: column;
   gap: 7px;
+  min-width: 0;
 }
 
 .reserve-field-full {
   grid-column: span 2;
 }
 
-.reserve-field span {
+.reserve-field > span,
+.reserve-field-label {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -2287,6 +2291,9 @@ button {
 .reserve-field select,
 .reserve-field textarea {
   width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
   padding: 11px 14px;
   background: #ffffff;
   color: var(--ink);
@@ -2295,6 +2302,75 @@ button {
   font: inherit;
   font-size: 14px;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.reserve-field input[type='date'] {
+  display: block;
+  min-height: 44px;
+  -webkit-appearance: none;
+  appearance: none;
+  text-align: left;
+}
+
+.reserve-stepper {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  border: 1px solid var(--border-strong);
+  border-radius: 2px;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.reserve-stepper input {
+  border: 0;
+  border-radius: 0;
+  flex: 1;
+  min-width: 0;
+  -moz-appearance: textfield;
+}
+
+.reserve-stepper input::-webkit-outer-spin-button,
+.reserve-stepper input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.reserve-stepper input:focus {
+  box-shadow: none;
+}
+
+.reserve-stepper:focus-within {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(201, 164, 92, 0.16);
+}
+
+.reserve-stepper-arrows {
+  display: flex;
+  flex-direction: column;
+  width: 44px;
+  flex-shrink: 0;
+  border-left: 1px solid var(--border-strong);
+}
+
+.reserve-stepper-btn {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  background: var(--cream);
+  color: var(--ink);
+  border: 0;
+  padding: 0;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+
+.reserve-stepper-btn:first-child {
+  border-bottom: 1px solid var(--border-strong);
+}
+
+.reserve-stepper-btn:hover {
+  background: var(--sand);
+  color: var(--gold-text);
 }
 
 .reserve-field input:focus,

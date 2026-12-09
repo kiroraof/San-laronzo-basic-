@@ -5,6 +5,8 @@ import {
   ArrowUpRight,
   Calendar,
   CheckCircle2,
+  ChevronDown,
+  ChevronUp,
   Clock,
   Loader2,
   Mail,
@@ -72,14 +74,24 @@ export default function Reserve() {
     setForm((prev) => ({ ...prev, [field]: e.target.value }))
   }
 
+  const stepGuests = (delta) => {
+    if (errorMessage) setErrorMessage('')
+    setForm((prev) => {
+      const current = Number(prev.guests) || 1
+      const next = Math.min(30, Math.max(1, current + delta))
+      return { ...prev, guests: String(next) }
+    })
+  }
+
   const handleSubmit = async (e) => {
     e.preventDefault()
     if (isSubmitting || isLargeGroup) return
 
     const customerName = form.name.trim()
     const phone = form.phone.trim()
+    const email = form.email.trim()
 
-    if (!customerName || !phone || !form.date || !form.time) {
+    if (!customerName || !phone || !email || !form.date || !form.time) {
       setErrorMessage(copy.validation.requiredFields)
       return
     }
@@ -96,7 +108,7 @@ export default function Reserve() {
       const referenceId = await createReservation({
         customerName,
         phone,
-        email: form.email.trim() || null,
+        email,
         guests: guestsCount,
         reservationDate: form.date,
         reservationTime: form.time,
@@ -108,7 +120,7 @@ export default function Reserve() {
         ...form,
         name: customerName,
         phone,
-        email: form.email.trim(),
+        email,
         guests: guestsCount,
       })
     } catch (err) {
@@ -238,9 +250,10 @@ export default function Reserve() {
                     </label>
 
                     <label className="reserve-field reserve-field-full">
-                      <span>{copy.fields.email}</span>
+                      <span>{copy.fields.email} *</span>
                       <input
                         type="email"
+                        required
                         value={form.email}
                         onChange={updateField('email')}
                         placeholder={copy.fields.emailPlaceholder}
@@ -273,19 +286,40 @@ export default function Reserve() {
                       </select>
                     </label>
 
-                    <label className="reserve-field reserve-field-full">
-                      <span>
+                    <div className="reserve-field reserve-field-full">
+                      <span className="reserve-field-label">
                         <Users size={13} strokeWidth={1.8} /> {copy.fields.guests} *
                       </span>
-                      <input
-                        type="number"
-                        min={1}
-                        max={30}
-                        required
-                        value={form.guests}
-                        onChange={updateField('guests')}
-                      />
-                    </label>
+                      <div className="reserve-stepper">
+                        <input
+                          type="number"
+                          min={1}
+                          max={30}
+                          required
+                          value={form.guests}
+                          onChange={updateField('guests')}
+                          aria-label={copy.fields.guests}
+                        />
+                        <div className="reserve-stepper-arrows">
+                          <button
+                            type="button"
+                            className="reserve-stepper-btn"
+                            onClick={() => stepGuests(1)}
+                            aria-label="Increase guests"
+                          >
+                            <ChevronUp size={15} strokeWidth={2} />
+                          </button>
+                          <button
+                            type="button"
+                            className="reserve-stepper-btn"
+                            onClick={() => stepGuests(-1)}
+                            aria-label="Decrease guests"
+                          >
+                            <ChevronDown size={15} strokeWidth={2} />
+                          </button>
+                        </div>
+                      </div>
+                    </div>
 
                     {isLargeGroup && (
                       <div className="reserve-large-group-box reserve-field-full" role="status">

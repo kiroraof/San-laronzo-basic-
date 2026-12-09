@@ -32,7 +32,7 @@ export const reservationTranslations = {
     fields: {
       name: 'Volledige naam',
       namePlaceholder: 'Bijv. Marco Rossi',
-      email: 'E-mailadres (optioneel)',
+      email: 'E-mailadres',
       emailPlaceholder: 'naam@voorbeeld.nl',
       phone: 'Telefoonnummer',
       phonePlaceholder: '+31 6 12345678',
@@ -84,7 +84,7 @@ export const reservationTranslations = {
       },
     },
     validation: {
-      requiredFields: 'Vul alle verplichte velden in (naam, telefoon, datum, tijd en aantal personen).',
+      requiredFields: 'Vul alle verplichte velden in (naam, telefoon, e-mail, datum, tijd en aantal personen).',
       invalidGuests: 'Geef een geldig aantal personen op.',
       submitError:
         'Het versturen van uw aanvraag is niet gelukt. Controleer uw gegevens of bel ons op 023 524 9255.',
@@ -133,7 +133,7 @@ export const reservationTranslations = {
     fields: {
       name: 'Full name',
       namePlaceholder: 'e.g. Marco Rossi',
-      email: 'Email address (optional)',
+      email: 'Email address',
       emailPlaceholder: 'name@example.com',
       phone: 'Phone number',
       phonePlaceholder: '+31 6 12345678',
@@ -185,7 +185,7 @@ export const reservationTranslations = {
       },
     },
     validation: {
-      requiredFields: 'Please fill in all required fields (name, phone, date, time, and guests).',
+      requiredFields: 'Please fill in all required fields (name, phone, email, date, time, and guests).',
       invalidGuests: 'Please enter a valid number of guests.',
       submitError:
         'We could not submit your reservation right now. Please try again or call us at 023 524 9255.',
@@ -234,7 +234,7 @@ export const reservationTranslations = {
     fields: {
       name: 'Nome completo',
       namePlaceholder: 'Es. Marco Rossi',
-      email: 'Indirizzo email (opzionale)',
+      email: 'Indirizzo email',
       emailPlaceholder: 'nome@esempio.it',
       phone: 'Numero di telefono',
       phonePlaceholder: '+31 6 12345678',
@@ -286,7 +286,7 @@ export const reservationTranslations = {
       },
     },
     validation: {
-      requiredFields: 'Compila tutti i campi obbligatori (nome, telefono, data, ora e ospiti).',
+      requiredFields: 'Compila tutti i campi obbligatori (nome, telefono, email, data, ora e ospiti).',
       invalidGuests: 'Inserisci un numero valido di ospiti.',
       submitError:
         'Impossibile inviare la richiesta al momento. Riprova o chiamaci allo 023 524 9255.',
@@ -335,7 +335,7 @@ export const reservationTranslations = {
     fields: {
       name: 'Nombre completo',
       namePlaceholder: 'Ej. Marco Rossi',
-      email: 'Correo electrónico (opcional)',
+      email: 'Correo electrónico',
       emailPlaceholder: 'nombre@ejemplo.es',
       phone: 'Teléfono',
       phonePlaceholder: '+31 6 12345678',
@@ -387,7 +387,7 @@ export const reservationTranslations = {
       },
     },
     validation: {
-      requiredFields: 'Por favor, completa todos los campos obligatorios (nombre, teléfono, fecha, hora y personas).',
+      requiredFields: 'Por favor, completa todos los campos obligatorios (nombre, teléfono, correo, fecha, hora y personas).',
       invalidGuests: 'Introduce un número válido de personas.',
       submitError:
         'No se pudo enviar tu reserva en este momento. Inténtalo de nuevo o llámanos al 023 524 9255.',
@@ -436,7 +436,7 @@ export const reservationTranslations = {
     fields: {
       name: 'Imię i nazwisko',
       namePlaceholder: 'Np. Marco Rossi',
-      email: 'Adres e-mail (opcjonalnie)',
+      email: 'Adres e-mail',
       emailPlaceholder: 'nazwa@przyklad.pl',
       phone: 'Numer telefonu',
       phonePlaceholder: '+31 6 12345678',
@@ -488,7 +488,7 @@ export const reservationTranslations = {
       },
     },
     validation: {
-      requiredFields: 'Wypełnij wszystkie wymagane pola (imię, telefon, data, godzina, liczba osób).',
+      requiredFields: 'Wypełnij wszystkie wymagane pola (imię, telefon, e-mail, data, godzina, liczba osób).',
       invalidGuests: 'Podaj prawidłową liczbę osób.',
       submitError:
         'Nie udało się wysłać rezerwacji. Spróbuj ponownie lub zadzwoń pod numer 023 524 9255.',
@@ -537,7 +537,7 @@ export const reservationTranslations = {
     fields: {
       name: 'Nom complet',
       namePlaceholder: 'Ex. Marco Rossi',
-      email: 'Adresse e-mail (optionnel)',
+      email: 'Adresse e-mail',
       emailPlaceholder: 'nom@exemple.fr',
       phone: 'Téléphone',
       phonePlaceholder: '+31 6 12345678',
@@ -589,7 +589,7 @@ export const reservationTranslations = {
       },
     },
     validation: {
-      requiredFields: 'Veuillez remplir tous les champs obligatoires (nom, téléphone, date, heure et personnes).',
+      requiredFields: 'Veuillez remplir tous les champs obligatoires (nom, téléphone, e-mail, date, heure et personnes).',
       invalidGuests: 'Veuillez saisir un nombre valide de personnes.',
       submitError:
         'Impossible d’envoyer votre demande pour le moment. Réessayez ou appelez le 023 524 9255.',
@@ -638,7 +638,7 @@ export const reservationTranslations = {
     fields: {
       name: 'Vollständiger Name',
       namePlaceholder: 'z. B. Marco Rossi',
-      email: 'E-Mail-Adresse (optional)',
+      email: 'E-Mail-Adresse',
       emailPlaceholder: 'name@beispiel.de',
       phone: 'Telefonnummer',
       phonePlaceholder: '+31 6 12345678',
@@ -690,7 +690,7 @@ export const reservationTranslations = {
       },
     },
     validation: {
-      requiredFields: 'Bitte füllen Sie alle Pflichtfelder aus (Name, Telefon, Datum, Uhrzeit, Personen).',
+      requiredFields: 'Bitte füllen Sie alle Pflichtfelder aus (Name, Telefon, E-Mail, Datum, Uhrzeit, Personen).',
       invalidGuests: 'Bitte geben Sie eine gültige Personenanzahl ein.',
       submitError:
         'Ihre Anfrage konnte derzeit nicht gesendet werden. Bitte versuchen Sie es erneut oder rufen Sie uns unter 023 524 9255 an.',
