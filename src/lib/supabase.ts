@@ -1,15 +1,12 @@
-import { createClient } from '@supabase/supabase-js'
+import { createClient, type SupabaseClient } from '@supabase/supabase-js'
 
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL
 const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY
 
-if (!supabaseUrl || !supabaseAnonKey) {
-  throw new Error(
-    'Missing Supabase environment variables (VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY).',
-  )
-}
+export const isSupabaseConfigured = Boolean(supabaseUrl && supabaseAnonKey)
 
-export const supabase = createClient(supabaseUrl, supabaseAnonKey)
+export const supabase: SupabaseClient | null =
+  supabaseUrl && supabaseAnonKey ? createClient(supabaseUrl, supabaseAnonKey) : null
 
 export interface ReservationPayload {
   customerName: string
@@ -22,6 +19,12 @@ export interface ReservationPayload {
 }
 
 export async function createReservation(payload: ReservationPayload): Promise<string> {
+  if (!supabase) {
+    throw new Error(
+      'Reservation service is not configured yet. Please call +31 23 524 9255 or add VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY in Cloudflare Pages settings.',
+    )
+  }
+
   const { data, error } = await supabase.rpc('create_reservation', {
     p_customer_name: payload.customerName.trim(),
     p_phone: payload.phone.trim(),
