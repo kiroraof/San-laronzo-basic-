@@ -1358,10 +1358,18 @@ button {
   position: relative;
   width: 100%;
   min-width: 0;
-  min-height: 360px;
+  min-height: 380px;
   height: 100%;
   overflow: hidden;
-  background: #121212;
+  background: var(--white);
+}
+
+.showcase-block-media .slideshow {
+  background: var(--white);
+}
+
+.showcase-block-media .slideshow-img {
+  object-fit: contain;
 }
 
 .showcase-block-body {
@@ -2817,7 +2825,7 @@ button {
   .showcase-block-media {
     width: 100%;
     height: auto;
-    aspect-ratio: 16 / 9;
+    aspect-ratio: 5 / 4;
     min-height: 240px;
   }
 
@@ -2875,8 +2883,8 @@ button {
   .showcase-block-media {
     width: 100%;
     height: auto;
-    aspect-ratio: 4 / 3;
-    min-height: 260px;
+    aspect-ratio: 5 / 4;
+    min-height: 240px;
   }
 
   .showcase-block-body {

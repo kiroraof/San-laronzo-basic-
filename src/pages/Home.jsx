@@ -37,19 +37,21 @@ const heroPhotoSources = [
 ]
 
 const foodPhotoSources = [
-  '/image/dishes/63cf3aa4-8368-4f2b-90de-27091d0adf2a.jpg',
-  '/image/dishes/6eab2ab0-023e-4c9f-aafa-fae545585e37.jpg',
-  '/image/dishes/e2139fff-9f1c-4b25-a052-b7deb34921b5.jpg',
+  '/image/dishes/1.jpeg',
+  '/image/dishes/2.jpeg',
+  '/image/dishes/3.jpeg',
+  '/image/dishes/4.jpeg',
+  '/image/dishes/5.jpeg',
+  '/image/dishes/6.jpeg',
+  '/image/dishes/7.jpeg',
+  '/image/dishes/8.jpeg',
   '/image/dishes/54a5c8f0-50b5-4e14-bff0-1d5a0b48c73a.jpg',
+  '/image/dishes/63cf3aa4-8368-4f2b-90de-27091d0adf2a.jpg',
   '/image/dishes/6be98f22-bff8-41d9-b840-bd3109886b4d.jpg',
-  '/image/dishes/67764157_2443966805649313_136979267417276416_n.jpg',
-  '/image/dishes/74161628_2585550841490908_3378467196823928832_n.jpg',
   '/image/dishes/80061333_2706602652719059_2995818613279031296_n.jpg',
   '/image/dishes/85122471_2818850414827615_7049446109164339200_n.jpg',
   '/image/dishes/909694390_1796791979116849_8272032215459533493_n.jpg',
   '/image/dishes/912474126_1796791942450186_1845917807360944908_n.jpg',
-  '/image/dishes/9ea09640-7fad-4e82-83fb-ab630c5abadc.jpg',
-  '/image/dishes/de370897-68fd-476c-adfc-abf04dc0d2ea.jpg',
   '/image/dishes/WhatsApp Image 2026-12-07 at 2.45.58 PM.jpeg',
   '/image/dishes/WhatsApp Image 2026-12-07 at 2.47.45 PM.jpeg',
 ]
@@ -266,7 +268,6 @@ export default function Home() {
                     images={block.images}
                     intervalMs={SLIDE_INTERVAL_MS}
                     showControls
-                    showFullImage
                     expandLabel={`${t.home.zoomLabel}: ${block.title}`}
                     onExpand={(_currentImg, currentIdx) =>
                       setLightbox({
