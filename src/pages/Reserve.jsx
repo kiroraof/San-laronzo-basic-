@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import {
   AlertCircle,
@@ -20,7 +21,12 @@ import {
 import { useLanguage } from '../context/useLanguage'
 import { restaurant } from '../data/restaurantConfig'
 import { reservationTranslations } from '../data/reservationTranslations'
-import { cancelReservation, createReservation } from '../lib/supabase'
+import {
+  cancelReservation,
+  createReservation,
+  getReservationById,
+  updateReservation,
+} from '../lib/supabase'
 
 const TIME_SLOTS = [
   '17:00',
@@ -44,15 +50,24 @@ function getDefaultDate() {
 
 export default function Reserve() {
   const { lang } = useLanguage()
+  const [searchParams, setSearchParams] = useSearchParams()
   const copy = reservationTranslations[lang] || reservationTranslations.nl
   const tableCopy = copy.types.table
 
+  const reservationIdParam = searchParams.get('id')
+
   const [submitted, setSubmitted] = useState(null)
+  const [editingId, setEditingId] = useState(null)
   const [cancelled, setCancelled] = useState(false)
+  const [loadedLookupId, setLoadedLookupId] = useState(null)
   const [isCancelling, setIsCancelling] = useState(false)
   const [cancelError, setCancelError] = useState('')
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [errorMessage, setErrorMessage] = useState('')
+
+  const isLoadingLookup = Boolean(
+    reservationIdParam && loadedLookupId !== reservationIdParam && !errorMessage,
+  )
 
   const [form, setForm] = useState(() => ({
     name: '',
@@ -70,6 +85,58 @@ export default function Reserve() {
       .querySelector('meta[name="description"]')
       ?.setAttribute('content', copy.metaDescription)
   }, [copy.docTitle, copy.metaDescription])
+
+  useEffect(() => {
+    if (!reservationIdParam) return undefined
+
+    let active = true
+
+    getReservationById(reservationIdParam)
+      .then((record) => {
+        if (!active) return
+        if (!record) {
+          setErrorMessage(copy.success.notFoundError)
+          return
+        }
+
+        const formattedTime = record.reservation_time
+          ? String(record.reservation_time).slice(0, 5)
+          : '18:30'
+
+        const loadedData = {
+          name: record.customer_name || '',
+          email: record.email || '',
+          phone: record.phone || '',
+          date: record.reservation_date || getDefaultDate(),
+          time: formattedTime,
+          guests: String(record.guests || 2),
+          notes: record.special_requests || '',
+        }
+
+        setForm(loadedData)
+        if (record.status === 'cancelled') {
+          setCancelled(true)
+          setSubmitted(null)
+        } else {
+          setCancelled(false)
+          setSubmitted({
+            referenceId: record.id,
+            ...loadedData,
+            guests: Number(record.guests || 2),
+          })
+        }
+      })
+      .catch(() => {
+        if (active) setErrorMessage(copy.success.notFoundError)
+      })
+      .finally(() => {
+        if (active) setLoadedLookupId(reservationIdParam)
+      })
+
+    return () => {
+      active = false
+    }
+  }, [reservationIdParam, copy.success.notFoundError])
 
   const guestsCount = Number(form.guests)
   const isLargeGroup = Number.isFinite(guestsCount) && guestsCount > 8
@@ -110,7 +177,7 @@ export default function Reserve() {
     setErrorMessage('')
 
     try {
-      const referenceId = await createReservation({
+      const payload = {
         customerName,
         phone,
         email,
@@ -118,7 +185,11 @@ export default function Reserve() {
         reservationDate: form.date,
         reservationTime: form.time,
         specialRequests: form.notes.trim() || null,
-      })
+      }
+
+      const referenceId = editingId
+        ? await updateReservation(editingId, payload)
+        : await createReservation(payload)
 
       setSubmitted({
         referenceId,
@@ -128,6 +199,7 @@ export default function Reserve() {
         email,
         guests: guestsCount,
       })
+      setEditingId(null)
       setCancelled(false)
       setCancelError('')
     } catch (err) {
@@ -190,7 +262,17 @@ export default function Reserve() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.25 }}
             >
-              {cancelled ? (
+              {isLoadingLookup ? (
+                <div className="reserve-success" style={{ paddingBlock: 36, textAlign: 'center' }}>
+                  <Loader2
+                    size={28}
+                    strokeWidth={1.8}
+                    className="spin-icon"
+                    style={{ marginInline: 'auto', marginBottom: 12 }}
+                  />
+                  <p className="reserve-form-desc">{copy.success.loadingReservation}</p>
+                </div>
+              ) : cancelled ? (
                 <div className="reserve-success">
                   <div className="reserve-success-icon">
                     <CheckCircle2 size={28} strokeWidth={1.75} />
@@ -201,7 +283,10 @@ export default function Reserve() {
                     <button
                       type="button"
                       className="btn-gold"
-                      onClick={() => setCancelled(false)}
+                      onClick={() => {
+                        setCancelled(false)
+                        if (reservationIdParam) setSearchParams({})
+                      }}
                     >
                       {copy.success.newRequestBtn}
                     </button>
@@ -283,6 +368,7 @@ export default function Reserve() {
                       disabled={isCancelling}
                       onClick={() => {
                         setCancelError('')
+                        setEditingId(submitted.referenceId || null)
                         setSubmitted(null)
                       }}
                     >
@@ -313,7 +399,9 @@ export default function Reserve() {
                       disabled={isCancelling}
                       onClick={() => {
                         setCancelError('')
+                        setEditingId(null)
                         setSubmitted(null)
+                        if (reservationIdParam) setSearchParams({})
                         setForm({
                           name: '',
                           email: '',

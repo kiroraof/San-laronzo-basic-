@@ -72,7 +72,7 @@ export const reservationTranslations = {
       cancelBtn: 'Reservering annuleren',
       cancellingBtn: 'Bezig met annuleren...',
       cancelledTitle: 'Reservering geannuleerd',
-      cancelledDesc: 'Uw reservering is volledig geannuleerd en verwijderd.',
+      cancelledDesc: 'Uw reservering is geannuleerd.',
       cancelError:
         'Annuleren via de website is nog niet actief. Neem contact op via WhatsApp of bel 023 524 9255.',
       cancelTitle: 'Reservering annuleren',
@@ -82,6 +82,8 @@ export const reservationTranslations = {
       backBtn: 'Terug naar overzicht',
       callNowBtn: 'Bel bij vragen: 023 524 9255',
       newRequestBtn: 'Nieuwe reservering',
+      loadingReservation: 'Reservering laden...',
+      notFoundError: 'Reservering niet gevonden. Controleer de link of maak een nieuwe reservering.',
       summaryLabels: {
         type: 'Type',
         name: 'Naam',
@@ -184,7 +186,7 @@ export const reservationTranslations = {
       cancelBtn: 'Cancel reservation',
       cancellingBtn: 'Cancelling...',
       cancelledTitle: 'Reservation cancelled',
-      cancelledDesc: 'Your reservation has been completely cancelled and removed.',
+      cancelledDesc: 'Your reservation has been cancelled.',
       cancelError:
         'Online cancellation is not active yet. Please message us on WhatsApp or call 023 524 9255.',
       cancelTitle: 'Cancel reservation',
@@ -194,6 +196,8 @@ export const reservationTranslations = {
       backBtn: 'Back to summary',
       callNowBtn: 'Questions? Call 023 524 9255',
       newRequestBtn: 'New reservation',
+      loadingReservation: 'Loading reservation...',
+      notFoundError: 'Reservation not found. Please check your link or make a new reservation.',
       summaryLabels: {
         type: 'Type',
         name: 'Name',
@@ -296,7 +300,7 @@ export const reservationTranslations = {
       cancelBtn: 'Annulla prenotazione',
       cancellingBtn: 'Annullamento...',
       cancelledTitle: 'Prenotazione annullata',
-      cancelledDesc: 'La tua prenotazione è stata annullata e rimossa.',
+      cancelledDesc: 'La tua prenotazione è stata annullata.',
       cancelError:
         'Annullamento online non ancora attivo. Scrivici su WhatsApp o chiama 023 524 9255.',
       cancelTitle: 'Annulla prenotazione',
@@ -306,6 +310,8 @@ export const reservationTranslations = {
       backBtn: 'Torna al riepilogo',
       callNowBtn: 'Chiama ora: 023 524 9255',
       newRequestBtn: 'Nuova prenotazione',
+      loadingReservation: 'Caricamento prenotazione...',
+      notFoundError: 'Prenotazione non trovata. Controlla il link o crea una nuova prenotazione.',
       summaryLabels: {
         type: 'Tipo',
         name: 'Nome',
@@ -408,7 +414,7 @@ export const reservationTranslations = {
       cancelBtn: 'Cancelar reserva',
       cancellingBtn: 'Cancelando...',
       cancelledTitle: 'Reserva cancelada',
-      cancelledDesc: 'Tu reserva ha sido cancelada y eliminada por completo.',
+      cancelledDesc: 'Tu reserva ha sido cancelada.',
       cancelError:
         'La cancelación online aún no está activa. Contáctanos por WhatsApp o llama al 023 524 9255.',
       cancelTitle: 'Cancelar reserva',
@@ -418,6 +424,8 @@ export const reservationTranslations = {
       backBtn: 'Volver al resumen',
       callNowBtn: 'Llamar ahora: 023 524 9255',
       newRequestBtn: 'Nueva reserva',
+      loadingReservation: 'Cargando reserva...',
+      notFoundError: 'Reserva no encontrada. Verifica tu enlace o haz una nueva reserva.',
       summaryLabels: {
         type: 'Tipo',
         name: 'Nombre',
@@ -520,7 +528,7 @@ export const reservationTranslations = {
       cancelBtn: 'Anuluj rezerwację',
       cancellingBtn: 'Anulowanie...',
       cancelledTitle: 'Rezerwacja anulowana',
-      cancelledDesc: 'Twoja rezerwacja została całkowicie anulowana i usunięta.',
+      cancelledDesc: 'Twoja rezerwacja została anulowana.',
       cancelError:
         'Anulowanie online nie jest jeszcze aktywne. Napisz na WhatsApp lub zadzwoń pod 023 524 9255.',
       cancelTitle: 'Anuluj rezerwację',
@@ -530,6 +538,8 @@ export const reservationTranslations = {
       backBtn: 'Wróć do podsumowania',
       callNowBtn: 'Zadzwoń: 023 524 9255',
       newRequestBtn: 'Nowa rezerwacja',
+      loadingReservation: 'Ładowanie rezerwacji...',
+      notFoundError: 'Nie znaleziono rezerwacji. Sprawdź link lub utwórz nową rezerwację.',
       summaryLabels: {
         type: 'Rodzaj',
         name: 'Imię',
@@ -632,7 +642,7 @@ export const reservationTranslations = {
       cancelBtn: 'Annuler la réservation',
       cancellingBtn: 'Annulation...',
       cancelledTitle: 'Réservation annulée',
-      cancelledDesc: 'Votre réservation a été entièrement annulée et supprimée.',
+      cancelledDesc: 'Votre réservation a été annulée.',
       cancelError:
         'L’annulation en ligne n’est pas encore active. Contactez-nous sur WhatsApp ou appelez le 023 524 9255.',
       cancelTitle: 'Annuler la réservation',
@@ -642,6 +652,8 @@ export const reservationTranslations = {
       backBtn: 'Retour au récapitulatif',
       callNowBtn: 'Appeler : 023 524 9255',
       newRequestBtn: 'Nouvelle réservation',
+      loadingReservation: 'Chargement de la réservation...',
+      notFoundError: 'Réservation introuvable. Vérifiez votre lien ou faites une nouvelle réservation.',
       summaryLabels: {
         type: 'Type',
         name: 'Nom',
@@ -744,7 +756,7 @@ export const reservationTranslations = {
       cancelBtn: 'Reservierung stornieren',
       cancellingBtn: 'Wird storniert...',
       cancelledTitle: 'Reservierung storniert',
-      cancelledDesc: 'Ihre Reservierung wurde vollständig storniert und entfernt.',
+      cancelledDesc: 'Ihre Reservierung wurde storniert.',
       cancelError:
         'Online-Stornierung ist noch nicht aktiv. Bitte schreiben Sie uns per WhatsApp oder rufen Sie 023 524 9255 an.',
       cancelTitle: 'Reservierung stornieren',
@@ -754,6 +766,8 @@ export const reservationTranslations = {
       backBtn: 'Zurück zur Übersicht',
       callNowBtn: 'Jetzt anrufen: 023 524 9255',
       newRequestBtn: 'Neue Reservierung',
+      loadingReservation: 'Reservierung wird geladen...',
+      notFoundError: 'Reservierung nicht gefunden. Prüfen Sie den Link oder erstellen Sie eine neue Reservierung.',
       summaryLabels: {
         type: 'Art',
         name: 'Name',

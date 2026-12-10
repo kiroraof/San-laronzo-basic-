@@ -18,6 +18,38 @@ export interface ReservationPayload {
   specialRequests?: string | null
 }
 
+export interface ReservationRecord {
+  id: string
+  customer_name: string
+  phone: string
+  email: string | null
+  guests: number
+  reservation_date: string
+  reservation_time: string
+  special_requests: string | null
+  status: string
+}
+
+export async function getReservationById(id: string): Promise<ReservationRecord | null> {
+  if (!supabase) {
+    throw new Error('Reservation service is not configured yet.')
+  }
+
+  const { data, error } = await supabase.rpc('get_reservation', {
+    p_id: id.trim(),
+  })
+
+  if (error) {
+    throw new Error(error.message || 'Failed to load reservation.')
+  }
+
+  if (Array.isArray(data)) {
+    return (data[0] as ReservationRecord) || null
+  }
+
+  return (data as ReservationRecord) || null
+}
+
 export async function createReservation(payload: ReservationPayload): Promise<string> {
   if (!supabase) {
     throw new Error(
@@ -40,6 +72,32 @@ export async function createReservation(payload: ReservationPayload): Promise<st
   }
 
   return typeof data === 'string' ? data : String(data ?? '')
+}
+
+export async function updateReservation(
+  id: string,
+  payload: ReservationPayload,
+): Promise<string> {
+  if (!supabase) {
+    throw new Error('Reservation service is not configured yet.')
+  }
+
+  const { data, error } = await supabase.rpc('update_reservation', {
+    p_id: id,
+    p_customer_name: payload.customerName.trim(),
+    p_phone: payload.phone.trim(),
+    p_email: payload.email?.trim() || null,
+    p_guests: Number(payload.guests),
+    p_reservation_date: payload.reservationDate,
+    p_reservation_time: payload.reservationTime,
+    p_special_requests: payload.specialRequests?.trim() || null,
+  })
+
+  if (error) {
+    throw new Error(error.message || 'Failed to update reservation.')
+  }
+
+  return typeof data === 'string' && data ? data : id
 }
 
 export async function cancelReservation(id: string, phone: string): Promise<void> {
