@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowUpRight, Clock, Mail, MapPin, Phone } from 'lucide-react'
+import { ArrowUpRight, Clock, Mail, MapPin, MessageCircle, Phone } from 'lucide-react'
 import SocialLinks from '../components/SocialLinks'
 import { useLanguage } from '../context/useLanguage'
 import { restaurant } from '../data/restaurantConfig'
@@ -69,6 +69,13 @@ export default function Contact() {
             <div className="contact-links">
               <a href={restaurant.phoneHref}>
                 <Phone size={15} /> 023 524 9255
+              </a>
+              <a
+                href={restaurant.whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <MessageCircle size={15} /> {restaurant.whatsappPhone} (WhatsApp)
               </a>
               <a href={restaurant.emailHref}>
                 <Mail size={15} /> {restaurant.email}

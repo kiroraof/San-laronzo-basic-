@@ -536,14 +536,14 @@ export default function Reserve() {
                         <div className="reserve-large-group-actions">
                           <a
                             className="btn-gold"
-                            href="https://wa.me/31235249255"
+                            href={restaurant.whatsappHref}
                             target="_blank"
                             rel="noopener noreferrer"
                           >
                             <MessageCircle size={15} strokeWidth={1.8} />
                             {copy.largeGroup.whatsappBtn}
                           </a>
-                          <a className="btn-dark" href={restaurant.phoneHref}>
+                          <a className="btn-dark" href={restaurant.whatsappTelHref}>
                             <Phone size={15} strokeWidth={1.75} />
                             {copy.largeGroup.callBtn}
                           </a>

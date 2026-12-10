@@ -50,9 +50,9 @@ export const reservationTranslations = {
     largeGroup: {
       title: 'Groepen vanaf 9 personen',
       message:
-        'Voor groepen van meer dan 8 personen vragen wij u om rechtstreeks contact met het restaurant op te nemen via 023 524 9255. Dit nummer is bereikbaar via zowel WhatsApp als telefonisch bellen.',
+        'Voor groepen van meer dan 8 personen vragen wij u om rechtstreeks contact met het restaurant op te nemen via 06 2547 4740. Dit nummer is bereikbaar via zowel WhatsApp als telefonisch bellen.',
       whatsappBtn: 'Stuur WhatsApp',
-      callBtn: 'Bel 023 524 9255',
+      callBtn: 'Bel 06 2547 4740',
     },
     eventTypes: [
       'Familiediner / Verjaardag',
@@ -164,9 +164,9 @@ export const reservationTranslations = {
     largeGroup: {
       title: 'Groups of more than 8 guests',
       message:
-        'For parties larger than 8 guests, please contact the restaurant directly at +31 23 524 9255. This number works for both WhatsApp and phone calls.',
+        'For parties larger than 8 guests, please contact the restaurant directly at 06 2547 4740. This number works for both WhatsApp and phone calls.',
       whatsappBtn: 'Message on WhatsApp',
-      callBtn: 'Call 023 524 9255',
+      callBtn: 'Call 06 2547 4740',
     },
     eventTypes: [
       'Family dinner / Birthday',
@@ -278,9 +278,9 @@ export const reservationTranslations = {
     largeGroup: {
       title: 'Gruppi superiori a 8 persone',
       message:
-        'Per gruppi di più di 8 persone, ti chiediamo di contattare direttamente il ristorante al numero +31 23 524 9255. Questo numero è attivo sia per WhatsApp che per chiamate.',
+        'Per gruppi di più di 8 persone, ti chiediamo di contattare direttamente il ristorante al numero 06 2547 4740. Questo numero è attivo sia per WhatsApp che per chiamate.',
       whatsappBtn: 'Scrivi su WhatsApp',
-      callBtn: 'Chiama 023 524 9255',
+      callBtn: 'Chiama 06 2547 4740',
     },
     eventTypes: [
       'Cena in famiglia / Compleanno',
@@ -392,9 +392,9 @@ export const reservationTranslations = {
     largeGroup: {
       title: 'Grupos de más de 8 personas',
       message:
-        'Para grupos de más de 8 personas, por favor ponte en contacto directamente con el restaurante en el +31 23 524 9255. Este número funciona tanto por WhatsApp como por llamada.',
+        'Para grupos de más de 8 personas, por favor ponte en contacto directamente con el restaurante en el 06 2547 4740. Este número funciona tanto por WhatsApp como por llamada.',
       whatsappBtn: 'Enviar WhatsApp',
-      callBtn: 'Llamar 023 524 9255',
+      callBtn: 'Llamar 06 2547 4740',
     },
     eventTypes: [
       'Cena familiar / Cumpleaños',
@@ -506,9 +506,9 @@ export const reservationTranslations = {
     largeGroup: {
       title: 'Grupy powyżej 8 osób',
       message:
-        'W przypadku grup powyżej 8 osób prosimy o bezpośredni kontakt z restauracją pod numerem +31 23 524 9255. Numer obsługuje zarówno WhatsApp, jak i połączenia telefoniczne.',
+        'W przypadku grup powyżej 8 osób prosimy o bezpośredni kontakt z restauracją pod numerem 06 2547 4740. Numer obsługuje zarówno WhatsApp, jak i połączenia telefoniczne.',
       whatsappBtn: 'Napisz na WhatsApp',
-      callBtn: 'Zadzwoń 023 524 9255',
+      callBtn: 'Zadzwoń 06 2547 4740',
     },
     eventTypes: [
       'Kolacja rodzinna / Urodziny',
@@ -620,9 +620,9 @@ export const reservationTranslations = {
     largeGroup: {
       title: 'Groupes de plus de 8 personnes',
       message:
-        'Pour les groupes de plus de 8 personnes, merci de contacter directement le restaurant au +31 23 524 9255. Ce numéro fonctionne aussi bien sur WhatsApp que par appel téléphonique.',
+        'Pour les groupes de plus de 8 personnes, merci de contacter directement le restaurant au 06 2547 4740. Ce numéro fonctionne aussi bien sur WhatsApp que par appel téléphonique.',
       whatsappBtn: 'Contacter sur WhatsApp',
-      callBtn: 'Appeler 023 524 9255',
+      callBtn: 'Appeler 06 2547 4740',
     },
     eventTypes: [
       'Dîner en famille / Anniversaire',
@@ -734,9 +734,9 @@ export const reservationTranslations = {
     largeGroup: {
       title: 'Gruppen ab 9 Personen',
       message:
-        'Für Gruppen mit mehr als 8 Personen bitten wir Sie, das Restaurant direkt unter +31 23 524 9255 zu kontaktieren. Diese Nummer ist sowohl per WhatsApp als auch telefonisch erreichbar.',
+        'Für Gruppen mit mehr als 8 Personen bitten wir Sie, das Restaurant direkt unter 06 2547 4740 zu kontaktieren. Diese Nummer ist sowohl per WhatsApp als auch telefonisch erreichbar.',
       whatsappBtn: 'Per WhatsApp schreiben',
-      callBtn: 'Anrufen 023 524 9255',
+      callBtn: 'Anrufen 06 2547 4740',
     },
     eventTypes: [
       'Familienfeier / Geburtstag',
