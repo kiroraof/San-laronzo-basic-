@@ -192,7 +192,6 @@ export default function Home() {
             intervalMs={SLIDE_INTERVAL_MS}
             className="hero-slideshow"
             showDots
-            showFullImage
             dotsClassName="hero-slideshow-dots"
           />
           <div className="home-hero-scrim" />
@@ -255,7 +254,7 @@ export default function Home() {
             {showcaseBlocks.map((block, index) => (
               <motion.article
                 key={block.id}
-                className={`showcase-block ${block.isChristmas ? 'showcase-block-christmas' : ''}`}
+                className={`showcase-block ${block.isChristmas ? 'showcase-block-christmas' : ''} ${block.id === 'desserts' ? 'showcase-block-desserts' : ''}`}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.15 }}
