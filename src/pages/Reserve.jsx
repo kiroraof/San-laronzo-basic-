@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import {
@@ -46,7 +46,27 @@ const TIME_SLOTS = [
   '20:30',
   '20:45',
   '21:00',
+  '21:15',
+  '21:30',
 ]
+
+function normalizeTimeValue(value) {
+  const trimmed = String(value || '').trim().replace('.', ':')
+  if (/^\d{4}$/.test(trimmed)) {
+    const formatted = `${trimmed.slice(0, 2)}:${trimmed.slice(2, 4)}`
+    if (/^([01]\d|2[0-3]):([0-5]\d)$/.test(formatted)) {
+      return formatted
+    }
+  }
+  const match = trimmed.match(/^(\d{1,2}):([0-5]\d)$/)
+  if (match) {
+    const hours = Number(match[1])
+    if (hours >= 0 && hours <= 23) {
+      return `${String(hours).padStart(2, '0')}:${match[2]}`
+    }
+  }
+  return null
+}
 
 function getDefaultDate() {
   const today = new Date()
@@ -72,6 +92,22 @@ export default function Reserve() {
   const [cancelError, setCancelError] = useState('')
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [errorMessage, setErrorMessage] = useState('')
+  const [timeDropdownOpen, setTimeDropdownOpen] = useState(false)
+  const timeFieldRef = useRef(null)
+
+  useEffect(() => {
+    const handleOutsideClick = (event) => {
+      if (timeFieldRef.current && !timeFieldRef.current.contains(event.target)) {
+        setTimeDropdownOpen(false)
+      }
+    }
+    document.addEventListener('mousedown', handleOutsideClick)
+    document.addEventListener('touchstart', handleOutsideClick)
+    return () => {
+      document.removeEventListener('mousedown', handleOutsideClick)
+      document.removeEventListener('touchstart', handleOutsideClick)
+    }
+  }, [])
 
   const isLoadingLookup = Boolean(
     reservationIdParam && loadedLookupId !== reservationIdParam && !errorMessage,
@@ -171,7 +207,8 @@ export default function Reserve() {
     const phone = form.phone.trim()
     const email = form.email.trim()
 
-    if (!customerName || !phone || !email || !form.date || !form.time) {
+    const normalizedTime = normalizeTimeValue(form.time)
+    if (!customerName || !phone || !email || !form.date || !normalizedTime) {
       setErrorMessage(copy.validation.requiredFields)
       return
     }
@@ -191,7 +228,7 @@ export default function Reserve() {
         email,
         guests: guestsCount,
         reservationDate: form.date,
-        reservationTime: form.time,
+        reservationTime: normalizedTime,
         specialRequests: form.notes.trim() || null,
       }
 
@@ -202,6 +239,7 @@ export default function Reserve() {
       setSubmitted({
         referenceId,
         ...form,
+        time: normalizedTime,
         name: customerName,
         phone,
         email,
@@ -487,23 +525,60 @@ export default function Reserve() {
                       />
                     </label>
 
-                    <label className="reserve-field">
-                      <span>
+                    <div className="reserve-field" ref={timeFieldRef}>
+                      <span className="reserve-field-label">
                         <Clock size={13} strokeWidth={1.8} /> {copy.fields.time} *
                       </span>
-                      <input
-                        type="time"
-                        list="reserve-time-slots"
-                        value={form.time}
-                        onChange={updateField('time')}
-                        required
-                      />
-                      <datalist id="reserve-time-slots">
-                        {TIME_SLOTS.map((slot) => (
-                          <option key={slot} value={slot} />
-                        ))}
-                      </datalist>
-                    </label>
+                      <div className="reserve-time-combobox">
+                        <input
+                          type="text"
+                          inputMode="numeric"
+                          placeholder="18:30"
+                          value={form.time}
+                          onChange={updateField('time')}
+                          onFocus={() => setTimeDropdownOpen(true)}
+                          onBlur={() => {
+                            const normalized = normalizeTimeValue(form.time)
+                            if (normalized && normalized !== form.time) {
+                              setForm((prev) => ({ ...prev, time: normalized }))
+                            }
+                          }}
+                          required
+                          aria-label={copy.fields.time}
+                          aria-expanded={timeDropdownOpen}
+                          aria-haspopup="listbox"
+                        />
+                        <button
+                          type="button"
+                          className="reserve-time-toggle"
+                          onClick={() => setTimeDropdownOpen((prev) => !prev)}
+                          aria-label="Toggle time options"
+                        >
+                          <ChevronDown size={16} strokeWidth={2} />
+                        </button>
+                        {timeDropdownOpen && (
+                          <ul className="reserve-time-dropdown" role="listbox">
+                            {TIME_SLOTS.map((slot) => (
+                              <li key={slot}>
+                                <button
+                                  type="button"
+                                  role="option"
+                                  aria-selected={form.time === slot}
+                                  className={`reserve-time-option${form.time === slot ? ' is-selected' : ''}`}
+                                  onMouseDown={(e) => e.preventDefault()}
+                                  onClick={() => {
+                                    setForm((prev) => ({ ...prev, time: slot }))
+                                    setTimeDropdownOpen(false)
+                                  }}
+                                >
+                                  {slot}
+                                </button>
+                              </li>
+                            ))}
+                          </ul>
+                        )}
+                      </div>
+                    </div>
 
                     <div className="reserve-field reserve-field-full">
                       <span className="reserve-field-label">

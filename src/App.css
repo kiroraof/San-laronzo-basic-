@@ -2392,6 +2392,90 @@ button {
   color: var(--gold-text);
 }
 
+.reserve-time-combobox {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid var(--border-strong);
+  border-radius: 2px;
+  background: #ffffff;
+}
+
+.reserve-time-combobox input {
+  border: 0;
+  border-radius: 0;
+  flex: 1;
+  min-width: 0;
+}
+
+.reserve-time-combobox input:focus {
+  box-shadow: none;
+}
+
+.reserve-time-combobox:focus-within {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(201, 164, 92, 0.16);
+}
+
+.reserve-time-toggle {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  flex-shrink: 0;
+  background: var(--cream);
+  color: var(--ink);
+  border: 0;
+  border-left: 1px solid var(--border-strong);
+  padding: 0;
+  cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+
+.reserve-time-toggle:hover {
+  background: var(--sand);
+  color: var(--gold-text);
+}
+
+.reserve-time-dropdown {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  margin: 0;
+  padding: 4px 0;
+  list-style: none;
+  background: #ffffff;
+  border: 1px solid var(--border-strong);
+  border-radius: 2px;
+  box-shadow: var(--shadow-md);
+  max-height: 220px;
+  overflow-y: auto;
+  z-index: 30;
+}
+
+.reserve-time-option {
+  display: block;
+  width: 100%;
+  padding: 9px 14px;
+  background: transparent;
+  color: var(--ink);
+  border: 0;
+  text-align: left;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+
+.reserve-time-option:hover,
+.reserve-time-option.is-selected {
+  background: var(--cream);
+  color: var(--gold-text);
+  font-weight: 600;
+}
+
 .reserve-field input:focus,
 .reserve-field select:focus,
 .reserve-field textarea:focus {
