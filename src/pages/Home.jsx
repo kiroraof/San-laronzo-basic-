@@ -11,24 +11,20 @@ const SLIDE_INTERVAL_MS = 5000
 
 const heroPhotoSources = [
   {
-    src: '/image/resturant/san_lorenzo_foto_3_original.jpg',
+    src: '/image/resturant/WhatsApp Image 2026-12-10 at 8.28.07 PM3.jpeg',
+    objectPosition: 'center 48%',
+  },
+  {
+    src: '/image/resturant/WhatsApp Image 2026-12-10 at 8.28.07 PM.jpeg',
     objectPosition: 'center 42%',
   },
   {
-    src: '/image/resturant/sanlorenzo-1.webp',
+    src: '/image/resturant/sanlorenzo-1.webp?v=2',
     objectPosition: 'center 52%',
-  },
-  {
-    src: '/image/resturant/WhatsApp Image 2026-12-06 at 5.55.47 PM.jpeg?v=2',
-    objectPosition: 'center 58%',
   },
   {
     src: '/image/resturant/8190ea0b-c061-404e-a082-24d672309d56.jfif',
     objectPosition: 'center 58%',
-  },
-  {
-    src: '/image/resturant/san-lorenzo.jpg',
-    objectPosition: 'center 55%',
   },
   {
     src: '/image/resturant/Untitled design.png',
@@ -78,9 +74,10 @@ const eventPhotoSources = [
 ]
 
 const christmasPhotoSources = [
+  '/image/christmas/WhatsApp Image 2026-12-10 at 8.28.07 PM4.jpeg',
+  '/image/christmas/WhatsApp Image 2026-12-10 at 8.28.07 PM.jpeg',
   '/image/christmas/50330770_2112144155498248_1374074756566876160_n.jpg',
   '/image/christmas/67965307_2443966608982666_6732012450775826432_n.jpg',
-  '/image/christmas/78621969_2675529862493005_5837664744940503040_n.jpg',
 ]
 
 export default function Home() {
@@ -195,6 +192,7 @@ export default function Home() {
             intervalMs={SLIDE_INTERVAL_MS}
             className="hero-slideshow"
             showDots
+            showFullImage
             dotsClassName="hero-slideshow-dots"
           />
           <div className="home-hero-scrim" />
