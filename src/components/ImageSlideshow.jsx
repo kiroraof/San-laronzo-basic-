@@ -2,6 +2,21 @@ import { useCallback, useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ChevronLeft, ChevronRight, Expand } from 'lucide-react'
 
+const slideVariants = {
+  enter: (dir) => ({
+    x: dir > 0 ? '100%' : '-100%',
+    opacity: 0.85,
+  }),
+  center: {
+    x: '0%',
+    opacity: 1,
+  },
+  exit: (dir) => ({
+    x: dir > 0 ? '-100%' : '100%',
+    opacity: 0.85,
+  }),
+}
+
 export default function ImageSlideshow({
   images,
   intervalMs = 5000,
@@ -14,12 +29,14 @@ export default function ImageSlideshow({
   expandLabel,
 }) {
   const [index, setIndex] = useState(0)
+  const [direction, setDirection] = useState(1)
   const [resetTick, setResetTick] = useState(0)
   const count = images?.length || 0
 
   useEffect(() => {
     if (count <= 1) return undefined
     const timer = window.setInterval(() => {
+      setDirection(1)
       setIndex((prev) => (prev + 1) % count)
     }, intervalMs)
     return () => window.clearInterval(timer)
@@ -36,8 +53,9 @@ export default function ImageSlideshow({
   }, [count, images, safeIndex])
 
   const goTo = useCallback(
-    (nextIndex) => {
+    (nextIndex, nextDirection = 1) => {
       if (count <= 1) return
+      setDirection(nextDirection)
       setIndex(((nextIndex % count) + count) % count)
       setResetTick((tick) => tick + 1)
     },
@@ -48,14 +66,16 @@ export default function ImageSlideshow({
 
   return (
     <div className={`slideshow ${className}`}>
-      <AnimatePresence initial={false} mode="sync">
+      <AnimatePresence initial={false} mode="sync" custom={direction}>
         {showFullImage ? (
           <motion.div
             key={current.src}
             className="slideshow-slide"
-            initial={{ x: '100%', opacity: 0.85 }}
-            animate={{ x: '0%', opacity: 1 }}
-            exit={{ x: '-100%', opacity: 0.85 }}
+            custom={direction}
+            variants={slideVariants}
+            initial="enter"
+            animate="center"
+            exit="exit"
             transition={{ duration: 0.85, ease: [0.4, 0, 0.2, 1] }}
           >
             <img
@@ -86,9 +106,11 @@ export default function ImageSlideshow({
                 ? { objectPosition: current.objectPosition }
                 : undefined
             }
-            initial={{ x: '100%', opacity: 0.85 }}
-            animate={{ x: '0%', opacity: 1 }}
-            exit={{ x: '-100%', opacity: 0.85 }}
+            custom={direction}
+            variants={slideVariants}
+            initial="enter"
+            animate="center"
+            exit="exit"
             transition={{ duration: 0.85, ease: [0.4, 0, 0.2, 1] }}
           />
         )}
@@ -110,7 +132,7 @@ export default function ImageSlideshow({
           <button
             type="button"
             className="slideshow-arrow slideshow-arrow-prev"
-            onClick={() => goTo(safeIndex - 1)}
+            onClick={() => goTo(safeIndex - 1, -1)}
             aria-label="Previous photo"
           >
             <ChevronLeft size={18} strokeWidth={1.75} />
@@ -118,7 +140,7 @@ export default function ImageSlideshow({
           <button
             type="button"
             className="slideshow-arrow slideshow-arrow-next"
-            onClick={() => goTo(safeIndex + 1)}
+            onClick={() => goTo(safeIndex + 1, 1)}
             aria-label="Next photo"
           >
             <ChevronRight size={18} strokeWidth={1.75} />
@@ -136,7 +158,7 @@ export default function ImageSlideshow({
               aria-selected={i === safeIndex}
               aria-label={`Slide ${i + 1}`}
               className={`slideshow-dot ${i === safeIndex ? 'active' : ''}`}
-              onClick={() => goTo(i)}
+              onClick={() => goTo(i, i < safeIndex ? -1 : 1)}
             />
           ))}
         </div>
