@@ -1,6 +1,4 @@
 import { useEffect } from 'react'
-import { Link } from 'react-router-dom'
-import { ArrowUpRight } from 'lucide-react'
 import { useLanguage } from '../context/useLanguage'
 
 export default function About() {
@@ -53,22 +51,6 @@ export default function About() {
                 </div>
               ))}
             </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="takeaway-banner">
-        <div className="container takeaway-split">
-          <div>
-            <h2 className="takeaway-title">{t.about.ctaTitle}</h2>
-          </div>
-          <div className="takeaway-actions">
-            <Link className="btn-dark" to="/reserveren">
-              {t.common.reserveTable} <ArrowUpRight size={15} strokeWidth={1.75} />
-            </Link>
-            <Link className="btn-gold-outline" to="/menu">
-              {t.about.ctaMenu} <ArrowUpRight size={15} strokeWidth={1.75} />
-            </Link>
           </div>
         </div>
       </section>

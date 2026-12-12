@@ -501,23 +501,6 @@ export default function ChristmasMenu() {
         </div>
       </section>
 
-      <section className="takeaway-banner">
-        <div className="container takeaway-split">
-          <div>
-            <p className="section-eyebrow">{copy.eyebrow}</p>
-            <h2 className="takeaway-title">{copy.ctaTitle}</h2>
-          </div>
-          <div className="takeaway-actions">
-            <Link className="btn-dark" to="/reserveren">
-              {copy.ctaBtn} <ArrowUpRight size={15} strokeWidth={1.75} />
-            </Link>
-            <Link className="btn-gold-outline" to="/menu">
-              {t.common.fullMenuCta} <ArrowUpRight size={15} strokeWidth={1.75} />
-            </Link>
-          </div>
-        </div>
-      </section>
-
       <AnimatePresence>
         {selectedPoster && (
           <motion.div

@@ -1,9 +1,8 @@
 import { useEffect, useMemo } from 'react'
-import { Link, useSearchParams } from 'react-router-dom'
-import { ArrowUpRight, FileDown, Leaf, Sparkles } from 'lucide-react'
+import { useSearchParams } from 'react-router-dom'
+import { FileDown, Leaf, Sparkles } from 'lucide-react'
 import { useLanguage } from '../context/useLanguage'
 import { menuCategories, menuFilterGroups, menuItems, pickLang } from '../data/menuData'
-import { restaurant } from '../data/restaurantConfig'
 
 export default function Menu() {
   const { lang, t } = useLanguage()
@@ -248,28 +247,6 @@ export default function Menu() {
                 {t.menu.dessertPdfLink}
               </a>
             </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="takeaway-banner">
-        <div className="container takeaway-split">
-          <div>
-            <p className="section-eyebrow">{t.common.takeawayEyebrow}</p>
-            <h2 className="takeaway-title">{t.common.takeawayHeading}</h2>
-          </div>
-          <div className="takeaway-actions">
-            <a
-              className="btn-dark"
-              href={restaurant.orderingUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {t.common.orderTakeaway} <ArrowUpRight size={15} strokeWidth={1.75} />
-            </a>
-            <Link className="btn-gold-outline" to="/reserveren">
-              {t.common.reserveTable} <ArrowUpRight size={15} strokeWidth={1.75} />
-            </Link>
           </div>
         </div>
       </section>
