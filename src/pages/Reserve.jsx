@@ -283,10 +283,10 @@ export default function Reserve() {
   }
 
   const cancelWhatsappHref = submitted
-    ? `https://wa.me/31235249255?text=${encodeURIComponent(
+    ? `${restaurant.whatsappHref}?text=${encodeURIComponent(
         `Cancel reservation\nRef: ${submitted.referenceId}\nName: ${submitted.name}\nDate: ${submitted.date} ${submitted.time}\nGuests: ${submitted.guests}`,
       )}`
-    : 'https://wa.me/31235249255'
+    : restaurant.whatsappHref
 
   return (
     <main className="reserve-page">
@@ -371,6 +371,10 @@ export default function Reserve() {
                           <a className="btn-dark" href={restaurant.phoneHref}>
                             <Phone size={15} strokeWidth={1.75} />
                             {copy.success.callNowBtn}
+                          </a>
+                          <a className="btn-dark" href={restaurant.whatsappTelHref}>
+                            <Phone size={15} strokeWidth={1.75} />
+                            {restaurant.whatsappPhone}
                           </a>
                         </div>
                       </div>
@@ -693,6 +697,20 @@ export default function Reserve() {
                   <p>
                     <a href={restaurant.phoneHref} className="inline-gold-link">
                       <Phone size={14} /> 023 524 9255
+                    </a>
+                  </p>
+                  <p>
+                    <a href={restaurant.whatsappTelHref} className="inline-gold-link">
+                      <Phone size={14} /> {restaurant.whatsappPhone}
+                    </a>{' '}
+                    ·{' '}
+                    <a
+                      href={restaurant.whatsappHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-gold-link"
+                    >
+                      <MessageCircle size={14} /> WhatsApp
                     </a>
                   </p>
                   <p>

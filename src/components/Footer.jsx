@@ -22,7 +22,12 @@ export default function Footer() {
             <p>{t.footer.addressLine}</p>
             <p>{t.footer.hoursLine}</p>
             <p>
-              <a href={restaurant.phoneHref}>023 524 9255</a>
+              <a href={restaurant.phoneHref}>023 524 9255</a> ·{' '}
+              <a href={restaurant.whatsappTelHref}>{restaurant.whatsappPhone}</a> (
+              <a href={restaurant.whatsappHref} target="_blank" rel="noopener noreferrer">
+                WhatsApp
+              </a>
+              )
             </p>
           </div>
         </div>

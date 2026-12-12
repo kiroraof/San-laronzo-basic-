@@ -74,10 +74,10 @@ export const reservationTranslations = {
       cancelledTitle: 'Reservering geannuleerd',
       cancelledDesc: 'Uw reservering is geannuleerd.',
       cancelError:
-        'Annuleren via de website is nog niet actief. Neem contact op via WhatsApp of bel 023 524 9255.',
+        'Annuleren via de website is nog niet actief. Neem contact op via WhatsApp of bel 023 524 9255 / 06 2547 4740.',
       cancelTitle: 'Reservering annuleren',
       cancelDesc:
-        'Wilt u deze reservering annuleren? Stuur ons direct een WhatsApp-bericht met uw referentienummer of bel ons op 023 524 9255.',
+        'Wilt u deze reservering annuleren? Stuur ons direct een WhatsApp-bericht met uw referentienummer of bel ons op 023 524 9255 / 06 2547 4740.',
       cancelWhatsappBtn: 'Annuleren via WhatsApp',
       backBtn: 'Terug naar overzicht',
       callNowBtn: 'Bel bij vragen: 023 524 9255',
@@ -100,7 +100,7 @@ export const reservationTranslations = {
       requiredFields: 'Vul alle verplichte velden in (naam, telefoon, e-mail, datum, tijd en aantal personen).',
       invalidGuests: 'Geef een geldig aantal personen op.',
       submitError:
-        'Het versturen van uw aanvraag is niet gelukt. Controleer uw gegevens of bel ons op 023 524 9255.',
+        'Het versturen van uw aanvraag is niet gelukt. Controleer uw gegevens of bel ons op 023 524 9255 / 06 2547 4740.',
     },
     sidebar: {
       eyebrow: 'DIRECT CONTACT',
@@ -188,10 +188,10 @@ export const reservationTranslations = {
       cancelledTitle: 'Reservation cancelled',
       cancelledDesc: 'Your reservation has been cancelled.',
       cancelError:
-        'Online cancellation is not active yet. Please message us on WhatsApp or call 023 524 9255.',
+        'Online cancellation is not active yet. Please message us on WhatsApp or call 023 524 9255 / 06 2547 4740.',
       cancelTitle: 'Cancel reservation',
       cancelDesc:
-        'Would you like to cancel this reservation? Send us a WhatsApp message with your reference ID or call us at 023 524 9255.',
+        'Would you like to cancel this reservation? Send us a WhatsApp message with your reference ID or call us at 023 524 9255 / 06 2547 4740.',
       cancelWhatsappBtn: 'Cancel via WhatsApp',
       backBtn: 'Back to summary',
       callNowBtn: 'Questions? Call 023 524 9255',
@@ -214,7 +214,7 @@ export const reservationTranslations = {
       requiredFields: 'Please fill in all required fields (name, phone, email, date, time, and guests).',
       invalidGuests: 'Please enter a valid number of guests.',
       submitError:
-        'We could not submit your reservation right now. Please try again or call us at 023 524 9255.',
+        'We could not submit your reservation right now. Please try again or call us at 023 524 9255 / 06 2547 4740.',
     },
     sidebar: {
       eyebrow: 'DIRECT CONTACT',
@@ -302,10 +302,10 @@ export const reservationTranslations = {
       cancelledTitle: 'Prenotazione annullata',
       cancelledDesc: 'La tua prenotazione è stata annullata.',
       cancelError:
-        'Annullamento online non ancora attivo. Scrivici su WhatsApp o chiama 023 524 9255.',
+        'Annullamento online non ancora attivo. Scrivici su WhatsApp o chiama 023 524 9255 / 06 2547 4740.',
       cancelTitle: 'Annulla prenotazione',
       cancelDesc:
-        'Vuoi annullare questa prenotazione? Inviaci un messaggio WhatsApp con il tuo ID di riferimento o chiamaci allo 023 524 9255.',
+        'Vuoi annullare questa prenotazione? Inviaci un messaggio WhatsApp con il tuo ID di riferimento o chiamaci allo 023 524 9255 / 06 2547 4740.',
       cancelWhatsappBtn: 'Annulla su WhatsApp',
       backBtn: 'Torna al riepilogo',
       callNowBtn: 'Chiama ora: 023 524 9255',
@@ -328,7 +328,7 @@ export const reservationTranslations = {
       requiredFields: 'Compila tutti i campi obbligatori (nome, telefono, email, data, ora e ospiti).',
       invalidGuests: 'Inserisci un numero valido di ospiti.',
       submitError:
-        'Impossibile inviare la richiesta al momento. Riprova o chiamaci allo 023 524 9255.',
+        'Impossibile inviare la richiesta al momento. Riprova o chiamaci allo 023 524 9255 / 06 2547 4740.',
     },
     sidebar: {
       eyebrow: 'CONTATTO DIRETTO',
@@ -416,10 +416,10 @@ export const reservationTranslations = {
       cancelledTitle: 'Reserva cancelada',
       cancelledDesc: 'Tu reserva ha sido cancelada.',
       cancelError:
-        'La cancelación online aún no está activa. Contáctanos por WhatsApp o llama al 023 524 9255.',
+        'La cancelación online aún no está activa. Contáctanos por WhatsApp o llama al 023 524 9255 / 06 2547 4740.',
       cancelTitle: 'Cancelar reserva',
       cancelDesc:
-        '¿Deseas cancelar esta reserva? Envíanos un mensaje de WhatsApp con tu ID de referencia o llámanos al 023 524 9255.',
+        '¿Deseas cancelar esta reserva? Envíanos un mensaje de WhatsApp con tu ID de referencia o llámanos al 023 524 9255 / 06 2547 4740.',
       cancelWhatsappBtn: 'Cancelar por WhatsApp',
       backBtn: 'Volver al resumen',
       callNowBtn: 'Llamar ahora: 023 524 9255',
@@ -442,7 +442,7 @@ export const reservationTranslations = {
       requiredFields: 'Por favor, completa todos los campos obligatorios (nombre, teléfono, correo, fecha, hora y personas).',
       invalidGuests: 'Introduce un número válido de personas.',
       submitError:
-        'No se pudo enviar tu reserva en este momento. Inténtalo de nuevo o llámanos al 023 524 9255.',
+        'No se pudo enviar tu reserva en este momento. Inténtalo de nuevo o llámanos al 023 524 9255 / 06 2547 4740.',
     },
     sidebar: {
       eyebrow: 'CONTACTO DIRECTO',
@@ -530,10 +530,10 @@ export const reservationTranslations = {
       cancelledTitle: 'Rezerwacja anulowana',
       cancelledDesc: 'Twoja rezerwacja została anulowana.',
       cancelError:
-        'Anulowanie online nie jest jeszcze aktywne. Napisz na WhatsApp lub zadzwoń pod 023 524 9255.',
+        'Anulowanie online nie jest jeszcze aktywne. Napisz na WhatsApp lub zadzwoń pod 023 524 9255 / 06 2547 4740.',
       cancelTitle: 'Anuluj rezerwację',
       cancelDesc:
-        'Chcesz anulować tę rezerwację? Wyślij nam wiadomość na WhatsApp z numerem referencyjnym lub zadzwoń pod numer 023 524 9255.',
+        'Chcesz anulować tę rezerwację? Wyślij nam wiadomość na WhatsApp z numerem referencyjnym lub zadzwoń pod numer 023 524 9255 / 06 2547 4740.',
       cancelWhatsappBtn: 'Anuluj przez WhatsApp',
       backBtn: 'Wróć do podsumowania',
       callNowBtn: 'Zadzwoń: 023 524 9255',
@@ -556,7 +556,7 @@ export const reservationTranslations = {
       requiredFields: 'Wypełnij wszystkie wymagane pola (imię, telefon, e-mail, data, godzina, liczba osób).',
       invalidGuests: 'Podaj prawidłową liczbę osób.',
       submitError:
-        'Nie udało się wysłać rezerwacji. Spróbuj ponownie lub zadzwoń pod numer 023 524 9255.',
+        'Nie udało się wysłać rezerwacji. Spróbuj ponownie lub zadzwoń pod numer 023 524 9255 / 06 2547 4740.',
     },
     sidebar: {
       eyebrow: 'BEZPOŚREDNI KONTAKT',
@@ -644,10 +644,10 @@ export const reservationTranslations = {
       cancelledTitle: 'Réservation annulée',
       cancelledDesc: 'Votre réservation a été annulée.',
       cancelError:
-        'L’annulation en ligne n’est pas encore active. Contactez-nous sur WhatsApp ou appelez le 023 524 9255.',
+        'L’annulation en ligne n’est pas encore active. Contactez-nous sur WhatsApp ou appelez le 023 524 9255 / 06 2547 4740.',
       cancelTitle: 'Annuler la réservation',
       cancelDesc:
-        'Souhaitez-vous annuler cette réservation ? Envoyez-nous un message WhatsApp avec votre référence ou appelez le 023 524 9255.',
+        'Souhaitez-vous annuler cette réservation ? Envoyez-nous un message WhatsApp avec votre référence ou appelez le 023 524 9255 / 06 2547 4740.',
       cancelWhatsappBtn: 'Annuler via WhatsApp',
       backBtn: 'Retour au récapitulatif',
       callNowBtn: 'Appeler : 023 524 9255',
@@ -670,7 +670,7 @@ export const reservationTranslations = {
       requiredFields: 'Veuillez remplir tous les champs obligatoires (nom, téléphone, e-mail, date, heure et personnes).',
       invalidGuests: 'Veuillez saisir un nombre valide de personnes.',
       submitError:
-        'Impossible d’envoyer votre demande pour le moment. Réessayez ou appelez le 023 524 9255.',
+        'Impossible d’envoyer votre demande pour le moment. Réessayez ou appelez le 023 524 9255 / 06 2547 4740.',
     },
     sidebar: {
       eyebrow: 'CONTACT DIRECT',
@@ -758,10 +758,10 @@ export const reservationTranslations = {
       cancelledTitle: 'Reservierung storniert',
       cancelledDesc: 'Ihre Reservierung wurde storniert.',
       cancelError:
-        'Online-Stornierung ist noch nicht aktiv. Bitte schreiben Sie uns per WhatsApp oder rufen Sie 023 524 9255 an.',
+        'Online-Stornierung ist noch nicht aktiv. Bitte schreiben Sie uns per WhatsApp oder rufen Sie 023 524 9255 / 06 2547 4740 an.',
       cancelTitle: 'Reservierung stornieren',
       cancelDesc:
-        'Möchten Sie diese Reservierung stornieren? Senden Sie uns eine WhatsApp-Nachricht mit Ihrer Referenznummer oder rufen Sie uns unter 023 524 9255 an.',
+        'Möchten Sie diese Reservierung stornieren? Senden Sie uns eine WhatsApp-Nachricht mit Ihrer Referenznummer oder rufen Sie uns unter 023 524 9255 / 06 2547 4740 an.',
       cancelWhatsappBtn: 'Per WhatsApp stornieren',
       backBtn: 'Zurück zur Übersicht',
       callNowBtn: 'Jetzt anrufen: 023 524 9255',
@@ -784,7 +784,7 @@ export const reservationTranslations = {
       requiredFields: 'Bitte füllen Sie alle Pflichtfelder aus (Name, Telefon, E-Mail, Datum, Uhrzeit, Personen).',
       invalidGuests: 'Bitte geben Sie eine gültige Personenanzahl ein.',
       submitError:
-        'Ihre Anfrage konnte derzeit nicht gesendet werden. Bitte versuchen Sie es erneut oder rufen Sie uns unter 023 524 9255 an.',
+        'Ihre Anfrage konnte derzeit nicht gesendet werden. Bitte versuchen Sie es erneut oder rufen Sie uns unter 023 524 9255 / 06 2547 4740 an.',
     },
     sidebar: {
       eyebrow: 'DIREKTER KONTAKT',

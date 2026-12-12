@@ -70,6 +70,9 @@ export default function Contact() {
               <a href={restaurant.phoneHref}>
                 <Phone size={15} /> 023 524 9255
               </a>
+              <a href={restaurant.whatsappTelHref}>
+                <Phone size={15} /> {restaurant.whatsappPhone}
+              </a>
               <a
                 href={restaurant.whatsappHref}
                 target="_blank"
