@@ -1,0 +1,21 @@
+name: Supabase Keep-Alive
+
+on:
+  schedule:
+    # Run every 3 days at 04:00 UTC to prevent Supabase Free Plan 7-day inactivity pause
+    - cron: '0 4 */3 * *'
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Supabase read-only RPC
+        run: |
+          status=$(curl -sS -o /dev/null -w "%{http_code}" \
+            -X POST "https://pibkobwecdvydavgfyrd.supabase.co/rest/v1/rpc/get_reservation" \
+            -H "apikey: sb_publishable_L1-Z6W2ZmnBVBiiBmjflHQ_1CBlG8DS" \
+            -H "Content-Type: application/json" \
+            -d '{"p_id":"00000000-0000-0000-0000-000000000000"}')
+          echo "Supabase keep-alive HTTP status: $status"
+          test "$status" -eq 200
