@@ -7,6 +7,8 @@ import {
   Calendar,
   CheckCircle2,
   ChevronDown,
+  ChevronLeft,
+  ChevronRight,
   ChevronUp,
   Clock,
   Loader2,
@@ -68,12 +70,60 @@ function normalizeTimeValue(value) {
   return null
 }
 
-function getDefaultDate() {
-  const today = new Date()
-  const year = today.getFullYear()
-  const month = String(today.getMonth() + 1).padStart(2, '0')
-  const day = String(today.getDate()).padStart(2, '0')
+function formatIsoDate(date) {
+  const year = date.getFullYear()
+  const month = String(date.getMonth() + 1).padStart(2, '0')
+  const day = String(date.getDate()).padStart(2, '0')
   return `${year}-${month}-${day}`
+}
+
+function parseIsoDate(iso) {
+  const match = String(iso || '').match(/^(\d{4})-(\d{2})-(\d{2})$/)
+  if (!match) return null
+  return new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]))
+}
+
+function getTodayIso() {
+  return formatIsoDate(new Date())
+}
+
+function getDefaultDate() {
+  const date = new Date()
+  if (date.getDay() === 1) {
+    date.setDate(date.getDate() + 1)
+  }
+  return formatIsoDate(date)
+}
+
+function isMondayIso(iso) {
+  const parsed = parseIsoDate(iso)
+  return parsed ? parsed.getDay() === 1 : false
+}
+
+function formatDisplayDate(iso) {
+  const match = String(iso || '').match(/^(\d{4})-(\d{2})-(\d{2})$/)
+  if (!match) return iso || ''
+  return `${match[3]} / ${match[2]} / ${match[1]}`
+}
+
+function getWeekdayLabels(lang) {
+  const fmt = new Intl.DateTimeFormat(lang || 'nl', { weekday: 'short' })
+  // 2026-12-12 is a Saturday (Sat -> Fri)
+  return Array.from({ length: 7 }, (_, i) => fmt.format(new Date(2026, 11, 12 + i)))
+}
+
+function getMonthDays(monthDate) {
+  const year = monthDate.getFullYear()
+  const month = monthDate.getMonth()
+  const firstDay = new Date(year, month, 1)
+  const leadingEmpty = (firstDay.getDay() + 1) % 7 // Saturday = 0 ... Friday = 6
+  const totalDays = new Date(year, month + 1, 0).getDate()
+  const cells = []
+  for (let i = 0; i < leadingEmpty; i += 1) cells.push(null)
+  for (let day = 1; day <= totalDays; day += 1) {
+    cells.push(new Date(year, month, day))
+  }
+  return cells
 }
 
 export default function Reserve() {
@@ -93,12 +143,21 @@ export default function Reserve() {
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [errorMessage, setErrorMessage] = useState('')
   const [timeDropdownOpen, setTimeDropdownOpen] = useState(false)
+  const [datePickerOpen, setDatePickerOpen] = useState(false)
+  const [calendarMonth, setCalendarMonth] = useState(() => {
+    const d = parseIsoDate(getDefaultDate()) || new Date()
+    return new Date(d.getFullYear(), d.getMonth(), 1)
+  })
   const timeFieldRef = useRef(null)
+  const dateFieldRef = useRef(null)
 
   useEffect(() => {
     const handleOutsideClick = (event) => {
       if (timeFieldRef.current && !timeFieldRef.current.contains(event.target)) {
         setTimeDropdownOpen(false)
+      }
+      if (dateFieldRef.current && !dateFieldRef.current.contains(event.target)) {
+        setDatePickerOpen(false)
       }
     }
     document.addEventListener('mousedown', handleOutsideClick)
@@ -210,6 +269,11 @@ export default function Reserve() {
     const normalizedTime = normalizeTimeValue(form.time)
     if (!customerName || !phone || !email || !form.date || !normalizedTime) {
       setErrorMessage(copy.validation.requiredFields)
+      return
+    }
+
+    if (isMondayIso(form.date)) {
+      setErrorMessage(copy.sidebar.closedValue)
       return
     }
 
@@ -516,18 +580,116 @@ export default function Reserve() {
                       />
                     </label>
 
-                    <label className="reserve-field">
-                      <span>
+                    <div className="reserve-field" ref={dateFieldRef}>
+                      <span className="reserve-field-label">
                         <Calendar size={13} strokeWidth={1.8} /> {copy.fields.date} *
                       </span>
-                      <input
-                        type="date"
-                        required
-                        min={getDefaultDate()}
-                        value={form.date}
-                        onChange={updateField('date')}
-                      />
-                    </label>
+                      <div className="reserve-date-combobox">
+                        <button
+                          type="button"
+                          className="reserve-date-trigger"
+                          onClick={() => {
+                            const selected = parseIsoDate(form.date) || new Date()
+                            setCalendarMonth(new Date(selected.getFullYear(), selected.getMonth(), 1))
+                            setDatePickerOpen((prev) => !prev)
+                            setTimeDropdownOpen(false)
+                          }}
+                          aria-expanded={datePickerOpen}
+                          aria-haspopup="dialog"
+                        >
+                          <span>{formatDisplayDate(form.date)}</span>
+                          <Calendar size={15} strokeWidth={1.8} />
+                        </button>
+
+                        {datePickerOpen && (() => {
+                          const todayIso = getTodayIso()
+                          const todayDate = new Date()
+                          const minMonth = new Date(todayDate.getFullYear(), todayDate.getMonth(), 1)
+                          const canGoPrev =
+                            calendarMonth.getFullYear() > minMonth.getFullYear() ||
+                            (calendarMonth.getFullYear() === minMonth.getFullYear() &&
+                              calendarMonth.getMonth() > minMonth.getMonth())
+                          const monthLabel = new Intl.DateTimeFormat(lang || 'nl', {
+                            month: 'long',
+                            year: 'numeric',
+                          }).format(calendarMonth)
+                          const weekdays = getWeekdayLabels(lang)
+                          const cells = getMonthDays(calendarMonth)
+
+                          return (
+                            <div className="reserve-calendar-dropdown" role="dialog" aria-label={copy.fields.date}>
+                              <div className="reserve-calendar-head">
+                                <button
+                                  type="button"
+                                  className="reserve-calendar-nav"
+                                  disabled={!canGoPrev}
+                                  onClick={() =>
+                                    setCalendarMonth(
+                                      (prev) => new Date(prev.getFullYear(), prev.getMonth() - 1, 1),
+                                    )
+                                  }
+                                  aria-label="Previous month"
+                                >
+                                  <ChevronLeft size={16} strokeWidth={2} />
+                                </button>
+                                <strong className="reserve-calendar-month">{monthLabel}</strong>
+                                <button
+                                  type="button"
+                                  className="reserve-calendar-nav"
+                                  onClick={() =>
+                                    setCalendarMonth(
+                                      (prev) => new Date(prev.getFullYear(), prev.getMonth() + 1, 1),
+                                    )
+                                  }
+                                  aria-label="Next month"
+                                >
+                                  <ChevronRight size={16} strokeWidth={2} />
+                                </button>
+                              </div>
+
+                              <div className="reserve-calendar-weekdays">
+                                {weekdays.map((wd, idx) => (
+                                  <span key={wd} className={idx === 2 ? 'is-closed-day' : undefined}>
+                                    {wd}
+                                  </span>
+                                ))}
+                              </div>
+
+                              <div className="reserve-calendar-grid">
+                                {cells.map((cellDate, idx) => {
+                                  if (!cellDate) {
+                                    return <span key={`empty-${idx}`} className="reserve-calendar-empty" />
+                                  }
+                                  const cellIso = formatIsoDate(cellDate)
+                                  const isMonday = cellDate.getDay() === 1
+                                  const isPast = cellIso < todayIso
+                                  const isDisabled = isMonday || isPast
+                                  const isSelected = cellIso === form.date
+
+                                  return (
+                                    <button
+                                      key={cellIso}
+                                      type="button"
+                                      disabled={isDisabled}
+                                      className={`reserve-calendar-day${isSelected ? ' is-selected' : ''}${isMonday ? ' is-monday' : ''}`}
+                                      title={isMonday ? copy.sidebar.closedValue : undefined}
+                                      onClick={() => {
+                                        setForm((prev) => ({ ...prev, date: cellIso }))
+                                        setDatePickerOpen(false)
+                                      }}
+                                    >
+                                      {cellDate.getDate()}
+                                    </button>
+                                  )
+                                })}
+                              </div>
+
+                              <p className="reserve-calendar-note">{copy.sidebar.closedValue}</p>
+                            </div>
+                          )
+                        })()}
+                      </div>
+                    </div>
 
                     <div className="reserve-field" ref={timeFieldRef}>
                       <span className="reserve-field-label">

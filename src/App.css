@@ -2461,6 +2461,159 @@ button {
   color: var(--gold-text);
 }
 
+.reserve-date-combobox {
+  position: relative;
+  width: 100%;
+}
+
+.reserve-date-trigger {
+  width: 100%;
+  min-height: 44px;
+  padding: 11px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: #ffffff;
+  color: var(--ink);
+  border: 1px solid var(--border-strong);
+  border-radius: 2px;
+  font: inherit;
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.reserve-date-trigger:focus-visible {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(201, 164, 92, 0.16);
+}
+
+.reserve-calendar-dropdown {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  width: min(310px, 92vw);
+  padding: 14px;
+  background: #ffffff;
+  border: 1px solid var(--border-strong);
+  border-radius: 2px;
+  box-shadow: var(--shadow-md);
+  z-index: 35;
+}
+
+.reserve-calendar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.reserve-calendar-month {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  text-transform: capitalize;
+}
+
+.reserve-calendar-nav {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--border-strong);
+  border-radius: 2px;
+  background: var(--cream);
+  color: var(--ink);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.reserve-calendar-nav:hover:not(:disabled) {
+  background: var(--sand);
+  color: var(--gold-text);
+}
+
+.reserve-calendar-nav:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.reserve-calendar-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  margin-bottom: 6px;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.reserve-calendar-weekdays .is-closed-day {
+  color: #b45348;
+  opacity: 0.75;
+}
+
+.reserve-calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+.reserve-calendar-empty {
+  height: 34px;
+}
+
+.reserve-calendar-day {
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+
+.reserve-calendar-day:hover:not(:disabled) {
+  background: var(--cream);
+  border-color: var(--gold);
+}
+
+.reserve-calendar-day.is-selected {
+  background: var(--gold);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.reserve-calendar-day:disabled {
+  color: #b8b3a8;
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.reserve-calendar-day.is-monday {
+  background: #f5f2eb;
+  text-decoration: line-through;
+}
+
+.reserve-calendar-note {
+  margin: 10px 0 0;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--muted);
+  text-align: center;
+}
+
 .reserve-time-combobox {
   position: relative;
   display: flex;
