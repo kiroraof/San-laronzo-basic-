@@ -2066,6 +2066,75 @@ button {
   margin: 0;
 }
 
+.about-rating-card {
+  margin-top: clamp(36px, 5vw, 52px);
+  padding: clamp(24px, 3.5vw, 34px);
+  background: #ffffff;
+  border: 1px solid var(--border-strong);
+  border-radius: 2px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.about-rating-score-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 8px 0 6px;
+}
+
+.about-rating-score {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(36px, 4vw, 46px);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--ink);
+}
+
+.about-rating-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.about-star {
+  width: 22px;
+  height: 22px;
+  display: block;
+}
+
+.about-rating-reviews {
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.about-rating-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.about-rating-place {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14px;
+  color: var(--ink);
+}
+
+@media (max-width: 720px) {
+  .about-rating-meta {
+    align-items: flex-start;
+  }
+}
+
 /* =========================================
    CONTACT PAGE
    ========================================= */

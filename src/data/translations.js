@@ -47,10 +47,10 @@ export const translations = {
       heroLead:
         'Een warme Italiaanse tafel waar dagverse ingrediënten, klassieke recepten en goed gezelschap samenkomen.',
       heroMenuBtn: 'Bekijk de menukaart',
-      storyEyebrow: 'ONS GEVOEL VOOR KOKEN',
-      storyTitle: 'Een ode aan Italiaanse eenvoud, bereid met aandacht.',
+      storyEyebrow: 'ONZE PASSIE VOOR KOKEN',
+      storyTitle: 'Een ode aan de Italiaanse keuken, met liefde en aandacht bereid.',
       storyText:
-        'Bij San Lorenzo draait het om echte gastvrijheid: eerlijke ingrediënten, lang tafelen en smaken die uit zichzelf spreken. Van verse pasta’s en steenovenpizza’s tot vis en vlees uit de oven.',
+        "Bij San Lorenzo draait alles om de liefde voor de Italiaanse keuken. We geloven in pure ingrediënten, traditionele recepten en gerechten die met zorg en passie worden bereid. Van verse pasta en knapperige pizza's uit de steenoven tot smaakvolle vis- en vleesgerechten uit de oven. Elk gerecht vertelt een verhaal van Italiaanse traditie, kwaliteit en liefde voor goed eten.",
       storyLink: 'Lees ons verhaal',
       galleryEyebrow: 'HET RESTAURANT',
       galleryTitle: 'Sfeer bij San Lorenzo',
@@ -171,6 +171,12 @@ export const translations = {
       ],
       ctaTitle: 'Kom proeven aan onze tafel',
       ctaMenu: 'Bekijk de menukaart',
+      rating: {
+        eyebrow: 'GOOGLE BEOORDELINGEN',
+        score: '4.6',
+        reviewsLabel: 'Gebaseerd op 274 Google-beoordelingen',
+        cta: 'Bekijk op Google Maps',
+      },
     },
     contact: {
       docTitle: 'Contact | San Lorenzo Ristorante',
@@ -230,9 +236,9 @@ export const translations = {
         'A welcoming Italian table where daily fresh ingredients, classic recipes, and great company come together.',
       heroMenuBtn: 'Explore the menu',
       storyEyebrow: 'OUR PASSION FOR COOKING',
-      storyTitle: 'An ode to Italian simplicity, prepared with care.',
+      storyTitle: 'An ode to Italian cuisine, prepared with love and care.',
       storyText:
-        'At San Lorenzo, it is all about true hospitality: honest ingredients, unhurried dining, and flavours that speak for themselves. From fresh pasta and stone-baked pizzas to oven-roasted fish and meats.',
+        'At San Lorenzo, everything revolves around a love for Italian cuisine. We believe in pure ingredients, traditional recipes, and dishes prepared with care and passion. From fresh pasta and crispy stone-oven pizzas to flavorful oven-baked fish and meat dishes. Every dish tells a story of Italian tradition, quality, and love for good food.',
       storyLink: 'Read our story',
       galleryEyebrow: 'THE RESTAURANT',
       galleryTitle: 'Atmosphere at San Lorenzo',
@@ -353,6 +359,12 @@ export const translations = {
       ],
       ctaTitle: 'Come dine at our table',
       ctaMenu: 'View the menu',
+      rating: {
+        eyebrow: 'GOOGLE REVIEWS',
+        score: '4.6',
+        reviewsLabel: 'Based on 274 Google reviews',
+        cta: 'View on Google Maps',
+      },
     },
     contact: {
       docTitle: 'Contact | San Lorenzo Ristorante',
@@ -411,10 +423,10 @@ export const translations = {
       heroLead:
         'Une table italienne chaleureuse où ingrédients frais du jour, recettes classiques et convivialité se rencontrent.',
       heroMenuBtn: 'Découvrir la carte',
-      storyEyebrow: 'NOTRE ART CULINAIRE',
-      storyTitle: 'Une ode à la simplicité italienne, préparée avec soin.',
+      storyEyebrow: 'NOTRE PASSION POUR LA CUISINE',
+      storyTitle: 'Une ode à la cuisine italienne, préparée avec amour et attention.',
       storyText:
-        'Chez San Lorenzo, tout repose sur une véritable hospitalité : des ingrédients sincères, le plaisir de prendre son temps et des saveurs authentiques. Des pâtes fraîches et pizzas sur pierre aux poissons et viandes au four.',
+        'Chez San Lorenzo, tout tourne autour de l’amour pour la cuisine italienne. Nous croyons aux ingrédients purs, aux recettes traditionnelles et aux plats préparés avec soin et passion. Des pâtes fraîches et pizzas croustillantes au four en pierre aux savoureux plats de poisson et de viande au four. Chaque plat raconte une histoire de tradition italienne, de qualité et d’amour pour la bonne cuisine.',
       storyLink: 'Lire notre histoire',
       galleryEyebrow: 'LE RESTAURANT',
       galleryTitle: "L'atmosphère San Lorenzo",
@@ -535,6 +547,12 @@ export const translations = {
       ],
       ctaTitle: 'Venez goûter à notre table',
       ctaMenu: 'Voir la carte',
+      rating: {
+        eyebrow: 'AVIS GOOGLE',
+        score: '4.6',
+        reviewsLabel: 'Basé sur 274 avis Google',
+        cta: 'Voir sur Google Maps',
+      },
     },
     contact: {
       docTitle: 'Contact | San Lorenzo Ristorante',
@@ -593,10 +611,10 @@ export const translations = {
       heroLead:
         'Ein einladender italienischer Tisch, an dem tagesfrische Zutaten, klassische Rezepte und gute Gesellschaft zusammenkommen.',
       heroMenuBtn: 'Speisekarte entdecken',
-      storyEyebrow: 'UNSERE KOCHLEIDENSCHAFT',
-      storyTitle: 'Eine Ode an die italienische Einfachheit, mit Liebe zubereitet.',
+      storyEyebrow: 'UNSERE LEIDENSCHAFT FÜRS KOCHEN',
+      storyTitle: 'Eine Ode an die italienische Küche, mit Liebe und Sorgfalt zubereitet.',
       storyText:
-        'Bei San Lorenzo dreht sich alles um echte Gastfreundschaft: ehrliche Zutaten, entspanntes Genießen und Aromen, die für sich sprechen. Von frischer Pasta und Steinofenpizza bis zu Fisch und Fleisch aus dem Ofen.',
+        'Bei San Lorenzo dreht sich alles um die Liebe zur italienischen Küche. Wir glauben an reine Zutaten, traditionelle Rezepte und Gerichte, die mit Sorgfalt und Leidenschaft zubereitet werden. Von frischer Pasta und knuspriger Steinofenpizza bis hin zu schmackhaften Fisch- und Fleischgerichten aus dem Ofen. Jedes Gericht erzählt eine Geschichte von italienischer Tradition, Qualität und Liebe zu gutem Essen.',
       storyLink: 'Unsere Geschichte lesen',
       galleryEyebrow: 'DAS RESTAURANT',
       galleryTitle: 'Atmosphäre bei San Lorenzo',
@@ -717,6 +735,12 @@ export const translations = {
       ],
       ctaTitle: 'Genießen Sie an unserem Tisch',
       ctaMenu: 'Speisekarte ansehen',
+      rating: {
+        eyebrow: 'GOOGLE BEWERTUNGEN',
+        score: '4.6',
+        reviewsLabel: 'Basierend auf 274 Google-Bewertungen',
+        cta: 'Auf Google Maps ansehen',
+      },
     },
     contact: {
       docTitle: 'Kontakt | San Lorenzo Ristorante',
@@ -775,10 +799,10 @@ export const translations = {
       heroLead:
         'Una tavola italiana accogliente dove ingredienti freschi di giornata, ricette classiche e buona compagnia si incontrano.',
       heroMenuBtn: 'Scopri il menu',
-      storyEyebrow: 'LA NOSTRA PASSIONE IN CUCINA',
-      storyTitle: 'Un inno alla semplicità italiana, preparata con cura.',
+      storyEyebrow: 'LA NOSTRA PASSIONE PER LA CUCINA',
+      storyTitle: 'Un inno alla cucina italiana, preparata con amore e attenzione.',
       storyText:
-        'Da San Lorenzo tutto ruota intorno alla vera ospitalità: ingredienti genuini, il piacere di stare a tavola senza fretta e sapori autentici. Dalla pasta fresca e pizza cotta su pietra a carne e pesce al forno.',
+        'Da San Lorenzo tutto ruota attorno all’amore per la cucina italiana. Crediamo negli ingredienti genuini, nelle ricette tradizionali e nei piatti preparati con cura e passione. Dalla pasta fresca e pizze croccanti nel forno a pietra ai saporiti piatti di pesce e carne al forno. Ogni piatto racconta una storia di tradizione italiana, qualità e amore per il buon cibo.',
       storyLink: 'Leggi la nostra storia',
       galleryEyebrow: 'IL RISTORANTE',
       galleryTitle: 'Atmosfera da San Lorenzo',
@@ -899,6 +923,12 @@ export const translations = {
       ],
       ctaTitle: 'Vieni a gustare alla nostra tavola',
       ctaMenu: 'Vedi il menu',
+      rating: {
+        eyebrow: 'RECENSIONI GOOGLE',
+        score: '4.6',
+        reviewsLabel: 'Basato su 274 recensioni Google',
+        cta: 'Vedi su Google Maps',
+      },
     },
     contact: {
       docTitle: 'Contatti | San Lorenzo Ristorante',
@@ -958,9 +988,9 @@ export const translations = {
         'Una mesa italiana acogedora donde se unen ingredientes frescos del día, recetas clásicas y buena compañía.',
       heroMenuBtn: 'Explorar la carta',
       storyEyebrow: 'NUESTRA PASIÓN POR COCINAR',
-      storyTitle: 'Una oda a la sencillez italiana, preparada con cariño.',
+      storyTitle: 'Una oda a la cocina italiana, preparada con amor y dedicación.',
       storyText:
-        'En San Lorenzo todo gira en torno a la verdadera hospitalidad: ingredientes honestos, sobremesas sin prisa y sabores que hablan por sí solos. Desde pasta fresca y pizzas al horno de piedra hasta carnes y pescados.',
+        'En San Lorenzo todo gira en torno al amor por la cocina italiana. Creemos en los ingredientes puros, las recetas tradicionales y los platos preparados con cuidado y pasión. Desde pasta fresca y crujientes pizzas al horno de piedra hasta sabrosos platos de pescado y carne al horno. Cada plato cuenta una historia de tradición italiana, calidad y amor por la buena comida.',
       storyLink: 'Lee nuestra historia',
       galleryEyebrow: 'EL RESTAURANTE',
       galleryTitle: 'Ambiente en San Lorenzo',
@@ -1081,6 +1111,12 @@ export const translations = {
       ],
       ctaTitle: 'Ven a disfrutar a nuestra mesa',
       ctaMenu: 'Ver la carta',
+      rating: {
+        eyebrow: 'RESEÑAS DE GOOGLE',
+        score: '4.6',
+        reviewsLabel: 'Basado en 274 reseñas de Google',
+        cta: 'Ver en Google Maps',
+      },
     },
     contact: {
       docTitle: 'Contacto | San Lorenzo Ristorante',
@@ -1140,9 +1176,9 @@ export const translations = {
         'Ciepły włoski stół, przy którym codziennie świeże składniki, klasyczne receptury i dobre towarzystwo tworzą wyjątkową atmosferę.',
       heroMenuBtn: 'Odkryj menu',
       storyEyebrow: 'NASZA PASJA DO GOTOWANIA',
-      storyTitle: 'Hołd dla włoskiej prostoty, przygotowanej z sercem.',
+      storyTitle: 'Oda do kuchni włoskiej, przygotowanej z miłością i uwagą.',
       storyText:
-        'W San Lorenzo najważniejsza jest prawdziwa gościnność: uczciwe składniki, niespieszne biesiadowanie i smaki, które bronią się same. Od świeżych makaronów i pizzy z pieca kamiennego po dania mięsne i rybne.',
+        'W San Lorenzo wszystko kręci się wokół miłości do kuchni włoskiej. Wierzymy w czyste składniki, tradycyjne receptury i dania przygotowywane z troską i pasją. Od świeżych makaronów i chrupiących pizz z pieca kamiennego po aromatyczne dania rybne i mięsne z pieca. Każde danie opowiada historię włoskiej tradycji, jakości i miłości do dobrego jedzenia.',
       storyLink: 'Poznaj naszą historię',
       galleryEyebrow: 'RESTAURACJA',
       galleryTitle: 'Atmosfera w San Lorenzo',
@@ -1263,6 +1299,12 @@ export const translations = {
       ],
       ctaTitle: 'Usiądź przy naszym stole',
       ctaMenu: 'Zobacz menu',
+      rating: {
+        eyebrow: 'OPINIE GOOGLE',
+        score: '4.6',
+        reviewsLabel: 'Na podstawie 274 opinii w Google',
+        cta: 'Zobacz w Google Maps',
+      },
     },
     contact: {
       docTitle: 'Kontakt | San Lorenzo Ristorante',

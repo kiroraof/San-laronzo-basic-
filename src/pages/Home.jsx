@@ -122,8 +122,26 @@ export default function Home() {
 
   const christmasActive = isChristmasSeason()
 
-  const showcaseBlocks = useMemo(() => {
-    const blocks = [
+  const christmasBlock = useMemo(() => {
+    if (!christmasActive) return null
+    return {
+      id: 'christmas',
+      ...t.home.showcaseBlocks.christmas,
+      images: christmasPhotoSources.map((src) => ({
+        src,
+        alt: t.home.showcaseBlocks.christmas.alt,
+      })),
+      actionType: 'internal',
+      to: '/kerstmenu',
+      buttonClass: 'btn-dark',
+      secondaryTo: '/reserveren',
+      secondaryLabel: t.home.showcaseBlocks.christmas.reserveCta,
+      isChristmas: true,
+    }
+  }, [christmasActive, t.home.showcaseBlocks])
+
+  const showcaseBlocks = useMemo(
+    () => [
       {
         id: 'food',
         ...t.home.showcaseBlocks.food,
@@ -157,27 +175,65 @@ export default function Home() {
         to: '/contact',
         buttonClass: 'btn-gold',
       },
-    ]
+    ],
+    [t.home.showcaseBlocks],
+  )
 
-    if (christmasActive) {
-      blocks.push({
-        id: 'christmas',
-        ...t.home.showcaseBlocks.christmas,
-        images: christmasPhotoSources.map((src) => ({
-          src,
-          alt: t.home.showcaseBlocks.christmas.alt,
-        })),
-        actionType: 'internal',
-        to: '/kerstmenu',
-        buttonClass: 'btn-dark',
-        secondaryTo: '/reserveren',
-        secondaryLabel: t.home.showcaseBlocks.christmas.reserveCta,
-        isChristmas: true,
-      })
-    }
+  const renderShowcaseBlock = (block, index = 0) => (
+    <motion.article
+      key={block.id}
+      className={`showcase-block ${block.isChristmas ? 'showcase-block-christmas' : ''} ${block.id === 'desserts' ? 'showcase-block-desserts' : ''}`}
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: 0.45, delay: index * 0.06 }}
+    >
+      <div className="showcase-block-media">
+        <ImageSlideshow
+          images={block.images}
+          intervalMs={SLIDE_INTERVAL_MS}
+          showControls
+          expandLabel={`${t.home.zoomLabel}: ${block.title}`}
+          onExpand={(_currentImg, currentIdx) =>
+            setLightbox({
+              images: block.images,
+              index: currentIdx,
+              eyebrow: block.eyebrow,
+              title: block.title,
+              caption: block.text,
+            })
+          }
+        />
+      </div>
 
-    return blocks
-  }, [christmasActive, t.home.showcaseBlocks])
+      <div className="showcase-block-body">
+        <span className="dish-card-eyebrow">{block.eyebrow}</span>
+        <h3>{block.title}</h3>
+        <p>{block.text}</p>
+        <div className="showcase-block-actions">
+          {block.actionType === 'internal' ? (
+            <Link className={block.buttonClass} to={block.to}>
+              {block.cta} <ArrowUpRight size={15} strokeWidth={1.75} />
+            </Link>
+          ) : (
+            <a
+              className={block.buttonClass}
+              href={block.href}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {block.cta} <ArrowUpRight size={15} strokeWidth={1.75} />
+            </a>
+          )}
+          {block.secondaryTo && (
+            <Link className="btn-gold" to={block.secondaryTo}>
+              {block.secondaryLabel} <ArrowUpRight size={15} strokeWidth={1.75} />
+            </Link>
+          )}
+        </div>
+      </div>
+    </motion.article>
+  )
 
   return (
     <main className="home-page">
@@ -227,6 +283,16 @@ export default function Home() {
         </div>
       </header>
 
+      {christmasBlock && (
+        <section className="gallery-section" aria-label={christmasBlock.title}>
+          <div className="container">
+            <div className="showcase-blocks">
+              {renderShowcaseBlock(christmasBlock, 0)}
+            </div>
+          </div>
+        </section>
+      )}
+
       <section className="story-band">
         <div className="container story-band-grid">
           <div>
@@ -255,61 +321,7 @@ export default function Home() {
           </div>
 
           <div className="showcase-blocks">
-            {showcaseBlocks.map((block, index) => (
-              <motion.article
-                key={block.id}
-                className={`showcase-block ${block.isChristmas ? 'showcase-block-christmas' : ''} ${block.id === 'desserts' ? 'showcase-block-desserts' : ''}`}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
-                transition={{ duration: 0.45, delay: index * 0.06 }}
-              >
-                <div className="showcase-block-media">
-                  <ImageSlideshow
-                    images={block.images}
-                    intervalMs={SLIDE_INTERVAL_MS}
-                    showControls
-                    expandLabel={`${t.home.zoomLabel}: ${block.title}`}
-                    onExpand={(_currentImg, currentIdx) =>
-                      setLightbox({
-                        images: block.images,
-                        index: currentIdx,
-                        eyebrow: block.eyebrow,
-                        title: block.title,
-                        caption: block.text,
-                      })
-                    }
-                  />
-                </div>
-
-                <div className="showcase-block-body">
-                  <span className="dish-card-eyebrow">{block.eyebrow}</span>
-                  <h3>{block.title}</h3>
-                  <p>{block.text}</p>
-                  <div className="showcase-block-actions">
-                    {block.actionType === 'internal' ? (
-                      <Link className={block.buttonClass} to={block.to}>
-                        {block.cta} <ArrowUpRight size={15} strokeWidth={1.75} />
-                      </Link>
-                    ) : (
-                      <a
-                        className={block.buttonClass}
-                        href={block.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        {block.cta} <ArrowUpRight size={15} strokeWidth={1.75} />
-                      </a>
-                    )}
-                    {block.secondaryTo && (
-                      <Link className="btn-gold" to={block.secondaryTo}>
-                        {block.secondaryLabel} <ArrowUpRight size={15} strokeWidth={1.75} />
-                      </Link>
-                    )}
-                  </div>
-                </div>
-              </motion.article>
-            ))}
+            {showcaseBlocks.map((block, index) => renderShowcaseBlock(block, index))}
           </div>
         </div>
       </section>
