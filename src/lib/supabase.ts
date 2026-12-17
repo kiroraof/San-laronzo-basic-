@@ -114,3 +114,48 @@ export async function cancelReservation(id: string, phone: string): Promise<void
     throw new Error(error.message || 'Failed to cancel reservation.')
   }
 }
+
+export async function subscribeNewsletter(payload: {
+  email: string
+  customerName?: string | null
+  phone?: string | null
+}): Promise<void> {
+  if (!supabase) return
+
+  const email = payload.email.trim().toLowerCase()
+  if (!email) return
+
+  const { error } = await supabase.rpc('subscribe_newsletter', {
+    p_email: email,
+    p_customer_name: payload.customerName?.trim() || null,
+    p_phone: payload.phone?.trim() || null,
+  })
+
+  if (error) {
+    throw new Error(error.message || 'Failed to subscribe to newsletter.')
+  }
+}
+
+export interface RestaurantSettings {
+  is_accepting_reservations: boolean
+  closed_from: string | null
+  closed_until: string | null
+  closed_time_slots: Record<string, string[]> | null
+  max_guests_per_booking: number | null
+  max_guests_per_day: number | null
+}
+
+export async function getRestaurantSettings(): Promise<RestaurantSettings | null> {
+  if (!supabase) return null
+
+  const { data, error } = await supabase
+    .from('restaurant_settings')
+    .select(
+      'is_accepting_reservations, closed_from, closed_until, closed_time_slots, max_guests_per_booking, max_guests_per_day',
+    )
+    .limit(1)
+    .single()
+
+  if (error || !data) return null
+  return data as RestaurantSettings
+}

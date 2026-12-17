@@ -2691,11 +2691,18 @@ button {
   transition: background 0.14s ease, color 0.14s ease;
 }
 
-.reserve-time-option:hover,
+.reserve-time-option:hover:not(:disabled),
 .reserve-time-option.is-selected {
   background: var(--cream);
   color: var(--gold-text);
   font-weight: 600;
+}
+
+.reserve-time-option:disabled {
+  color: #b8b3a8;
+  text-decoration: line-through;
+  opacity: 0.55;
+  cursor: not-allowed;
 }
 
 .reserve-field input:focus,
@@ -2709,6 +2716,26 @@ button {
 .reserve-field textarea {
   resize: vertical;
   min-height: 96px;
+}
+
+.reserve-checkbox-field {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: pointer;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--ink);
+  user-select: none;
+}
+
+.reserve-checkbox-field input[type='checkbox'] {
+  width: 17px;
+  height: 17px;
+  min-width: 17px;
+  margin: 2px 0 0;
+  accent-color: var(--gold-dark);
+  cursor: pointer;
 }
 
 .reserve-form-footer {

@@ -46,6 +46,7 @@ export const reservationTranslations = {
       notes: 'Opmerkingen / allergieën / wensen',
       notesTablePlaceholder: 'Bijv. allergieën, kinderstoel of voorkeur voor het kerstmenu...',
       notesCateringPlaceholder: 'Bijv. dieetwensen, opbouwtijd of extra verzoeken...',
+      newsletter: 'Houd mij op de hoogte van leuke acties en evenementen via de nieuwsbrief.',
     },
     largeGroup: {
       title: 'Groepen vanaf 9 personen',
@@ -160,6 +161,7 @@ export const reservationTranslations = {
       notes: 'Special requests / allergies (optional)',
       notesTablePlaceholder: 'e.g. allergies, high chair, or Christmas menu preference...',
       notesCateringPlaceholder: 'e.g. dietary needs, setup time, or additional notes...',
+      newsletter: 'Keep me informed about special offers and events via the newsletter.',
     },
     largeGroup: {
       title: 'Groups of more than 8 guests',
@@ -274,6 +276,7 @@ export const reservationTranslations = {
       notes: 'Richieste speciali / allergie (opzionale)',
       notesTablePlaceholder: 'Es. allergie, seggiolone o preferenza menu di Natale...',
       notesCateringPlaceholder: 'Es. esigenze alimentari, orario di allestimento...',
+      newsletter: 'Tienimi aggiornato su offerte speciali ed eventi tramite la newsletter.',
     },
     largeGroup: {
       title: 'Gruppi superiori a 8 persone',
@@ -388,6 +391,7 @@ export const reservationTranslations = {
       notes: 'Peticiones especiales / alergias (opcional)',
       notesTablePlaceholder: 'Ej. alergias, trona o preferencia por menú de Navidad...',
       notesCateringPlaceholder: 'Ej. dietas especiales, horario de montaje...',
+      newsletter: 'Manténgame informado sobre promociones y eventos a través del boletín.',
     },
     largeGroup: {
       title: 'Grupos de más de 8 personas',
@@ -502,6 +506,7 @@ export const reservationTranslations = {
       notes: 'Uwagi specjalne / alergie (opcjonalnie)',
       notesTablePlaceholder: 'Np. alergie, krzesełko dla dziecka lub menu świąteczne...',
       notesCateringPlaceholder: 'Np. wymagania dietetyczne, godzina dostawy...',
+      newsletter: 'Informuj mnie o promocjach i wydarzeniach w newsletterze.',
     },
     largeGroup: {
       title: 'Grupy powyżej 8 osób',
@@ -616,6 +621,7 @@ export const reservationTranslations = {
       notes: 'Demandes particulières / allergies (optionnel)',
       notesTablePlaceholder: 'Ex. allergies, chaise haute ou menu de Noël...',
       notesCateringPlaceholder: 'Ex. régimes alimentaires, horaire de mise en place...',
+      newsletter: 'Tenez-moi informé des offres spéciales et événements via la newsletter.',
     },
     largeGroup: {
       title: 'Groupes de plus de 8 personnes',
@@ -730,6 +736,7 @@ export const reservationTranslations = {
       notes: 'Besondere Wünsche / Allergien (optional)',
       notesTablePlaceholder: 'z. B. Allergien, Kinderstuhl oder Weihnachtsmenü...',
       notesCateringPlaceholder: 'z. B. Ernährungsbesonderheiten, Aufbauzeit...',
+      newsletter: 'Halten Sie mich über tolle Aktionen und Events per Newsletter auf dem Laufenden.',
     },
     largeGroup: {
       title: 'Gruppen ab 9 Personen',

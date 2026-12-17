@@ -27,6 +27,8 @@ import {
   cancelReservation,
   createReservation,
   getReservationById,
+  getRestaurantSettings,
+  subscribeNewsletter,
   updateReservation,
 } from '../lib/supabase'
 
@@ -100,6 +102,41 @@ function isMondayIso(iso) {
   return parsed ? parsed.getDay() === 1 : false
 }
 
+function isDateDisabledBySettings(dateStr, settings) {
+  if (settings && settings.is_accepting_reservations === false) return true
+  if (isMondayIso(dateStr)) return true
+
+  if (
+    settings?.closed_from &&
+    settings?.closed_until &&
+    dateStr >= settings.closed_from &&
+    dateStr <= settings.closed_until
+  ) {
+    return true
+  }
+
+  return false
+}
+
+function isSlotDisabledBySettings(dateStr, slot, settings) {
+  const slots = settings?.closed_time_slots ?? {}
+  const defaultClosed = Array.isArray(slots.default) ? slots.default : []
+  const dateClosed = Array.isArray(slots[dateStr]) ? slots[dateStr] : []
+  return defaultClosed.includes(slot) || dateClosed.includes(slot)
+}
+
+function getNextOpenDate(startIso, settings) {
+  const start = parseIsoDate(startIso) || new Date()
+  for (let i = 0; i < 90; i += 1) {
+    const candidate = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i)
+    const iso = formatIsoDate(candidate)
+    if (!isDateDisabledBySettings(iso, settings)) {
+      return iso
+    }
+  }
+  return startIso
+}
+
 function formatDisplayDate(iso) {
   const match = String(iso || '').match(/^(\d{4})-(\d{2})-(\d{2})$/)
   if (!match) return iso || ''
@@ -144,6 +181,7 @@ export default function Reserve() {
   const [errorMessage, setErrorMessage] = useState('')
   const [timeDropdownOpen, setTimeDropdownOpen] = useState(false)
   const [datePickerOpen, setDatePickerOpen] = useState(false)
+  const [restaurantSettings, setRestaurantSettings] = useState(null)
   const [calendarMonth, setCalendarMonth] = useState(() => {
     const d = parseIsoDate(getDefaultDate()) || new Date()
     return new Date(d.getFullYear(), d.getMonth(), 1)
@@ -180,7 +218,38 @@ export default function Reserve() {
     time: '18:30',
     guests: '2',
     notes: '',
+    newsletter: false,
   }))
+
+  useEffect(() => {
+    let active = true
+    getRestaurantSettings().then((settings) => {
+      if (!active || !settings) return
+      setRestaurantSettings(settings)
+      if (!reservationIdParam) {
+        setForm((prev) => {
+          const nextDate = isDateDisabledBySettings(prev.date, settings)
+            ? getNextOpenDate(prev.date, settings)
+            : prev.date
+          const nextTime = isSlotDisabledBySettings(nextDate, prev.time, settings)
+            ? TIME_SLOTS.find((s) => !isSlotDisabledBySettings(nextDate, s, settings)) || prev.time
+            : prev.time
+          if (nextDate === prev.date && nextTime === prev.time) return prev
+          return { ...prev, date: nextDate, time: nextTime }
+        })
+      }
+    })
+    return () => {
+      active = false
+    }
+  }, [reservationIdParam])
+
+  useEffect(() => {
+    if (!datePickerOpen && !timeDropdownOpen) return
+    getRestaurantSettings().then((settings) => {
+      if (settings) setRestaurantSettings(settings)
+    })
+  }, [datePickerOpen, timeDropdownOpen])
 
   useEffect(() => {
     document.title = copy.docTitle
@@ -214,6 +283,7 @@ export default function Reserve() {
           time: formattedTime,
           guests: String(record.guests || 2),
           notes: record.special_requests || '',
+          newsletter: false,
         }
 
         setForm(loadedData)
@@ -272,8 +342,13 @@ export default function Reserve() {
       return
     }
 
-    if (isMondayIso(form.date)) {
+    if (isDateDisabledBySettings(form.date, restaurantSettings)) {
       setErrorMessage(copy.sidebar.closedValue)
+      return
+    }
+
+    if (isSlotDisabledBySettings(form.date, normalizedTime, restaurantSettings)) {
+      setErrorMessage(copy.validation.requiredFields)
       return
     }
 
@@ -299,6 +374,16 @@ export default function Reserve() {
       const referenceId = editingId
         ? await updateReservation(editingId, payload)
         : await createReservation(payload)
+
+      if (form.newsletter) {
+        await subscribeNewsletter({
+          email,
+          customerName,
+          phone,
+        }).catch(() => {
+          // Do not block reservation confirmation if newsletter subscription fails
+        })
+      }
 
       setSubmitted({
         referenceId,
@@ -524,6 +609,7 @@ export default function Reserve() {
                           time: '18:30',
                           guests: '2',
                           notes: '',
+                          newsletter: false,
                         })
                       }}
                     >
@@ -661,9 +747,9 @@ export default function Reserve() {
                                     return <span key={`empty-${idx}`} className="reserve-calendar-empty" />
                                   }
                                   const cellIso = formatIsoDate(cellDate)
-                                  const isMonday = cellDate.getDay() === 1
+                                  const isClosedDay = isDateDisabledBySettings(cellIso, restaurantSettings)
                                   const isPast = cellIso < todayIso
-                                  const isDisabled = isMonday || isPast
+                                  const isDisabled = isClosedDay || isPast
                                   const isSelected = cellIso === form.date
 
                                   return (
@@ -671,10 +757,26 @@ export default function Reserve() {
                                       key={cellIso}
                                       type="button"
                                       disabled={isDisabled}
-                                      className={`reserve-calendar-day${isSelected ? ' is-selected' : ''}${isMonday ? ' is-monday' : ''}`}
-                                      title={isMonday ? copy.sidebar.closedValue : undefined}
+                                      className={`reserve-calendar-day${isSelected ? ' is-selected' : ''}${isClosedDay ? ' is-monday' : ''}`}
+                                      title={isClosedDay ? copy.sidebar.closedValue : undefined}
                                       onClick={() => {
-                                        setForm((prev) => ({ ...prev, date: cellIso }))
+                                        setForm((prev) => {
+                                          const nextTime = isSlotDisabledBySettings(
+                                            cellIso,
+                                            prev.time,
+                                            restaurantSettings,
+                                          )
+                                            ? TIME_SLOTS.find(
+                                                (s) =>
+                                                  !isSlotDisabledBySettings(
+                                                    cellIso,
+                                                    s,
+                                                    restaurantSettings,
+                                                  ),
+                                              ) || prev.time
+                                            : prev.time
+                                          return { ...prev, date: cellIso, time: nextTime }
+                                        })
                                         setDatePickerOpen(false)
                                       }}
                                     >
@@ -724,23 +826,32 @@ export default function Reserve() {
                         </button>
                         {timeDropdownOpen && (
                           <ul className="reserve-time-dropdown" role="listbox">
-                            {TIME_SLOTS.map((slot) => (
-                              <li key={slot}>
-                                <button
-                                  type="button"
-                                  role="option"
-                                  aria-selected={form.time === slot}
-                                  className={`reserve-time-option${form.time === slot ? ' is-selected' : ''}`}
-                                  onMouseDown={(e) => e.preventDefault()}
-                                  onClick={() => {
-                                    setForm((prev) => ({ ...prev, time: slot }))
-                                    setTimeDropdownOpen(false)
-                                  }}
-                                >
-                                  {slot}
-                                </button>
-                              </li>
-                            ))}
+                            {TIME_SLOTS.map((slot) => {
+                              const slotDisabled = isSlotDisabledBySettings(
+                                form.date,
+                                slot,
+                                restaurantSettings,
+                              )
+                              return (
+                                <li key={slot}>
+                                  <button
+                                    type="button"
+                                    role="option"
+                                    disabled={slotDisabled}
+                                    aria-selected={form.time === slot}
+                                    className={`reserve-time-option${form.time === slot ? ' is-selected' : ''}${slotDisabled ? ' is-disabled' : ''}`}
+                                    onMouseDown={(e) => e.preventDefault()}
+                                    onClick={() => {
+                                      if (slotDisabled) return
+                                      setForm((prev) => ({ ...prev, time: slot }))
+                                      setTimeDropdownOpen(false)
+                                    }}
+                                  >
+                                    {slot}
+                                  </button>
+                                </li>
+                              )
+                            })}
                           </ul>
                         )}
                       </div>
@@ -813,6 +924,19 @@ export default function Reserve() {
                         onChange={updateField('notes')}
                         placeholder={copy.fields.notesTablePlaceholder}
                       />
+                    </label>
+
+                    <label className="reserve-checkbox-field reserve-field-full">
+                      <input
+                        type="checkbox"
+                        checked={form.newsletter}
+                        onChange={(e) => {
+                          if (errorMessage) setErrorMessage('')
+                          const checked = e.target.checked
+                          setForm((prev) => ({ ...prev, newsletter: checked }))
+                        }}
+                      />
+                      <span>{copy.fields.newsletter}</span>
                     </label>
                   </div>
 
