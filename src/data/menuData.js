@@ -1258,6 +1258,7 @@ const rawMenuItems = [
       de: 'Lustiger Becher gefüllt mit Vanilleeis.',
     },
     price: '€ 6,00',
+    image: '/image/desert/kids-cups.png',
   },
   {
     id: 'lege-beker',

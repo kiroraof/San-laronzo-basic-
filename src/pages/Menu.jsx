@@ -160,12 +160,12 @@ export default function Menu() {
                   </div>
 
                   <ul className="written-menu-list">
-                    {items.map((item, itemIdx) => (
+                    {items.map((item) => (
                       <li
                         key={item.id}
                         className={`written-menu-item ${item.specialty ? 'is-specialty' : ''} ${
                           item.image ? 'has-image' : ''
-                        } ${item.image && itemIdx % 2 === 1 ? 'is-image-left' : ''}`}
+                        }`}
                       >
                         <div className="written-item-content">
                           <div className="written-item-top">
