@@ -104,7 +104,7 @@ export const translations = {
         events: {
           eyebrow: 'ITALIAANSE CATERING',
           title: 'Catering op maat voor elk evenement',
-          text: 'Van familiediners, verjaardagen en tuinfeesten tot zakelijke bijeenkomsten en grote groepen: San Lorenzo verzorgt complete Italiaanse catering op locatie met warme pasta- en ovenbuffetten, antipasti en huisgemaakte desserts.',
+          text: 'Van familiediners, verjaardagen en tuinfeesten tot zakelijke bijeenkomsten en grootschalige evenementen: San Lorenzo verzorgt complete Italiaanse catering op locatie, met warme pasta- en ovenbuffetten, antipasti en huisgemaakte desserts.\n\nMet trots verzorgen wij al jarenlang de catering voor onder andere het jaarlijkse evenement in het Kleverpark, waar wij honderden gasten laten genieten van de authentieke Italiaanse keuken.',
           cta: 'Reserveer of vraag catering aan',
           alt: 'Italiaanse catering en bijeenkomsten door San Lorenzo',
         },
@@ -292,7 +292,7 @@ export const translations = {
         events: {
           eyebrow: 'ITALIAN CATERING',
           title: 'Catering for every occasion',
-          text: 'From family gatherings, garden parties, and birthdays to corporate events and large groups: San Lorenzo delivers authentic Italian catering with generous hot buffets, fresh pasta, antipasti, and homemade desserts.',
+          text: 'From family dinners, birthdays, and garden parties to corporate meetings and large-scale events: San Lorenzo provides complete Italian catering on location, with hot pasta and oven buffets, antipasti, and homemade desserts.\n\nFor many years, we have proudly provided the catering for events including the annual celebration in Kleverpark, letting hundreds of guests enjoy authentic Italian cuisine.',
           cta: 'Book catering & events',
           alt: 'Italian catering and gatherings by San Lorenzo',
         },
@@ -480,7 +480,7 @@ export const translations = {
         events: {
           eyebrow: 'TRAITEUR ITALIEN',
           title: 'Catering italien pour chaque événement',
-          text: 'Des réunions de famille et fêtes en plein air aux événements d’entreprise et grands groupes : San Lorenzo propose un service de catering italien complet avec buffets chauds, pâtes fraîches, antipasti et desserts maison.',
+          text: 'Des dîners de famille, anniversaires et fêtes de jardin aux réunions d’entreprise et grands événements : San Lorenzo assure un service traiteur italien complet sur place, avec buffets chauds de pâtes et plats au four, antipasti et desserts maison.\n\nDepuis des années, nous sommes fiers d’assurer le catering de l’événement annuel au Kleverpark, où nous faisons profiter des centaines d’invités de l’authentique cuisine italienne.',
           cta: 'Réserver notre catering',
           alt: 'Catering italien et réceptions par San Lorenzo',
         },
@@ -668,7 +668,7 @@ export const translations = {
         events: {
           eyebrow: 'ITALIENISCHES CATERING',
           title: 'Catering für jeden Anlass',
-          text: 'Von Familienfeiern, Gartenpartys und Geburtstagen bis zu Firmenevents und großen Gruppen: San Lorenzo bietet authentisches italienisches Catering mit warmen Buffets, frischer Pasta, Antipasti und hausgemachten Desserts.',
+          text: 'Von Familienfeiern, Geburtstagen und Gartenpartys bis zu Geschäftstreffen und Großveranstaltungen: San Lorenzo bietet komplettes italienisches Catering vor Ort, mit warmen Pasta- und Ofenbuffets, Antipasti und hausgemachten Desserts.\n\nSeit vielen Jahren übernehmen wir stolz das Catering unter anderem für die jährliche Veranstaltung im Kleverpark, bei der wir Hunderte von Gästen die authentische italienische Küche genießen lassen.',
           cta: 'Catering & Events anfragen',
           alt: 'Italienisches Catering und Veranstaltungen von San Lorenzo',
         },
@@ -856,7 +856,7 @@ export const translations = {
         events: {
           eyebrow: 'CATERING ITALIANO',
           title: 'Catering su misura per ogni occasione',
-          text: 'Da feste in famiglia, compleanni e feste in giardino a eventi aziendali e grandi gruppi: San Lorenzo offre un servizio di catering italiano completo con buffet caldi, pasta fresca, antipasti e dolci fatti in casa.',
+          text: 'Da cene in famiglia, compleanni e feste in giardino a incontri aziendali e grandi eventi: San Lorenzo cura un servizio completo di catering italiano sul posto, con buffet caldi di pasta e piatti al forno, antipasti e dolci fatti in casa.\n\nDa anni curiamo con orgoglio il catering per l’evento annuale al Kleverpark, dove facciamo gustare a centinaia di ospiti l’autentica cucina italiana.',
           cta: 'Prenota il nostro catering',
           alt: 'Catering italiano ed eventi curati da San Lorenzo',
         },
@@ -1044,7 +1044,7 @@ export const translations = {
         events: {
           eyebrow: 'CATERING ITALIANO',
           title: 'Catering a medida para cada evento',
-          text: 'Desde reuniones familiares, cumpleaños y fiestas en el jardín hasta eventos corporativos y grandes grupos: San Lorenzo ofrece catering italiano completo con bufés calientes, pasta fresca, antipasti y postres caseros.',
+          text: 'Desde cenas familiares, cumpleaños y fiestas en el jardín hasta reuniones de empresa y grandes eventos: San Lorenzo ofrece catering italiano completo a domicilio, con bufés calientes de pasta y horno, antipasti y postres caseros.\n\nDesde hace años nos enorgullece encargarnos del catering del evento anual en Kleverpark, donde hacemos disfrutar a cientos de invitados de la auténtica cocina italiana.',
           cta: 'Reservar catering',
           alt: 'Catering italiano y eventos por San Lorenzo',
         },
@@ -1232,7 +1232,7 @@ export const translations = {
         events: {
           eyebrow: 'WŁOSKI CATERING',
           title: 'Catering na każdą okazję',
-          text: 'Od spotkań rodzinnych, urodzin i przyjęć w ogrodzie po imprezy firmowe i duże grupy: San Lorenzo zapewnia kompleksowy włoski catering z gorącymi bufetami, świeżym makaronem, antipasti i domowymi deserami.',
+          text: 'Od rodzinnych kolacji, urodzin i przyjęć w ogrodzie po spotkania biznesowe i duże wydarzenia: San Lorenzo zapewnia kompleksowy włoski catering na miejscu z gorącymi bufetami makaronowymi i z pieca, antipasti oraz domowymi deserami.\n\nOd lat z dumą obsługujemy między innymi coroczne wydarzenie w Kleverpark, gdzie setki gości mogą cieszyć się autentyczną kuchnią włoską.',
           cta: 'Zamów catering',
           alt: 'Włoski catering i przyjęcia od San Lorenzo',
         },

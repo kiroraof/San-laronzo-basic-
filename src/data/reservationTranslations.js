@@ -100,6 +100,7 @@ export const reservationTranslations = {
     validation: {
       requiredFields: 'Vul alle verplichte velden in (naam, telefoon, e-mail, datum, tijd en aantal personen).',
       invalidGuests: 'Geef een geldig aantal personen op.',
+      invalidEmail: 'Vul een geldig e-mailadres in (bijv. naam@voorbeeld.nl).',
       submitError:
         'Het versturen van uw aanvraag is niet gelukt. Controleer uw gegevens of bel ons op 023 524 9255 / 06 2547 4740.',
     },
@@ -215,6 +216,7 @@ export const reservationTranslations = {
     validation: {
       requiredFields: 'Please fill in all required fields (name, phone, email, date, time, and guests).',
       invalidGuests: 'Please enter a valid number of guests.',
+      invalidEmail: 'Please enter a valid email address (e.g. name@example.com).',
       submitError:
         'We could not submit your reservation right now. Please try again or call us at 023 524 9255 / 06 2547 4740.',
     },
@@ -330,6 +332,7 @@ export const reservationTranslations = {
     validation: {
       requiredFields: 'Compila tutti i campi obbligatori (nome, telefono, email, data, ora e ospiti).',
       invalidGuests: 'Inserisci un numero valido di ospiti.',
+      invalidEmail: 'Inserisci un indirizzo e-mail valido (es. nome@esempio.it).',
       submitError:
         'Impossibile inviare la richiesta al momento. Riprova o chiamaci allo 023 524 9255 / 06 2547 4740.',
     },
@@ -445,6 +448,7 @@ export const reservationTranslations = {
     validation: {
       requiredFields: 'Por favor, completa todos los campos obligatorios (nombre, teléfono, correo, fecha, hora y personas).',
       invalidGuests: 'Introduce un número válido de personas.',
+      invalidEmail: 'Introduce una dirección de correo electrónico válida (ej. nombre@ejemplo.es).',
       submitError:
         'No se pudo enviar tu reserva en este momento. Inténtalo de nuevo o llámanos al 023 524 9255 / 06 2547 4740.',
     },
@@ -560,6 +564,7 @@ export const reservationTranslations = {
     validation: {
       requiredFields: 'Wypełnij wszystkie wymagane pola (imię, telefon, e-mail, data, godzina, liczba osób).',
       invalidGuests: 'Podaj prawidłową liczbę osób.',
+      invalidEmail: 'Podaj prawidłowy adres e-mail (np. nazwa@przyklad.pl).',
       submitError:
         'Nie udało się wysłać rezerwacji. Spróbuj ponownie lub zadzwoń pod numer 023 524 9255 / 06 2547 4740.',
     },
@@ -675,6 +680,7 @@ export const reservationTranslations = {
     validation: {
       requiredFields: 'Veuillez remplir tous les champs obligatoires (nom, téléphone, e-mail, date, heure et personnes).',
       invalidGuests: 'Veuillez saisir un nombre valide de personnes.',
+      invalidEmail: 'Veuillez saisir une adresse e-mail valide (ex. nom@exemple.fr).',
       submitError:
         'Impossible d’envoyer votre demande pour le moment. Réessayez ou appelez le 023 524 9255 / 06 2547 4740.',
     },
@@ -790,6 +796,7 @@ export const reservationTranslations = {
     validation: {
       requiredFields: 'Bitte füllen Sie alle Pflichtfelder aus (Name, Telefon, E-Mail, Datum, Uhrzeit, Personen).',
       invalidGuests: 'Bitte geben Sie eine gültige Personenanzahl ein.',
+      invalidEmail: 'Bitte geben Sie eine gültige E-Mail-Adresse ein (z. B. name@beispiel.de).',
       submitError:
         'Ihre Anfrage konnte derzeit nicht gesendet werden. Bitte versuchen Sie es erneut oder rufen Sie uns unter 023 524 9255 / 06 2547 4740 an.',
     },

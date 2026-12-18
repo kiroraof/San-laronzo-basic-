@@ -102,6 +102,8 @@ function isMondayIso(iso) {
   return parsed ? parsed.getDay() === 1 : false
 }
 
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
+
 function isDateDisabledBySettings(dateStr, settings) {
   if (settings && settings.is_accepting_reservations === false) return true
   if (isMondayIso(dateStr)) return true
@@ -339,6 +341,11 @@ export default function Reserve() {
     const normalizedTime = normalizeTimeValue(form.time)
     if (!customerName || !phone || !email || !form.date || !normalizedTime) {
       setErrorMessage(copy.validation.requiredFields)
+      return
+    }
+
+    if (!EMAIL_REGEX.test(email)) {
+      setErrorMessage(copy.validation.invalidEmail)
       return
     }
 
@@ -660,6 +667,7 @@ export default function Reserve() {
                       <input
                         type="email"
                         required
+                        pattern="[^\s@]+@[^\s@]+\.[^\s@]{2,}"
                         value={form.email}
                         onChange={updateField('email')}
                         placeholder={copy.fields.emailPlaceholder}

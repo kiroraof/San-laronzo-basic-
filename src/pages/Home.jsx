@@ -209,7 +209,11 @@ export default function Home() {
       <div className="showcase-block-body">
         <span className="dish-card-eyebrow">{block.eyebrow}</span>
         <h3>{block.title}</h3>
-        <p>{block.text}</p>
+        {String(block.text || '')
+          .split('\n\n')
+          .map((paragraph, pIdx) => (
+            <p key={pIdx}>{paragraph}</p>
+          ))}
         <div className="showcase-block-actions">
           {block.actionType === 'internal' ? (
             <Link className={block.buttonClass} to={block.to}>
