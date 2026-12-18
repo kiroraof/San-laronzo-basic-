@@ -70,7 +70,6 @@ const eventPhotoSources = [
 const christmasPhotoSources = [
   '/image/christmas/WhatsApp Image 2026-12-10 at 8.28.07 PM4.jpeg',
   '/image/christmas/WhatsApp Image 2026-12-10 at 8.28.07 PM.jpeg',
-  '/image/christmas/71541278-2244-463f-ae03-2884adc95267.jfif',
   '/image/christmas/b04b34af-684c-4c81-8232-7cbf7c2ba383.jfif',
   '/image/christmas/50330770_2112144155498248_1374074756566876160_n.jpg',
   '/image/christmas/67965307_2443966608982666_6732012450775826432_n.jpg',
