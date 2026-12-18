@@ -1180,6 +1180,7 @@ const rawMenuItems = [
       de: 'Hausgemachtes Tiramisu aus Löffelbiskuits getränkt in Espresso und Amaretto.',
     },
     price: '€ 12,00',
+    image: '/image/desert/tiramisu.png',
   },
   {
     id: 'panna-cotta',
@@ -1192,6 +1193,7 @@ const rawMenuItems = [
       de: 'Italienischer Vanillepudding mit Blaubeeren, Schlagsahne und Mangosauce.',
     },
     price: '€ 12,00',
+    image: '/image/desert/panna-cotta.png',
   },
   {
     id: 'choco-souffle',
@@ -1204,6 +1206,7 @@ const rawMenuItems = [
       de: 'Küchlein aus dunkler Schokolade mit einer Kugel Vanilleeis und Schlagsahne.',
     },
     price: '€ 12,00',
+    image: '/image/desert/choco-souffle.png',
   },
   {
     id: 'coupe-bosvruchten',
@@ -1216,6 +1219,7 @@ const rawMenuItems = [
       de: 'Vanille- und Waldbeereis, Schlagsahne, Blaubeeren und Waldbeersauce.',
     },
     price: '€ 12,00',
+    image: '/image/desert/coupe-bosvruchten.png',
   },
   {
     id: 'coupe-caramel',
@@ -1228,6 +1232,7 @@ const rawMenuItems = [
       de: 'Vanille- und Karamelleis, Schlagsahne und Karamellsauce.',
     },
     price: '€ 11,00',
+    image: '/image/desert/coupe-caramel.png',
   },
   {
     id: 'dame-blanche',
@@ -1240,6 +1245,7 @@ const rawMenuItems = [
       de: 'Vanilleeis mit Schokoladensauce und Schlagsahne.',
     },
     price: '€ 11,00',
+    image: '/image/desert/dame-blanche.png',
   },
   {
     id: 'kids-fantasy',

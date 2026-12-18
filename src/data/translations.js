@@ -111,7 +111,7 @@ export const translations = {
         christmas: {
           eyebrow: 'KERST BIJ SAN LORENZO',
           title: 'Feestelijke Kerstmenu’s I, II & III',
-          text: 'Wij zijn beide kerstdagen geopend (25 & 26 december)! Vier de feestdagen samen aan tafel met onze drie exclusieve driegangenkerstmenu’s inclusief een feestelijk glas Prosecco als aperitief — met onder andere hertenrugfilet, zeebaarsfilet met saffraansaus en gebraden eendenborst (€ 76,– tot € 79,– p.p.).',
+          text: 'Wij zijn kerstavond en beide kerstdagen geopend (24, 25 & 26 december)! Vier de feestdagen samen aan tafel met onze drie exclusieve driegangenkerstmenu’s inclusief een feestelijk glas Prosecco als aperitief — met onder andere hertenrugfilet, zeebaarsfilet met saffraansaus en gebraden eendenborst (€ 76,– tot € 79,– p.p.).',
           cta: 'Bekijk het kerstmenu',
           reserveCta: 'Reserveer voor Kerst',
           alt: 'Kerstsfeer en feestelijk diner bij San Lorenzo',
@@ -299,7 +299,7 @@ export const translations = {
         christmas: {
           eyebrow: 'CHRISTMAS AT SAN LORENZO',
           title: 'Festive Christmas Menus I, II & III',
-          text: 'We are open on both Christmas days (25 & 26 December)! Celebrate the holidays around our table with three exclusive three-course Christmas menus including a festive glass of Prosecco — featuring roasted venison, sea bass with saffron sauce, and duck breast (€ 76 to € 79 per person).',
+          text: 'We are open on Christmas Eve and both Christmas days (24, 25 & 26 December)! Celebrate the holidays around our table with three exclusive three-course Christmas menus including a festive glass of Prosecco — featuring roasted venison, sea bass with saffron sauce, and duck breast (€ 76 to € 79 per person).',
           cta: 'View Christmas menu',
           reserveCta: 'Reserve for Christmas',
           alt: 'Festive Christmas dining atmosphere at San Lorenzo',
@@ -487,7 +487,7 @@ export const translations = {
         christmas: {
           eyebrow: 'NOËL CHEZ SAN LORENZO',
           title: 'Menus de Noël festifs I, II & III',
-          text: 'Nous sommes ouverts les deux jours de Noël (25 & 26 décembre) ! Célébrez les fêtes autour de notre table avec nos trois menus de Noël en trois services, accompagnés d’un verre de Prosecco festif — filet de cerf, bar sauce safran et magret de canard (76 € à 79 € par personne).',
+          text: 'Nous sommes ouverts le réveillon et les deux jours de Noël (24, 25 & 26 décembre) ! Célébrez les fêtes autour de notre table avec nos trois menus de Noël en trois services, accompagnés d’un verre de Prosecco festif — filet de cerf, bar sauce safran et magret de canard (76 € à 79 € par personne).',
           cta: 'Voir le menu de Noël',
           reserveCta: 'Réserver pour Noël',
           alt: 'Ambiance festive de Noël chez San Lorenzo',
@@ -675,7 +675,7 @@ export const translations = {
         christmas: {
           eyebrow: 'WEIHNACHTEN BEI SAN LORENZO',
           title: 'Festliche Weihnachtsmenüs I, II & III',
-          text: 'Wir haben an beiden Weihnachtsfeiertagen geöffnet (25. & 26. Dezember)! Feiern Sie die Festtage an unserem Tisch mit drei exklusiven Drei-Gänge-Weihnachtsmenüs inklusive einem Glas Prosecco — mit Hirschrückenfilet, Wolfsbarsch in Safransauce und Entenbrust (€ 76 bis € 79 pro Person).',
+          text: 'Wir haben an Heiligabend und an beiden Weihnachtsfeiertagen geöffnet (24., 25. & 26. Dezember)! Feiern Sie die Festtage an unserem Tisch mit drei exklusiven Drei-Gänge-Weihnachtsmenüs inklusive einem Glas Prosecco — mit Hirschrückenfilet, Wolfsbarsch in Safransauce und Entenbrust (€ 76 bis € 79 pro Person).',
           cta: 'Weihnachtsmenü ansehen',
           reserveCta: 'Für Weihnachten reservieren',
           alt: 'Festliche Weihnachtsatmosphäre bei San Lorenzo',
@@ -863,7 +863,7 @@ export const translations = {
         christmas: {
           eyebrow: 'NATALE DA SAN LORENZO',
           title: 'Menu di Natale I, II & III',
-          text: 'Siamo aperti entrambi i giorni di Natale (25 & 26 dicembre)! Festeggia le festività intorno alla nostra tavola con tre esclusivi menu di Natale di tre portate con calice di Prosecco — tra cui filetto di cervo, branzino allo zafferano e petto d’anatra (€ 76 – € 79 a persona).',
+          text: 'Siamo aperti la Vigilia e entrambi i giorni di Natale (24, 25 & 26 dicembre)! Festeggia le festività intorno alla nostra tavola con tre esclusivi menu di Natale di tre portate con calice di Prosecco — tra cui filetto di cervo, branzino allo zafferano e petto d’anatra (€ 76 – € 79 a persona).',
           cta: 'Vedi il menu di Natale',
           reserveCta: 'Prenota per Natale',
           alt: 'Atmosfera natalizia festiva da San Lorenzo',
@@ -1051,7 +1051,7 @@ export const translations = {
         christmas: {
           eyebrow: 'NAVIDAD EN SAN LORENZO',
           title: 'Menús de Navidad I, II y III',
-          text: '¡Abrimos ambos días de Navidad (25 y 26 de diciembre)! Celebra las fiestas en nuestra mesa con tres exclusivos menús navideños de tres platos con copa de Prosecco — con ciervo asado, lubina en salsa de azafrán y magret de pato (76 € a 79 € por persona).',
+          text: '¡Abrimos en Nochebuena y ambos días de Navidad (24, 25 y 26 de diciembre)! Celebra las fiestas en nuestra mesa con tres exclusivos menús navideños de tres platos con copa de Prosecco — con ciervo asado, lubina en salsa de azafrán y magret de pato (76 € a 79 € por persona).',
           cta: 'Ver menú de Navidad',
           reserveCta: 'Reservar para Navidad',
           alt: 'Ambiente festivo de Navidad en San Lorenzo',
@@ -1239,7 +1239,7 @@ export const translations = {
         christmas: {
           eyebrow: 'ŚWIĘTA W SAN LORENZO',
           title: 'Świąteczne Menu I, II i III',
-          text: 'Jesteśmy otwarci w oba dni świąt (25 i 26 grudnia)! Świętuj Boże Narodzenie przy naszym stole z trzema wyjątkowymi trzydaniowymi menu świątecznymi z kieliszkiem Prosecco — m.in. z jeleniem, okoniem morskim w sosie szafranowym i piersią z kaczki (€ 76–€ 79 za osobę).',
+          text: 'Jesteśmy otwarci w Wigilię i oba dni świąt (24, 25 i 26 grudnia)! Świętuj Boże Narodzenie przy naszym stole z trzema wyjątkowymi trzydaniowymi menu świątecznymi z kieliszkiem Prosecco — m.in. z jeleniem, okoniem morskim w sosie szafranowym i piersią z kaczki (€ 76–€ 79 za osobę).',
           cta: 'Zobacz menu świąteczne',
           reserveCta: 'Zarezerwuj na Święta',
           alt: 'Świąteczna atmosfera w San Lorenzo',

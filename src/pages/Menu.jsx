@@ -160,54 +160,67 @@ export default function Menu() {
                   </div>
 
                   <ul className="written-menu-list">
-                    {items.map((item) => (
+                    {items.map((item, itemIdx) => (
                       <li
                         key={item.id}
-                        className={`written-menu-item ${item.specialty ? 'is-specialty' : ''}`}
+                        className={`written-menu-item ${item.specialty ? 'is-specialty' : ''} ${
+                          item.image ? 'has-image' : ''
+                        } ${item.image && itemIdx % 2 === 1 ? 'is-image-left' : ''}`}
                       >
-                        <div className="written-item-top">
-                          {item.number != null && (
-                            <span className="written-item-num">{item.number}</span>
-                          )}
-                          <div className="written-item-name-wrap">
-                            <span className="written-item-name">{pickLang(item.name, lang)}</span>
-                            {item.veg && (
-                              <span
-                                className="menu-badge-veg"
-                                title={t.menu.vegetarian}
-                                aria-label={t.menu.vegetarian}
-                              >
-                                <Leaf size={12} strokeWidth={2.2} />
-                              </span>
+                        <div className="written-item-content">
+                          <div className="written-item-top">
+                            {item.number != null && (
+                              <span className="written-item-num">{item.number}</span>
                             )}
-                            {item.specialty && (
-                              <span className="menu-badge-specialty">{t.menu.specialty}</span>
+                            <div className="written-item-name-wrap">
+                              <span className="written-item-name">{pickLang(item.name, lang)}</span>
+                              {item.veg && (
+                                <span
+                                  className="menu-badge-veg"
+                                  title={t.menu.vegetarian}
+                                  aria-label={t.menu.vegetarian}
+                                >
+                                  <Leaf size={12} strokeWidth={2.2} />
+                                </span>
+                              )}
+                              {item.specialty && (
+                                <span className="menu-badge-specialty">{t.menu.specialty}</span>
+                              )}
+                            </div>
+                            {(item.price || item.secondaryPrice) && (
+                              <>
+                                <span className="written-item-dots" aria-hidden="true" />
+                                <div className="written-item-price-col">
+                                  {item.price && (
+                                    <span className="written-item-price">{item.price}</span>
+                                  )}
+                                  {item.secondaryPrice && (
+                                    <span className="written-item-secondary-price">
+                                      {pickLang(item.secondaryPrice, lang)}
+                                    </span>
+                                  )}
+                                </div>
+                              </>
                             )}
                           </div>
-                          {(item.price || item.secondaryPrice) && (
-                            <>
-                              <span className="written-item-dots" aria-hidden="true" />
-                              <div className="written-item-price-col">
-                                {item.price && (
-                                  <span className="written-item-price">{item.price}</span>
-                                )}
-                                {item.secondaryPrice && (
-                                  <span className="written-item-secondary-price">
-                                    {pickLang(item.secondaryPrice, lang)}
-                                  </span>
-                                )}
-                              </div>
-                            </>
+                          {item.description && (
+                            <p
+                              className={`written-item-desc ${
+                                item.number == null ? 'no-indent' : ''
+                              }`}
+                            >
+                              {pickLang(item.description, lang)}
+                            </p>
                           )}
                         </div>
-                        {item.description && (
-                          <p
-                            className={`written-item-desc ${
-                              item.number == null ? 'no-indent' : ''
-                            }`}
-                          >
-                            {pickLang(item.description, lang)}
-                          </p>
+                        {item.image && (
+                          <div className="written-item-thumb">
+                            <img
+                              src={item.image}
+                              alt={pickLang(item.name, lang)}
+                              loading="lazy"
+                            />
+                          </div>
                         )}
                       </li>
                     ))}

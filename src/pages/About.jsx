@@ -44,8 +44,7 @@ export default function About() {
 
             <div className="values-list">
               {t.about.values.map((val) => (
-                <div className="value-row" key={val.number}>
-                  <span className="value-num">{val.number}</span>
+                <div className="value-row" key={val.title}>
                   <div>
                     <h3>{val.title}</h3>
                     <p>{val.text}</p>
