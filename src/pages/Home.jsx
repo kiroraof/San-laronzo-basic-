@@ -56,9 +56,9 @@ const dessertPhotoSources = [
 ]
 
 const eventPhotoSources = [
-  '/image/fastival/WhatsApp Image 2026-12-18 at 6.19.18 PM.jpeg',
   '/image/fastival/WhatsApp Image 2026-12-07 at 2.50.24 PM2.jpeg',
   '/image/fastival/WhatsApp Image 2026-12-07 at 2.50.24 PM3.jpeg',
+  '/image/fastival/WhatsApp Image 2026-12-18 at 6.19.18 PM.jpeg',
   '/image/fastival/WhatsApp Image 2026-12-07 at 2.50.24 PM.jpeg',
   '/image/fastival/7e31be3e-699e-44d4-977e-ad129457cbc9.jpg',
   '/image/fastival/5301a903-3332-40d5-9390-00b8bd49c97e.jpg',
