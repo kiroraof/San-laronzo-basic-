@@ -117,6 +117,13 @@ function isDateDisabledBySettings(dateStr, settings) {
     return true
   }
 
+  if (
+    settings &&
+    TIME_SLOTS.every((slot) => isSlotDisabledBySettings(dateStr, slot, settings))
+  ) {
+    return true
+  }
+
   return false
 }
 
@@ -355,7 +362,7 @@ export default function Reserve() {
     }
 
     if (isSlotDisabledBySettings(form.date, normalizedTime, restaurantSettings)) {
-      setErrorMessage(copy.validation.requiredFields)
+      setErrorMessage(copy.validation.closedSlot)
       return
     }
 
