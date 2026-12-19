@@ -47,6 +47,7 @@ export const translations = {
       heroLead:
         'Een warme Italiaanse tafel waar dagverse ingrediënten, klassieke recepten en goed gezelschap samenkomen.',
       heroMenuBtn: 'Bekijk de menukaart',
+      holidayNotice: 'Let op: Wij zijn gesloten op 31 december en op 6 & 7 januari.',
       storyEyebrow: 'ONZE PASSIE VOOR KOKEN',
       storyTitle: 'Een ode aan de Italiaanse keuken, met liefde en aandacht bereid.',
       storyText:
@@ -235,6 +236,7 @@ export const translations = {
       heroLead:
         'A welcoming Italian table where daily fresh ingredients, classic recipes, and great company come together.',
       heroMenuBtn: 'Explore the menu',
+      holidayNotice: 'Please note: We are closed on 31 December and on 6 & 7 January.',
       storyEyebrow: 'OUR PASSION FOR COOKING',
       storyTitle: 'An ode to Italian cuisine, prepared with love and care.',
       storyText:
@@ -423,6 +425,7 @@ export const translations = {
       heroLead:
         'Une table italienne chaleureuse où ingrédients frais du jour, recettes classiques et convivialité se rencontrent.',
       heroMenuBtn: 'Découvrir la carte',
+      holidayNotice: 'À noter : Nous sommes fermés le 31 décembre ainsi que les 6 et 7 janvier.',
       storyEyebrow: 'NOTRE PASSION POUR LA CUISINE',
       storyTitle: 'Une ode à la cuisine italienne, préparée avec amour et attention.',
       storyText:
@@ -611,6 +614,7 @@ export const translations = {
       heroLead:
         'Ein einladender italienischer Tisch, an dem tagesfrische Zutaten, klassische Rezepte und gute Gesellschaft zusammenkommen.',
       heroMenuBtn: 'Speisekarte entdecken',
+      holidayNotice: 'Hinweis: Am 31. Dezember sowie am 6. & 7. Januar haben wir geschlossen.',
       storyEyebrow: 'UNSERE LEIDENSCHAFT FÜRS KOCHEN',
       storyTitle: 'Eine Ode an die italienische Küche, mit Liebe und Sorgfalt zubereitet.',
       storyText:
@@ -799,6 +803,7 @@ export const translations = {
       heroLead:
         'Una tavola italiana accogliente dove ingredienti freschi di giornata, ricette classiche e buona compagnia si incontrano.',
       heroMenuBtn: 'Scopri il menu',
+      holidayNotice: 'Nota: Siamo chiusi il 31 dicembre e il 6 e 7 gennaio.',
       storyEyebrow: 'LA NOSTRA PASSIONE PER LA CUCINA',
       storyTitle: 'Un inno alla cucina italiana, preparata con amore e attenzione.',
       storyText:
@@ -987,6 +992,7 @@ export const translations = {
       heroLead:
         'Una mesa italiana acogedora donde se unen ingredientes frescos del día, recetas clásicas y buena compañía.',
       heroMenuBtn: 'Explorar la carta',
+      holidayNotice: 'Nota: Cerramos el 31 de diciembre y los días 6 y 7 de enero.',
       storyEyebrow: 'NUESTRA PASIÓN POR COCINAR',
       storyTitle: 'Una oda a la cocina italiana, preparada con amor y dedicación.',
       storyText:
@@ -1175,6 +1181,7 @@ export const translations = {
       heroLead:
         'Ciepły włoski stół, przy którym codziennie świeże składniki, klasyczne receptury i dobre towarzystwo tworzą wyjątkową atmosferę.',
       heroMenuBtn: 'Odkryj menu',
+      holidayNotice: 'Uwaga: 31 grudnia oraz 6 i 7 stycznia restauracja jest nieczynna.',
       storyEyebrow: 'NASZA PASJA DO GOTOWANIA',
       storyTitle: 'Oda do kuchni włoskiej, przygotowanej z miłością i uwagą.',
       storyText:

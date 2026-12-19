@@ -1,13 +1,20 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowUpRight, ChevronLeft, ChevronRight, X } from 'lucide-react'
+import { ArrowUpRight, CalendarOff, ChevronLeft, ChevronRight, X } from 'lucide-react'
 import ImageSlideshow from '../components/ImageSlideshow'
 import { useLanguage } from '../context/useLanguage'
 import { restaurant } from '../data/restaurantConfig'
 import { isChristmasSeason } from '../utils/christmasSeason'
 
 const SLIDE_INTERVAL_MS = 5000
+
+function isHolidayNoticeActive() {
+  const todayAmsterdam = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Europe/Amsterdam',
+  }).format(new Date())
+  return todayAmsterdam <= '2027-01-07'
+}
 
 const heroPhotoSources = [
   {
@@ -286,6 +293,15 @@ export default function Home() {
           </motion.div>
         </div>
       </header>
+
+      {t.home.holidayNotice && isHolidayNoticeActive() && (
+        <div className="holiday-notice-bar" role="note">
+          <div className="container holiday-notice-inner">
+            <CalendarOff size={16} strokeWidth={1.9} className="holiday-notice-icon" />
+            <span>{t.home.holidayNotice}</span>
+          </div>
+        </div>
+      )}
 
       {christmasBlock && (
         <section className="gallery-section" aria-label={christmasBlock.title}>
