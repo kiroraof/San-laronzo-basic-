@@ -216,6 +216,9 @@ export default function Home() {
       <div className="showcase-block-body">
         <span className="dish-card-eyebrow">{block.eyebrow}</span>
         <h3>{block.title}</h3>
+        {block.highlight && (
+          <p className="showcase-block-highlight">{block.highlight}</p>
+        )}
         {String(block.text || '')
           .split('\n\n')
           .map((paragraph, pIdx) => (

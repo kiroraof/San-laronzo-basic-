@@ -1472,6 +1472,12 @@ button {
   margin: 0;
 }
 
+.showcase-block-body p.showcase-block-highlight {
+  color: #8c1d24;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
 .showcase-block-actions {
   margin-top: 24px;
   display: flex;
