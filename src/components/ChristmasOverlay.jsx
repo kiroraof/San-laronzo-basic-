@@ -201,7 +201,7 @@ export default function ChristmasOverlay() {
             {t.common.christmasBanner}
             <Sparkles size={14} strokeWidth={1.8} className="christmas-greeting-icon" />
           </span>
-          <Link className="christmas-greeting-link" to="/kerstmenu">
+          <Link className="christmas-greeting-link" to="/menu">
             {t.common.christmasBannerLink} <ArrowUpRight size={13} strokeWidth={2} />
           </Link>
         </div>

@@ -139,7 +139,7 @@ export default function Home() {
         alt: t.home.showcaseBlocks.christmas.alt,
       })),
       actionType: 'internal',
-      to: '/kerstmenu',
+      to: '/menu',
       buttonClass: 'btn-dark',
       secondaryTo: '/reserveren',
       secondaryLabel: t.home.showcaseBlocks.christmas.reserveCta,

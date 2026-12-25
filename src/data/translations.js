@@ -36,7 +36,7 @@ export const translations = {
       takeawayEyebrow: 'THUIS GENIETEN',
       fullMenuCta: 'Bekijk volledige menukaart',
       christmasBanner: 'Fijne Kerstdagen & een Gelukkig Nieuwjaar — Buon Natale e Felice Anno Nuovo!',
-      christmasBannerLink: 'Bekijk het kerstmenu',
+      christmasBannerLink: 'U kunt hier à la carte bestellen.',
     },
     home: {
       docTitle: 'Home | San Lorenzo Ristorante Haarlem',
@@ -113,7 +113,7 @@ export const translations = {
           eyebrow: 'KERST BIJ SAN LORENZO',
           title: 'Feestelijke Kerstmenu’s I, II & III',
           text: 'Wij zijn kerstavond en beide kerstdagen geopend (24, 25 & 26 december)! Vier de feestdagen samen aan tafel met onze drie exclusieve driegangenkerstmenu’s inclusief een feestelijk glas Prosecco als aperitief — met onder andere hertenrugfilet, zeebaarsfilet met saffraansaus en gebraden eendenborst (€ 76,– tot € 79,– p.p.).',
-          cta: 'Bekijk het kerstmenu',
+          cta: 'U kunt hier à la carte bestellen.',
           reserveCta: 'Reserveer voor Kerst',
           highlight:
             'U kunt bij ons ook à la carte bestellen. Kiest u voor het kerstmenu, dan verzoeken wij u uw menukeuze vooraf aan ons door te geven.',
@@ -227,7 +227,7 @@ export const translations = {
       takeawayEyebrow: 'ENJOY AT HOME',
       fullMenuCta: 'View full menu',
       christmasBanner: 'Merry Christmas & Happy New Year — Buon Natale e Felice Anno Nuovo!',
-      christmasBannerLink: 'View Christmas menu',
+      christmasBannerLink: 'You can order à la carte here.',
     },
     home: {
       docTitle: 'Home | San Lorenzo Ristorante Haarlem',
@@ -304,7 +304,7 @@ export const translations = {
           eyebrow: 'CHRISTMAS AT SAN LORENZO',
           title: 'Festive Christmas Menus I, II & III',
           text: 'We are open on Christmas Eve and both Christmas days (24, 25 & 26 December)! Celebrate the holidays around our table with three exclusive three-course Christmas menus including a festive glass of Prosecco — featuring roasted venison, sea bass with saffron sauce, and duck breast (€ 76 to € 79 per person).',
-          cta: 'View Christmas menu',
+          cta: 'You can order à la carte here.',
           reserveCta: 'Reserve for Christmas',
           highlight:
             'You can also order à la carte with us. If you choose the Christmas menu, we kindly ask you to let us know your menu selection in advance.',
@@ -418,7 +418,7 @@ export const translations = {
       takeawayEyebrow: 'À LA MAISON',
       fullMenuCta: 'Voir toute la carte',
       christmasBanner: 'Joyeux Noël & Bonne Année — Buon Natale e Felice Anno Nuovo !',
-      christmasBannerLink: 'Voir le menu de Noël',
+      christmasBannerLink: 'Vous pouvez commander à la carte ici.',
     },
     home: {
       docTitle: 'Accueil | San Lorenzo Ristorante Haarlem',
@@ -495,7 +495,7 @@ export const translations = {
           eyebrow: 'NOËL CHEZ SAN LORENZO',
           title: 'Menus de Noël festifs I, II & III',
           text: 'Nous sommes ouverts le réveillon et les deux jours de Noël (24, 25 & 26 décembre) ! Célébrez les fêtes autour de notre table avec nos trois menus de Noël en trois services, accompagnés d’un verre de Prosecco festif — filet de cerf, bar sauce safran et magret de canard (76 € à 79 € par personne).',
-          cta: 'Voir le menu de Noël',
+          cta: 'Vous pouvez commander à la carte ici.',
           reserveCta: 'Réserver pour Noël',
           highlight:
             'Vous pouvez également commander à la carte. Si vous optez pour le menu de Noël, nous vous prions de nous communiquer votre choix à l’avance.',
@@ -609,7 +609,7 @@ export const translations = {
       takeawayEyebrow: 'ZUHAUSE GENIESSEN',
       fullMenuCta: 'Komplette Speisekarte ansehen',
       christmasBanner: 'Frohe Weihnachten & ein glückliches neues Jahr — Buon Natale e Felice Anno Nuovo!',
-      christmasBannerLink: 'Weihnachtsmenü ansehen',
+      christmasBannerLink: 'Hier können Sie à la carte bestellen.',
     },
     home: {
       docTitle: 'Startseite | San Lorenzo Ristorante Haarlem',
@@ -686,7 +686,7 @@ export const translations = {
           eyebrow: 'WEIHNACHTEN BEI SAN LORENZO',
           title: 'Festliche Weihnachtsmenüs I, II & III',
           text: 'Wir haben an Heiligabend und an beiden Weihnachtsfeiertagen geöffnet (24., 25. & 26. Dezember)! Feiern Sie die Festtage an unserem Tisch mit drei exklusiven Drei-Gänge-Weihnachtsmenüs inklusive einem Glas Prosecco — mit Hirschrückenfilet, Wolfsbarsch in Safransauce und Entenbrust (€ 76 bis € 79 pro Person).',
-          cta: 'Weihnachtsmenü ansehen',
+          cta: 'Hier können Sie à la carte bestellen.',
           reserveCta: 'Für Weihnachten reservieren',
           highlight:
             'Sie können bei uns auch à la carte bestellen. Wenn Sie sich für das Weihnachtsmenü entscheiden, bitten wir Sie, uns Ihre Menüauswahl vorab mitzuteilen.',
@@ -800,7 +800,7 @@ export const translations = {
       takeawayEyebrow: 'A CASA TUA',
       fullMenuCta: 'Vedi il menu completo',
       christmasBanner: 'Buon Natale e Felice Anno Nuovo da San Lorenzo!',
-      christmasBannerLink: 'Vedi il menu di Natale',
+      christmasBannerLink: 'Qui potete ordinare à la carte.',
     },
     home: {
       docTitle: 'Home | San Lorenzo Ristorante Haarlem',
@@ -877,7 +877,7 @@ export const translations = {
           eyebrow: 'NATALE DA SAN LORENZO',
           title: 'Menu di Natale I, II & III',
           text: 'Siamo aperti la Vigilia e entrambi i giorni di Natale (24, 25 & 26 dicembre)! Festeggia le festività intorno alla nostra tavola con tre esclusivi menu di Natale di tre portate con calice di Prosecco — tra cui filetto di cervo, branzino allo zafferano e petto d’anatra (€ 76 – € 79 a persona).',
-          cta: 'Vedi il menu di Natale',
+          cta: 'Qui potete ordinare à la carte.',
           reserveCta: 'Prenota per Natale',
           highlight:
             'Da noi potete ordinare anche à la carte. Se scegliete il menu di Natale, vi chiediamo gentilmente di comunicarci in anticipo la vostra scelta.',
@@ -991,7 +991,7 @@ export const translations = {
       takeawayEyebrow: 'DISFRUTA EN CASA',
       fullMenuCta: 'Ver la carta completa',
       christmasBanner: '¡Feliz Navidad y Próspero Año Nuevo — Buon Natale e Felice Anno Nuovo!',
-      christmasBannerLink: 'Ver menú de Navidad',
+      christmasBannerLink: 'Aquí puede pedir a la carta.',
     },
     home: {
       docTitle: 'Inicio | San Lorenzo Ristorante Haarlem',
@@ -1068,7 +1068,7 @@ export const translations = {
           eyebrow: 'NAVIDAD EN SAN LORENZO',
           title: 'Menús de Navidad I, II y III',
           text: '¡Abrimos en Nochebuena y ambos días de Navidad (24, 25 y 26 de diciembre)! Celebra las fiestas en nuestra mesa con tres exclusivos menús navideños de tres platos con copa de Prosecco — con ciervo asado, lubina en salsa de azafrán y magret de pato (76 € a 79 € por persona).',
-          cta: 'Ver menú de Navidad',
+          cta: 'Aquí puede pedir a la carta.',
           reserveCta: 'Reservar para Navidad',
           highlight:
             'También puede pedir a la carta. Si elige el menú de Navidad, le rogamos que nos comunique su elección con antelación.',
@@ -1182,7 +1182,7 @@ export const translations = {
       takeawayEyebrow: 'SMAKUJ W DOMU',
       fullMenuCta: 'Zobacz pełne menu',
       christmasBanner: 'Wesołych Świąt i Szczęśliwego Nowego Roku — Buon Natale e Felice Anno Nuovo!',
-      christmasBannerLink: 'Zobacz menu świąteczne',
+      christmasBannerLink: 'Mogą Państwo tutaj zamawiać à la carte.',
     },
     home: {
       docTitle: 'Strona główna | San Lorenzo Ristorante Haarlem',
@@ -1259,7 +1259,7 @@ export const translations = {
           eyebrow: 'ŚWIĘTA W SAN LORENZO',
           title: 'Świąteczne Menu I, II i III',
           text: 'Jesteśmy otwarci w Wigilię i oba dni świąt (24, 25 i 26 grudnia)! Świętuj Boże Narodzenie przy naszym stole z trzema wyjątkowymi trzydaniowymi menu świątecznymi z kieliszkiem Prosecco — m.in. z jeleniem, okoniem morskim w sosie szafranowym i piersią z kaczki (€ 76–€ 79 za osobę).',
-          cta: 'Zobacz menu świąteczne',
+          cta: 'Mogą Państwo tutaj zamawiać à la carte.',
           reserveCta: 'Zarezerwuj na Święta',
           highlight:
             'Mogą Państwo również zamawiać u nas à la carte. W przypadku wyboru menu świątecznego prosimy o wcześniejsze przekazanie nam swojego wyboru.',
