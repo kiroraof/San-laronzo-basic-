@@ -91,6 +91,19 @@ export const menuFilterGroups = [
     categories: ['kindermenu'],
   },
   {
+    id: 'bijgerechten',
+    label: {
+      nl: 'Extra bijgerechten',
+      en: 'Side Dishes',
+      it: 'Contorni',
+      es: 'Guarniciones',
+      pl: 'Dodatki',
+      fr: 'Accompagnements',
+      de: 'Beilagen',
+    },
+    categories: ['bijgerechten'],
+  },
+  {
     id: 'desserts',
     label: {
       nl: 'Desserts',
@@ -136,7 +149,7 @@ export const menuCategories = [
     id: 'pasta',
     label: { nl: 'Pasti — Pasta', en: 'Pasti — Pasta', fr: 'Pasti — Pâtes', de: 'Pasti — Pasta' },
     note: {
-      nl: 'Glutenvrije pasta mogelijk · toeslag € 3,50',
+      nl: 'Wij hebben ook glutenvrije pasta’s toeslag € 3,50.',
       en: 'We also have gluten-free pasta, surcharge € 3.50',
       it: 'Pasta senza glutine disponibile · supplemento € 3,50',
       es: 'Pasta sin gluten disponible · suplemento 3,50 €',
@@ -153,7 +166,7 @@ export const menuCategories = [
     id: 'pizza',
     label: { nl: 'Pizze — Pizza', en: 'Pizze — Pizza', fr: 'Pizze — Pizzas', de: 'Pizze — Pizza' },
     note: {
-      nl: 'Glutenvrije pizza mogelijk · toeslag € 3,50',
+      nl: 'Wij hebben ook glutenvrije pizza’s toeslag € 3,50.',
       en: 'We also have gluten-free pizzas, surcharge € 3.50',
       it: 'Pizza senza glutine disponibile · supplemento € 3,50',
       es: 'Pizza sin gluten disponible · suplemento 3,50 €',
@@ -162,7 +175,7 @@ export const menuCategories = [
       de: 'Glutenfreie Pizza möglich · Aufpreis € 3,50',
     },
     story: {
-      nl: 'Ons pizzadeeg rijst en fermenteert 48 uur voor uw eerste hap. Met verse ingrediënten en vakmanschap gebakken in onze steenoven voor een luchtige, knapperige bodem.',
+      nl: 'We bakken onze pizza na vele uren fermenteren, rusten en rijzen, een proces dat 48 uur voor je eerste hap begint, tijd is het echte ingrediënt in deze fase. Ons deeg is het resultaat van een doorlopend onderzoek, een oneindige reis die begint met granen. We zorgen graag voor elk detail van je pizza, zonder compromissen, want elke pizza die we zorgvuldig bakken in onze gele koepel heeft een verhaal te vertellen en we willen graag dat je het doorleest. Onze ingrediënten zijn vers en we proberen een brug te slaan tussen Zuid-Italië en ons thuis hier in Nederland. We geloven in lokale producenten en houden ook van de zeldzaamheid van bepaalde producten die je alleen op een krokante bodem kunt vinden. Zo maken we het!',
       en: 'We bake our pizza after 48 hours of fermenting, resting and rising. Baked in our yellow dome with fresh ingredients for a light, crispy base.',
       it: 'Il nostro impasto lievita e matura per 48 ore prima di essere cotto nel forno a pietra con ingredienti freschi, per una base leggera e croccante.',
       es: 'Nuestra masa fermenta y reposa durante 48 horas antes de hornearse en nuestro horno de piedra con ingredientes frescos para lograr una base ligera y crujiente.',
@@ -208,6 +221,24 @@ export const menuCategories = [
     },
   },
   {
+    id: 'bijgerechten',
+    label: {
+      nl: 'Extra bijgerechten',
+      en: 'Extra Side Dishes',
+      fr: 'Accompagnements',
+      de: 'Beilagen',
+    },
+    footerNote: {
+      nl: 'Indien u een allergie heeft, meldt dat dan aan het personeel.',
+      en: 'If you have an allergy, please inform our staff.',
+      it: 'In caso di allergie, si prega di informare il personale.',
+      es: 'Si tiene alguna alergia, por favor informe al personal.',
+      pl: 'W przypadku alergii prosimy o poinformowanie personelu.',
+      fr: 'En cas d’allergie, veuillez en informer le personnel.',
+      de: 'Bei Allergien informieren Sie bitte unser Personal.',
+    },
+  },
+  {
     id: 'desserts',
     label: {
       nl: 'Desserts — Dolci',
@@ -225,9 +256,9 @@ const rawMenuItems = [
     id: 'baguette',
     category: 'brood',
     veg: true,
-    name: { nl: 'Baguette', en: 'Baguette', fr: 'Baguette', de: 'Baguette' },
+    name: { nl: 'Stokbrood', en: 'Baguette', fr: 'Baguette', de: 'Baguette' },
     description: {
-      nl: '3 stukjes stokbrood met kruidenboter.',
+      nl: 'Stokbrood met kruidenboter en olijven',
       en: '3 pieces of baguette with herb butter.',
       fr: '3 morceaux de baguette avec beurre aux herbes.',
       de: '3 Stücke Baguette mit Kräuterbutter.',
@@ -305,7 +336,7 @@ const rawMenuItems = [
     category: 'voorgerechten',
     name: 'Carpaccio di Parma',
     description: {
-      nl: 'Prosciutto crudo, rucola, zongedroogde tomaten, basilicum, pijnboompitten en burrata.',
+      nl: 'Prosciutto crudo, rucola, gedroogde tomaten, basilicum, pijnboompitten en burrata',
       en: 'Prosciutto crudo, arugula, sun-dried tomatoes, basil, pine nuts and burrata.',
       fr: 'Prosciutto crudo, roquette, tomates séchées, basilic, pignons de pin et burrata.',
       de: 'Prosciutto crudo, Rucola, getrocknete Tomaten, Basilikum, Pinienkerne und Burrata.',
@@ -344,7 +375,7 @@ const rawMenuItems = [
     category: 'voorgerechten',
     name: 'Carpaccio',
     description: {
-      nl: 'Dun gesneden verse ossenhaas met rucola, pesto, pijnboompitten en Parmezaanse kaas.',
+      nl: 'Dun gesneden verse huisbereide ossenhaas, rucola, pesto, pijnboompitten en Parmezaanse kaas',
       en: 'Thinly sliced fresh homemade beef tenderloin, arugula, pesto, pine nuts and Parmesan cheese.',
       fr: 'Fines tranches de filet de bœuf frais, roquette, pesto, pignons de pin et parmesan.',
       de: 'Hauchdünnes frisches Rinderfilet mit Rucola, Pesto, Pinienkernen und Parmesan.',
@@ -358,7 +389,7 @@ const rawMenuItems = [
     specialty: true,
     name: 'Carpaccio e Burrata',
     description: {
-      nl: 'Dun gesneden verse ossenhaas met rucola, pesto, pijnboompitten, burrata, Parmezaanse kaas en zongedroogde tomaten.',
+      nl: 'Dun gesneden verse huisbereide ossenhaas, rucola, pesto, pijnboompitten, Burrata, Parmezaanse kaas en zongedroogde tomaten',
       en: 'Thinly sliced fresh homemade beef tenderloin, arugula, pesto, pine nuts, burrata, Parmesan cheese and sun-dried tomatoes.',
       fr: 'Fines tranches de filet de bœuf frais, roquette, pesto, pignons de pin, burrata, parmesan et tomates séchées.',
       de: 'Hauchdünnes frisches Rinderfilet mit Rucola, Pesto, Pinienkernen, Burrata, Parmesan und getrockneten Tomaten.',
@@ -374,7 +405,7 @@ const rawMenuItems = [
     veg: true,
     name: 'Insalata Piccola',
     description: {
-      nl: 'Sla met tomaten, komkommer, mozzarella en ui.',
+      nl: 'IJsbergsla, tomaten, komkommer, mozzarella en uien',
       en: 'Lettuce with tomatoes, cucumber, mozzarella and onion.',
       fr: 'Salade verte avec tomates, concombre, mozzarella et oignon.',
       de: 'Salat mit Tomaten, Gurke, Mozzarella und Zwiebel.',
@@ -420,7 +451,7 @@ const rawMenuItems = [
       de: 'Insalata di Burrata (Hauptsalat)',
     },
     description: {
-      nl: 'Burrata, tomaten, ijsbergsla, rucola, zongedroogde tomaat, parmaham en pijnboompitten.',
+      nl: 'Burrata, tomaat, ijsbergsla, rucola, zongedroogde tomaat, parmaham en pijnboompitten',
       en: 'Burrata, tomatoes, iceberg lettuce, arugula, sun-dried tomato, Parma ham and pine nuts.',
       fr: 'Burrata, tomates, laitue iceberg, roquette, tomate séchée, jambon de Parme et pignons de pin.',
       de: 'Burrata, Tomaten, Eisbergsalat, Rucola, getrocknete Tomaten, Parmaschinken und Pinienkerne.',
@@ -463,7 +494,7 @@ const rawMenuItems = [
     veg: true,
     name: 'Spaghetti e Olio',
     description: {
-      nl: 'Knoflook, olijfolie, chilipeper en Parmezaanse kaas.',
+      nl: 'Knoflook, olijfolie, Spaanse peper en Parmezaanse kaas',
       en: 'Garlic, olive oil, chili pepper and Parmesan cheese.',
       fr: 'Ail, huile d’olive, piment et parmesan.',
       de: 'Knoblauch, Olivenöl, Chili und Parmesan.',
@@ -476,7 +507,7 @@ const rawMenuItems = [
     category: 'pasta',
     name: 'Spaghetti Carbonara',
     description: {
-      nl: 'Roomsaus, spek, ham, eidooier en Parmezaanse kaas.',
+      nl: 'Roomsaus, guanciale, ham, eigeel en Parmezaanse kaas',
       en: 'Cream sauce, bacon, ham, egg yolk and Parmesan cheese.',
       fr: 'Sauce à la crème, lardons, jambon, jaune d’œuf et parmesan.',
       de: 'Sahnesauce, Speck, Schinken, Eigelb und Parmesan.',
@@ -490,7 +521,7 @@ const rawMenuItems = [
     veg: true,
     name: 'Penne Arrabiata',
     description: {
-      nl: 'Tomatensaus, knoflook, chilipeper en Parmezaanse kaas.',
+      nl: 'Tomatensaus, knoflook, Spaanse peper en Parmezaanse kaas',
       en: 'Tomato sauce, garlic, chili pepper and Parmesan cheese.',
       fr: 'Sauce tomate, ail, piment et parmesan.',
       de: 'Tomatensauce, Knoblauch, Chili und Parmesan.',
@@ -558,7 +589,7 @@ const rawMenuItems = [
     specialty: true,
     name: 'Tortelloni San Lorenzo',
     description: {
-      nl: 'Gevulde pasta met ricotta en spinazie in gorgonzola-roomsaus met bladspinazie en zongedroogde tomaten.',
+      nl: 'Gevulde pasta met ricotta en spinazie in gorgonzola roomsaus met zongedroogde tomaat.',
       en: 'Stuffed pasta with ricotta and spinach in gorgonzola cream sauce with field spinach and sun-dried tomatoes.',
       fr: 'Pâtes farcies à la ricotta et aux épinards, sauce crème au gorgonzola, jeunes épinards et tomates séchées.',
       de: 'Gefüllte Pasta mit Ricotta und Spinat in Gorgonzola-Sahnesauce mit Blattspinat und getrockneten Tomaten.',
@@ -585,7 +616,7 @@ const rawMenuItems = [
     veg: true,
     name: 'Cannelloni',
     description: {
-      nl: 'Gevulde pasta met ricotta en spinazie in tomatensaus, roomsaus en mozzarella uit de oven.',
+      nl: 'Gevulde pasta met ricotta en spinazie in tomatensaus en roomsaus en mozzarella uit de oven',
       en: 'Stuffed pasta with ricotta and spinach in tomato sauce, cream sauce and mozzarella from the oven.',
       fr: 'Pâtes farcies à la ricotta et aux épinards, sauce tomate, crème et mozzarella au four.',
       de: 'Gefüllte Pasta mit Ricotta und Spinat in Tomaten-Sahnesauce mit Mozzarella aus dem Ofen.',
@@ -630,7 +661,7 @@ const rawMenuItems = [
     veg: true,
     name: 'Pizza Margherita',
     description: {
-      nl: 'Tomatensaus met kaas.',
+      nl: 'Tomatensaus met fior di latte mozzarella',
       en: 'Tomato sauce with cheese.',
       fr: 'Sauce tomate et fromage.',
       de: 'Tomatensauce und Käse.',
@@ -643,7 +674,7 @@ const rawMenuItems = [
     category: 'pizza',
     name: 'Pizza Salame',
     description: {
-      nl: 'Tomatensaus, kaas en salami.',
+      nl: 'Tomatensaus, salami en fior di latte mozzarella',
       en: 'Tomato sauce, cheese and salami.',
       fr: 'Sauce tomate, fromage et salami.',
       de: 'Tomatensauce, Käse und Salami.',
@@ -656,7 +687,7 @@ const rawMenuItems = [
     category: 'pizza',
     name: 'Pizza Prosciutto',
     description: {
-      nl: 'Tomatensaus, kaas en ham.',
+      nl: 'Tomatensaus, ham en fior di latte mozzarella',
       en: 'Tomato sauce, cheese and ham.',
       fr: 'Sauce tomate, fromage et jambon.',
       de: 'Tomatensauce, Käse und Schinken.',
@@ -669,7 +700,7 @@ const rawMenuItems = [
     category: 'pizza',
     name: 'Pizza Hawaii',
     description: {
-      nl: 'Tomatensaus, kaas, ham en ananas.',
+      nl: 'Tomatensaus, ham, ananas en fior di latte mozzarella',
       en: 'Tomato sauce, cheese, ham, pineapple.',
       fr: 'Sauce tomate, fromage, jambon et ananas.',
       de: 'Tomatensauce, Käse, Schinken und Ananas.',
@@ -682,7 +713,7 @@ const rawMenuItems = [
     category: 'pizza',
     name: 'Pizza Peperoni',
     description: {
-      nl: 'Tomatensaus, kaas en pikante salami.',
+      nl: 'Tomatensaus, pikante salami en fior di latte mozzarella',
       en: 'Tomato sauce, cheese, spicy salami.',
       fr: 'Sauce tomate, fromage et salami piquant.',
       de: 'Tomatensauce, Käse und scharfe Salami.',
@@ -695,7 +726,7 @@ const rawMenuItems = [
     category: 'pizza',
     name: 'Pizza Tonno e Cipolla',
     description: {
-      nl: 'Tomatensaus, kaas, tonijn, ui en kappertjes.',
+      nl: 'Tomatensaus, tonijn, ui, kappertjes en fior di latte mozzarella',
       en: 'Tomato sauce, cheese, tuna, onion and capers.',
       fr: 'Sauce tomate, fromage, thon, oignon et câpres.',
       de: 'Tomatensauce, Käse, Thunfisch, Zwiebeln und Kapern.',
@@ -709,7 +740,7 @@ const rawMenuItems = [
     veg: true,
     name: 'Pizza Melanzane',
     description: {
-      nl: 'Tomatensaus, kaas, gorgonzola en aubergine.',
+      nl: 'Tomatensaus, gorgonzola, aubergine en fior di latte mozzarella',
       en: 'Tomato sauce, cheese, gorgonzola, eggplant.',
       fr: 'Sauce tomate, fromage, gorgonzola et aubergine.',
       de: 'Tomatensauce, Käse, Gorgonzola und Aubergine.',
@@ -722,7 +753,7 @@ const rawMenuItems = [
     category: 'pizza',
     name: 'Pizza Casanova',
     description: {
-      nl: 'Zonder tomatensaus met kaas, gorgonzola, broccoli, knoflook, ui, ansjovis en sambal.',
+      nl: 'Zonder tomatensaus met gorgonzola, broccoli, knoflook, ui, ansjovis, sambal en fior di latte mozzarella',
       en: 'Without tomato sauce with cheese, gorgonzola, broccoli, garlic, onion, anchovies and sambal.',
       fr: 'Sans sauce tomate, avec fromage, gorgonzola, brocoli, ail, oignon, anchois et sambal.',
       de: 'Ohne Tomatensauce mit Käse, Gorgonzola, Brokkoli, Knoblauch, Zwiebeln, Sardellen und Sambal.',
@@ -736,7 +767,7 @@ const rawMenuItems = [
     veg: true,
     name: 'Pizza Caprese',
     description: {
-      nl: 'Tomatensaus, kaas, mozzarella, verse tomaten en basilicum.',
+      nl: 'Tomatensaus, mozzarella, verse tomaten, basilicum en fior di latte mozzarella',
       en: 'Tomato sauce, cheese, mozzarella, fresh tomatoes and basil.',
       fr: 'Sauce tomate, fromage, mozzarella, tomates fraîches et basilic.',
       de: 'Tomatensauce, Käse, Mozzarella, frische Tomaten und Basilikum.',
@@ -749,7 +780,7 @@ const rawMenuItems = [
     category: 'pizza',
     name: 'Pizza Capricciosa',
     description: {
-      nl: 'Tomatensaus, kaas, paprika, olijven, kappertjes en ansjovis.',
+      nl: 'Tomatensaus, paprika, olijven, kappertjes, ansjovis en fior di latte mozzarella',
       en: 'Tomato sauce, cheese, bell pepper, olives, capers and anchovies.',
       fr: 'Sauce tomate, fromage, poivron, olives, câpres et anchois.',
       de: 'Tomatensauce, Käse, Paprika, Oliven, Kapern und Sardellen.',
@@ -762,7 +793,7 @@ const rawMenuItems = [
     category: 'pizza',
     name: 'Pizza Carne',
     description: {
-      nl: 'Tomatensaus, kaas, ham, salami en spek.',
+      nl: 'Tomatensaus, ham, salami, guanciale en fior di latte mozzarella',
       en: 'Tomato sauce, cheese, ham, salami and bacon.',
       fr: 'Sauce tomate, fromage, jambon, salami et lard.',
       de: 'Tomatensauce, Käse, Schinken, Salami und Speck.',
@@ -789,7 +820,7 @@ const rawMenuItems = [
     category: 'pizza',
     name: 'Pizza Parma e Gorgonzola',
     description: {
-      nl: 'Tomatensaus, kaas, gorgonzola, rucola en parmaham.',
+      nl: 'Tomatensaus, gorgonzola, rucola, parmaham en fior di latte mozzarella',
       en: 'Tomato sauce, cheese, gorgonzola, arugula and Parma ham.',
       fr: 'Sauce tomate, fromage, gorgonzola, roquette et jambon de Parme.',
       de: 'Tomatensauce, Käse, Gorgonzola, Rucola und Parmaschinken.',
@@ -802,7 +833,7 @@ const rawMenuItems = [
     category: 'pizza',
     name: 'Pizza Quattro Stagioni',
     description: {
-      nl: 'Tomatensaus, kaas, ham, salami, champignons en paprika.',
+      nl: 'Tomatensaus, ham, salami, champignons, paprika en fior di latte mozzarella',
       en: 'Tomato sauce, cheese, ham, salami, mushrooms and bell pepper.',
       fr: 'Sauce tomate, fromage, jambon, salami, champignons et poivron.',
       de: 'Tomatensauce, Käse, Schinken, Salami, Champignons und Paprika.',
@@ -816,7 +847,7 @@ const rawMenuItems = [
     veg: true,
     name: 'Pizza Spinaci al Gorgonzola',
     description: {
-      nl: 'Tomatensaus, kaas, gorgonzola en bladspinazie.',
+      nl: 'Tomatensaus, gorgonzola, veldspinazie en fior di latte mozzarella',
       en: 'Tomato sauce, cheese, gorgonzola and field spinach.',
       fr: 'Sauce tomate, fromage, gorgonzola et jeunes épinards.',
       de: 'Tomatensauce, Käse, Gorgonzola und Blattspinat.',
@@ -829,7 +860,7 @@ const rawMenuItems = [
     category: 'pizza',
     name: 'Pizza Marcello Mastroianni',
     description: {
-      nl: 'Tomatensaus, kaas, artisjokken, gorgonzola, ham, olijven en bladspinazie.',
+      nl: 'Tomatensaus, artisjokken, gorgonzola, ham, olijven, veldspinazie en fior di latte mozzarella',
       en: 'Tomato sauce, cheese, artichokes, gorgonzola, ham, olives, field spinach.',
       fr: 'Sauce tomate, fromage, artichauts, gorgonzola, jambon, olives et jeunes épinards.',
       de: 'Tomatensauce, Käse, Artischocken, Gorgonzola, Schinken, Oliven und Blattspinat.',
@@ -843,7 +874,7 @@ const rawMenuItems = [
     veg: true,
     name: 'Pizza Vegetariana',
     description: {
-      nl: 'Tomatensaus, kaas, champignons en diverse groenten.',
+      nl: 'Tomatensaus, champignon, diverse groenten en fior di latte mozzarella',
       en: 'Tomato sauce, cheese, mushrooms and various vegetables.',
       fr: 'Sauce tomate, fromage, champignons et légumes variés.',
       de: 'Tomatensauce, Käse, Champignons und verschiedenes Gemüse.',
@@ -856,7 +887,7 @@ const rawMenuItems = [
     category: 'pizza',
     name: 'Pizza Calzone',
     description: {
-      nl: 'Dubbelgevouwen pizza met kaas, ham, salami, champignons en bolognesesaus.',
+      nl: 'Dubbelgevouwen pizza met ham, salami, champignons, bolognesesaus en fior di latte mozzarella',
       en: 'Folded pizza with cheese, ham, salami, mushrooms and bolognese sauce.',
       fr: 'Pizza pliée avec fromage, jambon, salami, champignons et sauce bolognaise.',
       de: 'Gefaltete Pizza mit Käse, Schinken, Salami, Champignons und Bolognesesauce.',
@@ -869,7 +900,7 @@ const rawMenuItems = [
     category: 'pizza',
     name: 'Pizza Salmone Speciale',
     description: {
-      nl: 'Tomatensaus, kaas, zalm, broccoli en ui.',
+      nl: 'Tomatensaus, zalm, broccoli, ui en fior di latte mozzarella',
       en: 'Tomato sauce, cheese, salmon, broccoli and onion.',
       fr: 'Sauce tomate, fromage, saumon, brocoli et oignon.',
       de: 'Tomatensauce, Käse, Lachs, Brokkoli und Zwiebeln.',
@@ -882,7 +913,7 @@ const rawMenuItems = [
     category: 'pizza',
     name: 'Pizza Frutti di Mare',
     description: {
-      nl: 'Tomatensaus, kaas en zeevruchten.',
+      nl: 'Tomatensaus, zeevruchten en fior di latte mozzarella',
       en: 'Tomato sauce, cheese and seafood.',
       fr: 'Sauce tomate, fromage et fruits de mer.',
       de: 'Tomatensauce, Käse und Meeresfrüchte.',
@@ -896,7 +927,7 @@ const rawMenuItems = [
     veg: true,
     name: 'Pizza Burrata',
     description: {
-      nl: 'Tomatensaus, kaas, pesto, rucola, burrata en pijnboompitten.',
+      nl: 'Tomatensaus, pesto, rucola, burrata, pijnboompitten en fior di latte mozzarella',
       en: 'Tomato sauce, cheese, pesto, arugula, burrata and pine nuts.',
       fr: 'Sauce tomate, fromage, pesto, roquette, burrata et pignons de pin.',
       de: 'Tomatensauce, Käse, Pesto, Rucola, Burrata und Pinienkerne.',
@@ -910,7 +941,7 @@ const rawMenuItems = [
     specialty: true,
     name: 'Pizza Carpaccio',
     description: {
-      nl: 'Tomatensaus, kaas, carpaccio, rucola, pijnboompitten, pesto en Parmezaanse kaas.',
+      nl: 'Tomatensaus, carpaccio, rucola, pijnboompitten, pesto, Parmezaanse kaas en fior di latte mozzarella',
       en: 'Tomato sauce, cheese, carpaccio, arugula, pine nuts, pesto and Parmesan cheese.',
       fr: 'Sauce tomate, fromage, carpaccio, roquette, pignons de pin, pesto et parmesan.',
       de: 'Tomatensauce, Käse, Carpaccio, Rucola, Pinienkerne, Pesto und Parmesan.',
@@ -924,7 +955,7 @@ const rawMenuItems = [
     specialty: true,
     name: 'Pizza Burrata di Parma',
     description: {
-      nl: 'Tomatensaus, kaas, pesto, rucola, parmaham, pijnboompitten en zongedroogde tomaten.',
+      nl: 'Tomatensaus, pesto, rucola, zongedroogde tomaten, parmaham, burrata, pijnboompitten en fior di latte mozzarella',
       en: 'Tomato sauce, cheese, pesto, arugula, Parma ham, pine nuts and sun-dried tomatoes.',
       fr: 'Sauce tomate, fromage, pesto, roquette, jambon de Parme, pignons de pin et tomates séchées.',
       de: 'Tomatensauce, Käse, Pesto, Rucola, Parmaschinken, Pinienkerne und getrocknete Tomaten.',
@@ -939,7 +970,7 @@ const rawMenuItems = [
     category: 'vleesgerechten',
     name: 'Pollo al Forno',
     description: {
-      nl: 'Kipfilet in wilde spinazie-roomsaus en kaas uit de oven, geserveerd met groenten.',
+      nl: 'Kipfilet in spinazie roomsaus en kaas uit de oven, geserveerd met groente apart',
       en: 'Chicken breast in wild spinach cream sauce and cheese from the oven, served with vegetables on the side.',
       fr: 'Filet de poulet à la crème d’épinards sauvages et fromage au four, servi avec légumes.',
       de: 'Hähnchenbrust in Spinat-Sahnesauce mit Käse aus dem Ofen, serviert mit Gemüse.',
@@ -952,7 +983,7 @@ const rawMenuItems = [
     category: 'vleesgerechten',
     name: 'Scaloppina Gorgonzola',
     description: {
-      nl: 'Kalfsoester in gorgonzola-roomsaus, geserveerd met groenten.',
+      nl: 'Kalfsoesters in gorgonzola roomsaus, geserveerd met groente apart',
       en: 'Veal escalopes in gorgonzola cream sauce, served with vegetables on the side.',
       fr: 'Escalopes de veau à la crème de gorgonzola, servies avec légumes.',
       de: 'Kalbsmedaillons in Gorgonzola-Sahnesauce, serviert mit Gemüse.',
@@ -965,7 +996,7 @@ const rawMenuItems = [
     category: 'vleesgerechten',
     name: 'Scaloppina Valdostana',
     description: {
-      nl: 'Kalfsoester met ham en mozzarella in wittewijnsaus uit de oven, geserveerd met groenten.',
+      nl: 'Kalfsoesters met ham en mozzarella in witte wijnsaus uit de oven, geserveerd met groente apart',
       en: 'Veal escalopes with ham and mozzarella in white wine sauce from the oven, served with vegetables on the side.',
       fr: 'Escalopes de veau au jambon et mozzarella, sauce vin blanc au four, servies avec légumes.',
       de: 'Kalbsmedaillons mit Schinken und Mozzarella in Weißweinsauce aus dem Ofen, serviert mit Gemüse.',
@@ -978,7 +1009,7 @@ const rawMenuItems = [
     category: 'vleesgerechten',
     name: 'Filetto alla Griglia',
     description: {
-      nl: 'Gegrilde ossenhaas, geserveerd met groenten.',
+      nl: 'Ossenhaas van de grill, geserveerd met groente apart',
       en: 'Grilled beef tenderloin, served with vegetables on the side.',
       fr: 'Filet de bœuf grillé, servi avec légumes.',
       de: 'Gegrilltes Rinderfilet, serviert mit Gemüse.',
@@ -992,7 +1023,7 @@ const rawMenuItems = [
     specialty: true,
     name: 'Filetto Gorgonzola',
     description: {
-      nl: 'Ossenhaas in gorgonzola-roomsaus, geserveerd met groenten.',
+      nl: 'Ossenhaas in gorgonzola roomsaus, geserveerd met groente apart',
       en: 'Beef tenderloin in gorgonzola cream sauce, served with vegetables on the side.',
       fr: 'Filet de bœuf à la crème de gorgonzola, servi avec légumes.',
       de: 'Rinderfilet in Gorgonzola-Sahnesauce, serviert mit Gemüse.',
@@ -1005,7 +1036,7 @@ const rawMenuItems = [
     category: 'vleesgerechten',
     name: 'Filetto al Pepe Verde',
     description: {
-      nl: 'Ossenhaas in groene peper-roomsaus met cognac, geserveerd met groenten.',
+      nl: 'Ossenhaas in groene peper-roomsaus en cognac, geserveerd met groente apart',
       en: 'Tenderloin in green pepper-cream sauce and cognac, served with vegetables on the side.',
       fr: 'Filet de bœuf sauce poivre vert, crème et cognac, servi avec légumes.',
       de: 'Rinderfilet in grüner Pfeffersahnesauce mit Cognac, serviert mit Gemüse.',
@@ -1018,7 +1049,7 @@ const rawMenuItems = [
     category: 'vleesgerechten',
     name: 'Filetto al Funghi',
     description: {
-      nl: 'Ossenhaas in champignon-roomsaus met cognac en friet.',
+      nl: 'Ossenhaas in champignon roomsaus en cognac met patat',
       en: 'Tenderloin in mushroom cream sauce and cognac with chips.',
       fr: 'Filet de bœuf sauce crème aux champignons et cognac, servi avec frites.',
       de: 'Rinderfilet in Champignon-Sahnesauce mit Cognac und Pommes frites.',
@@ -1033,7 +1064,7 @@ const rawMenuItems = [
     category: 'visgerechten',
     name: 'Branzino Naturale',
     description: {
-      nl: 'Verse zeebaarsfilet in olijfolie uit de oven.',
+      nl: 'Dagverse zeebaarsfilet in olijfolie uit de oven',
       en: 'Fresh sea bass fillet in olive oil from the oven.',
       fr: 'Filet de bar frais à l’huile d’olive au four.',
       de: 'Frisches Wolfsbarschfilet in Olivenöl aus dem Ofen.',
@@ -1046,7 +1077,7 @@ const rawMenuItems = [
     category: 'visgerechten',
     name: 'Scampi Griglia',
     description: {
-      nl: 'Vijf grote garnalen van de grill.',
+      nl: '5 grote garnalen van de grill',
       en: 'Five large shrimps from the grill.',
       fr: 'Cinq grosses crevettes grillées.',
       de: 'Fünf große Garnelen vom Grill.',
@@ -1062,7 +1093,7 @@ const rawMenuItems = [
     veg: true,
     name: 'Pizzette Margherita',
     description: {
-      nl: 'Tomatensaus en kaas.',
+      nl: 'Tomatensaus en fior di latte mozzarella',
       en: 'Tomato sauce and cheese.',
       fr: 'Sauce tomate et fromage.',
       de: 'Tomatensauce und Käse.',
@@ -1075,7 +1106,7 @@ const rawMenuItems = [
     category: 'kindermenu',
     name: 'Pizzette Prosciutto',
     description: {
-      nl: 'Tomatensaus, kaas en ham.',
+      nl: 'Tomatensaus, ham en fior di latte mozzarella',
       en: 'Tomato sauce, cheese and ham.',
       fr: 'Sauce tomate, fromage et jambon.',
       de: 'Tomatensauce, Käse und Schinken.',
@@ -1088,7 +1119,7 @@ const rawMenuItems = [
     category: 'kindermenu',
     name: 'Pizzette Salame',
     description: {
-      nl: 'Tomatensaus, kaas en salami.',
+      nl: 'Tomatensaus, salami en fior di latte mozzarella',
       en: 'Tomato sauce, cheese and salami.',
       fr: 'Sauce tomate, fromage et salami.',
       de: 'Tomatensauce, Käse und Salami.',
@@ -1101,7 +1132,7 @@ const rawMenuItems = [
     category: 'kindermenu',
     name: 'Pizzette Hawaii',
     description: {
-      nl: 'Tomatensaus, kaas, ham en ananas.',
+      nl: 'Tomatensaus, ham, ananas en fior di latte mozzarella',
       en: 'Tomato sauce, cheese, ham and pineapple.',
       fr: 'Sauce tomate, fromage, jambon et ananas.',
       de: 'Tomatensauce, Käse, Schinken und Ananas.',
@@ -1142,10 +1173,40 @@ const rawMenuItems = [
     veg: true,
     name: 'Spaghetti e Olio',
     description: {
-      nl: 'Knoflook, olijfolie, chilipeper en Parmezaanse kaas.',
+      nl: 'Knoflook, olijfolie, Spaanse peper en Parmezaanse kaas',
       en: 'Garlic, olive oil, chili pepper and Parmesan cheese.',
       fr: 'Ail, huile d’olive, piment et parmesan.',
       de: 'Knoblauch, Olivenöl, Chili und Parmesan.',
+    },
+    price: '€ 10,00',
+  },
+
+  // EXTRA BIJGERECHTEN (68-69)
+  {
+    number: 68,
+    id: 'friet',
+    category: 'bijgerechten',
+    veg: true,
+    name: { nl: 'Friet', en: 'Fries', fr: 'Frites', de: 'Pommes frites' },
+    description: {
+      nl: 'Met Mayonaise / Ketchup',
+      en: 'With Mayonnaise / Ketchup.',
+      fr: 'Avec mayonnaise / ketchup.',
+      de: 'Mit Mayonnaise / Ketchup.',
+    },
+    price: '€ 8,50',
+  },
+  {
+    number: 69,
+    id: 'groente',
+    category: 'bijgerechten',
+    veg: true,
+    name: { nl: 'Groente', en: 'Vegetables', fr: 'Légumes', de: 'Gemüse' },
+    description: {
+      nl: 'Verse groente en aardappelen uit de oven',
+      en: 'Fresh vegetables and potatoes from the oven.',
+      fr: 'Légumes frais et pommes de terre au four.',
+      de: 'Frisches Gemüse und Kartoffeln aus dem Ofen.',
     },
     price: '€ 10,00',
   },
